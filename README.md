@@ -46,3 +46,8 @@ Trang sẽ có ở `https://thang22p.github.io/ManiSale/`.
 - **8 dạng bài tập**: chọn đáp án, nhìn hình đoán, chọn hình đúng, ghép cặp, đúng / sai, gõ mã, sắp xếp thứ tự (bước mổ Phaco, cách dùng Manipler, độ cong kim, cỡ chỉ), chạm vào sơ đồ nhãn cầu.
 - **Điểm thưởng**: XP, cấp độ, sao 1–3 mỗi bài, chuỗi ngày học, mục tiêu XP mỗi ngày, huy hiệu, combo trả lời đúng liên tiếp, âm thanh và pháo giấy. Câu sai được hỏi lại cuối bài và vào mục **Ôn câu sai**.
 - Tab **Ôn tập**: ôn câu sai, luyện nhanh 10 câu, sơ đồ nhãn cầu, thư viện flashcard. Tab **Hồ sơ**: cấp độ, huy hiệu, tiến độ, biểu đồ 7 ngày, lịch sử, cài đặt.
+
+## Bổ sung 12/2026
+- Thêm 4 bộ thẻ còn thiếu so với MMH Wiki: **Mã dao chi tiết** (114 mã, kèm kích thước lưỡi), **Thông số kỹ thuật dao**, **Bảng mã chỉ đầy đủ** (187 mã), **Ứng dụng & cách dùng vi phẫu**. Lộ trình nay có 33 bài.
+- Hướng dẫn chuyển app sang Cloudflare Pages + đăng nhập bằng email (repo private): xem `CLOUDFLARE.md`.
+

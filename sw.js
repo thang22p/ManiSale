@@ -1,7 +1,7 @@
 /* Service worker: cho app chạy offline sau lần mở đầu tiên.
    Có mạng: luôn lấy bản mới nhất (network-first), lưu lại vào bộ nhớ đệm.
-   Mất mạng: dùng bản đã lưu. */
-var CACHE = 'hoc-mani-v2';
+   Mất mạng hoặc hết phiên đăng nhập: dùng bản đã lưu. */
+var CACHE = 'hoc-mani-v3';
 var CORE = ['./', 'index.html', 'style.css', 'app.js', 'data/decks.js', 'data/assets.json',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 
@@ -25,7 +25,8 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(fetch(req).then(function (res) {
-    if (res.ok) {
+    // Chỉ lưu tệp của chính app: bỏ qua trang đăng nhập (chuyển hướng) khi hết phiên Cloudflare Access
+    if (res.ok && res.type === 'basic' && !res.redirected) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
     }

@@ -137,6 +137,28 @@ deck("chi-nhan", "Màu nhãn hộp chỉ", "Chỉ khâu nhãn khoa",
        "img": img("chi", m.get("img")), "color": m.get("labelHex")} for m in chi["materials"]],
      "Hộp {front} có nhãn màu gì?", "{back}: loại chỉ nào?")
 
+# 9b. Mã dao chi tiết (từng mã đặt hàng trong 9 nhóm)
+DIM = {x["k"]: x["vi"] for x in dao["dims"]}
+cards = []
+for f in dao["families"]:
+    for row in f["codes"]:
+        code, name, vals = row[0], row[1], row[2:]
+        dims = ", ".join(f"{DIM.get(k, k)} {v}" + ("°" if k == "C" else " mm")
+                         for k, v in zip(f["cols"], vals) if v and v != "–")
+        cards.append({"front": code, "back": name,
+                      "detail": f"{f['vi']} ({f['en']}), cán màu {f['colorName'].lower()}. " + (dims + "." if dims else ""),
+                      "color": f["color"]})
+deck("dao-sku", "Mã dao chi tiết", "Dao nhãn khoa",
+     f"{len(cards)} mã đặt hàng của 9 nhóm dao, kèm kích thước lưỡi.", cards,
+     "Mã {front} là dao gì?", "Mã nào là {back}?", code=True)
+
+# 9c. Thông số kỹ thuật chung của dao + ký hiệu kích thước
+cards = [{"front": c["k"], "back": c["v"]} for c in dao["common"]]
+cards += [{"front": f"Ký hiệu kích thước {x['k']}", "back": x["vi"], "detail": x.get("en", "")} for x in dao["dims"]]
+deck("dao-ts", "Thông số kỹ thuật dao", "Dao nhãn khoa",
+     "Thông số chung của mọi dao nhãn khoa MANI và ký hiệu kích thước trên bản vẽ.", cards,
+     "{front} của dao nhãn khoa MANI?", "Thông số \"{back}\" là gì?", tf="{front}: {back}")
+
 # 10. Chọn chỉ theo phẫu thuật
 deck("chi-phauthuat", "Chọn chỉ theo phẫu thuật", "Chỉ khâu nhãn khoa",
      "13 phẫu thuật và mã chỉ gợi ý.",
@@ -163,6 +185,17 @@ deck("chi-ma", "Đọc mã chỉ khâu", "Chỉ khâu nhãn khoa",
      f"{len(cards)} mã chỉ hay dùng nhất (mã gợi ý theo phẫu thuật).", cards,
      "Mã chỉ {front} là gì?", "Mã nào là {back}?", code=True)
 
+# 11b. Bảng mã chỉ đầy đủ (toàn bộ catalogue)
+cards = []
+for code, r in rows.items():
+    arm = ", 1 đầu kim" if r["Một đầu kim (Single-armed)"].strip() == "Có" else ""
+    cards.append({"front": code,
+                  "back": f"{r['Cỡ chỉ (USP)']} {r['Loại chỉ'].split(',')[0]} {r['Chiều dài chỉ']}{arm} · {r['Kiểu đầu kim']} {r['Chiều dài kim']}",
+                  "detail": f"Ứng dụng: {r['Ứng dụng chính']}. Độ cong: {r['Độ cong']}. Mã kim: {r['Mã kim']}. Chiều dài chỉ: {r['Chiều dài chỉ']}."})
+deck("chi-ma-all", "Bảng mã chỉ đầy đủ", "Chỉ khâu nhãn khoa",
+     f"Toàn bộ {len(cards)} mã chỉ khâu nhãn khoa trong catalogue.", cards,
+     "Mã chỉ {front} là gì?", "Mã nào là {back}?", code=True)
+
 # 12. Kìm vi phẫu + móc mở vùng bè
 def tip_name(t):
     t = t.split(" (")[0]
@@ -185,6 +218,38 @@ for c in h["codes"]:
 deck("vi-phau", "Kìm vi phẫu & móc mở vùng bè", "Dụng cụ vi phẫu",
      "Đọc mã: M + dạng đầu kìm (SQ vuông, RD tròn, IL ILM) + gauge (25, 27) + A28 (Wide Grip 28 mm); không hậu tố là Slim Grip 33 mm.",
      cards, "Mã {front} là dụng cụ gì?", "Mã nào là {back}?", code=True)
+
+# 12b. Ứng dụng và cách dùng dụng cụ vi phẫu (trang Kìm vi phẫu, Móc mở vùng bè trên wiki)
+deck("vp-ud", "Ứng dụng & cách dùng vi phẫu", "Dụng cụ vi phẫu",
+     "Kìm vi phẫu và móc mở vùng bè dùng trong ca mổ nào, thao tác và bảo quản ra sao.",
+     [{"front": "Kìm vi phẫu MANI dùng trong phẫu thuật nào?",
+       "back": "Phẫu thuật dịch kính, võng mạc qua hệ thống trocar (bóc màng trước võng mạc, bóc màng giới hạn trong ILM)",
+       "wrong": ["Phẫu thuật Phaco tán nhuyễn thể thủy tinh", "Phẫu thuật cắt mộng thịt", "Phẫu thuật cắt bè củng giác mạc"]},
+      {"front": "Đưa kìm vi phẫu vào và rút ra khỏi mắt thế nào?",
+       "back": "Khi đầu kìm đóng, qua canuyn / cổng cùng gauge với kìm",
+       "wrong": ["Khi đầu kìm mở để kẹp mô ngay", "Qua cổng lớn hơn kìm 2 gauge cho dễ đưa vào", "Rút ra khi đầu kìm còn đang kẹp mô"]},
+      {"front": "Lưu ý khi thao tác kìm vi phẫu trong mắt?",
+       "back": "Tránh chạm đầu cắt dịch kính, không ấn quá mức (gãy, cong), gỡ mô bám vào đầu kìm sớm",
+       "wrong": ["Ấn mạnh để đầu kìm bám chắc mô", "Dùng đầu kìm gạt đầu cắt dịch kính sang bên", "Để mô bám lại đầu kìm tới cuối ca mới gỡ"]},
+      {"front": "Kìm vi phẫu có tái sử dụng được không?",
+       "back": "Không tái sử dụng, không tiệt trùng lại",
+       "wrong": ["Tái sử dụng sau khi hấp tiệt trùng", "Dùng lại tối đa 5 lần", "Tái sử dụng nếu đầu kìm chưa cong"]},
+      {"front": "Kìm vi phẫu làm bằng vật liệu gì?",
+       "back": "Đầu kìm, thân kìm, ống gia cố bằng thép không gỉ; tay cầm bằng polyacetal",
+       "wrong": ["Toàn bộ bằng titan", "Đầu kìm bằng nhựa, tay cầm bằng thép", "Thân kìm bằng nhôm, tay cầm bằng silicone"]},
+      {"front": "Bảo quản kìm vi phẫu thế nào?",
+       "back": "Tránh làm hỏng, thủng bao bì; không để nơi có clo, iốt, axit hoặc kiềm mạnh",
+       "wrong": ["Ngâm trong dung dịch iốt để giữ vô khuẩn", "Bảo quản cùng hoá chất khử khuẩn chứa clo", "Mở bao bì sẵn để kiểm tra trước ca mổ"]},
+      {"front": "Móc mở vùng bè MANI dùng cho phẫu thuật nào?",
+       "back": "Phẫu thuật glôcôm: mở vùng bè (trabeculotomy) từ phía trong tiền phòng",
+       "wrong": ["Phẫu thuật dịch kính, võng mạc", "Phẫu thuật Phaco", "Phẫu thuật cắt mộng thịt"]},
+      {"front": "Móc mở vùng bè đưa vào mắt qua đâu?",
+       "back": "Qua đường rạch cổng bên từ 1 mm, tạo bằng dao tạo cổng bên MSP",
+       "wrong": ["Qua đường rạch chính 2,75 mm tạo bằng dao MSL", "Qua cổng trocar 25G tạo bằng dao MVR", "Qua vạt củng mạc tạo bằng dao MCU"]},
+      {"front": "Mở vùng bè khác cắt bè củng giác mạc thế nào?",
+       "back": "Mở vùng bè rạch mở vào ống Schlemm từ phía trong tiền phòng; cắt bè củng giác mạc (trabeculectomy) tạo vạt củng mạc, cắt bè rồi khâu vạt",
+       "wrong": ["Hai tên gọi của cùng một phẫu thuật", "Mở vùng bè phải tạo vạt củng mạc rồi khâu lại", "Cắt bè củng giác mạc làm hoàn toàn từ phía trong tiền phòng"]}],
+     "{front}", None, tf="{front} Trả lời: {back}.")
 
 # ---------- Kim phẫu thuật Eyeless ----------
 efam = {f["id"]: f for f in eye["families"]}
@@ -520,7 +585,9 @@ path = [
                  L("dao-2", "Màu cán & ứng dụng", ["dao-mau", "dao-ungdung"], ["mcq", "match", "tf"]),
                  L("dao-3", "Biến thể dao", ["dao-bienthe"], ["mcq", "type", "tf"]),
                  L("dao-4", "Dao trong ca mổ", ["dao-buoc"], ["mcq", "order"], seq=["phaco"]),
-                 L("dao-5", "Công nghệ dao", ["cn-dao", "cn-kim-nam"], ["pic", "mcq", "match", "tf"])]},
+                 L("dao-5", "Công nghệ dao", ["cn-dao", "cn-kim-nam"], ["pic", "mcq", "match", "tf"]),
+                 L("dao-6", "Thông số kỹ thuật", ["dao-ts"], ["mcq", "tf"]),
+                 L("dao-7", "Mã dao chi tiết", ["dao-sku"], ["mcq", "type", "tf"])]},
     {"id": "chi", "title": "Chỉ khâu nhãn khoa", "sub": "Loại chỉ, đầu kim, độ cong, mã chỉ", "color": "#23956A",
      "cover": img("chi", "hero"),
      "lessons": [L("chi-1", "Loại chỉ & nhãn hộp", ["chi-loai", "chi-nhan"], ["pic", "choosepic", "mcq", "tf"]),
@@ -528,7 +595,8 @@ path = [
                  L("chi-3", "Độ cong & cỡ chỉ", ["kim-cong"], ["mcq", "type", "order", "tf"], seq=["chi-cong", "usp"]),
                  L("chi-4", "Chọn chỉ theo phẫu thuật", ["chi-phauthuat"], ["pic", "mcq", "tf"]),
                  L("chi-5", "Đọc mã chỉ", ["chi-ma"], ["mcq", "type", "tf"]),
-                 L("chi-6", "Công nghệ kim & chỉ", ["cn-kim"], ["pic", "choosepic", "mcq", "match", "tf"])]},
+                 L("chi-6", "Công nghệ kim & chỉ", ["cn-kim"], ["pic", "choosepic", "mcq", "match", "tf"]),
+                 L("chi-7", "Bảng mã chỉ đầy đủ", ["chi-ma-all"], ["mcq", "type", "tf"])]},
     {"id": "eye", "title": "Kim Eyeless", "sub": "27 mũi kim, thân kim, độ cong, đọc mã", "color": "#6A55CF",
      "cover": img("eyeless", "cover-needle"),
      "lessons": [L("eye-1", "Nhóm mũi kim", ["eye-nhom", "eye-nhom-dd"], ["mcq", "tf", "match"]),
@@ -539,7 +607,8 @@ path = [
     {"id": "vp", "title": "Dụng cụ vi phẫu", "sub": "Kìm vi phẫu và móc mở vùng bè", "color": "#D9822B",
      "cover": img("nhan-khoa", "forceps-product"),
      "lessons": [L("vp-1", "Đọc mã kìm & móc", ["vi-phau"], ["mcq", "type", "tf"]),
-                 L("vp-2", "Điểm bán hàng", ["cn-viphau"], ["pic", "choosepic", "mcq", "tf"])]},
+                 L("vp-2", "Điểm bán hàng", ["cn-viphau"], ["pic", "choosepic", "mcq", "tf"]),
+                 L("vp-3", "Ứng dụng & cách dùng", ["vp-ud"], ["mcq", "tf"])]},
     {"id": "mp", "title": "Kìm đính da Manipler", "sub": "Ngoại khoa: ghim da và kìm tháo ghim", "color": "#1C8C9E",
      "cover": img("ngoai-khoa", "manipler-az-dsx"),
      "lessons": [L("mp-1", "Danh mục Manipler", ["mp-sp"], ["pic", "choosepic", "type", "mcq", "tf"]),

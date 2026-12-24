@@ -649,6 +649,777 @@ window.MANI_DECKS = [
   ]
  },
  {
+  "id": "dao-sku",
+  "title": "Mã dao chi tiết",
+  "group": "Dao nhãn khoa",
+  "desc": "114 mã đặt hàng của 9 nhóm dao, kèm kích thước lưỡi.",
+  "q": "Mã {front} là dao gì?",
+  "rq": "Mã nào là {back}?",
+  "cards": [
+   {
+    "front": "MSL10",
+    "back": "Dao rạch 1,0 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 1,00 mm, Chiều dài phần gập góc 8,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL11",
+    "back": "Dao rạch 1,1 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 1,10 mm, Chiều dài phần gập góc 8,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL12",
+    "back": "Dao rạch 1,2 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 1,20 mm, Chiều dài phần gập góc 8,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL13",
+    "back": "Dao rạch 1,3 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 1,30 mm, Chiều dài phần gập góc 8,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL14",
+    "back": "Dao rạch 1,4 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 1,40 mm, Chiều dài phần gập góc 8,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL16",
+    "back": "Dao rạch 1,6 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 1,60 mm, Chiều dài phần gập góc 8,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL18",
+    "back": "Dao rạch 1,8 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 1,80 mm, Chiều dài phần gập góc 8,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL19",
+    "back": "Dao rạch 1,9 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 1,90 mm, Chiều dài phần gập góc 8,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL20",
+    "back": "Dao rạch 2,0 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,00 mm, Chiều dài phần gập góc 8,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL21",
+    "back": "Dao rạch 2,1 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,10 mm, Chiều dài phần gập góc 8,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL22",
+    "back": "Dao rạch 2,2 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,20 mm, Chiều dài phần gập góc 8,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL23",
+    "back": "Dao rạch 2,3 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,30 mm, Chiều dài phần gập góc 8,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL24",
+    "back": "Dao rạch 2,4 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,40 mm, Chiều dài phần gập góc 8,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL25",
+    "back": "Dao rạch 2,5 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,50 mm, Chiều dài phần gập góc 9,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL26",
+    "back": "Dao rạch 2,65 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,65 mm, Chiều dài phần gập góc 9,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL27",
+    "back": "Dao rạch 2,75 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,75 mm, Chiều dài phần gập góc 9,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL28",
+    "back": "Dao rạch 2,8 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,80 mm, Chiều dài phần gập góc 9,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL29",
+    "back": "Dao rạch 2,9 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,90 mm, Chiều dài phần gập góc 9,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL30",
+    "back": "Dao rạch 3,0 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 3,00 mm, Chiều dài phần gập góc 9,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL32",
+    "back": "Dao rạch 3,2 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 3,20 mm, Chiều dài phần gập góc 9,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL35",
+    "back": "Dao rạch 3,5 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 3,50 mm, Chiều dài phần gập góc 9,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSS10",
+    "back": "Dao rạch lưỡi thẳng 1,0 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 1,00 mm, Chiều dài phần gập góc không gập mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSS28",
+    "back": "Dao rạch lưỡi thẳng 2,8 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,80 mm, Chiều dài phần gập góc không gập mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSS30",
+    "back": "Dao rạch lưỡi thẳng 3,0 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 3,00 mm, Chiều dài phần gập góc không gập mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSS32",
+    "back": "Dao rạch lưỡi thẳng 3,2 mm",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 3,20 mm, Chiều dài phần gập góc không gập mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL20SH",
+    "back": "Dao rạch 2,0 mm (đầu ngắn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,00 mm, Chiều dài phần gập góc 6,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL21SH",
+    "back": "Dao rạch 2,1 mm (đầu ngắn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,10 mm, Chiều dài phần gập góc 6,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL22SH",
+    "back": "Dao rạch 2,2 mm (đầu ngắn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,20 mm, Chiều dài phần gập góc 6,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL23SH",
+    "back": "Dao rạch 2,3 mm (đầu ngắn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,30 mm, Chiều dài phần gập góc 6,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL24SH",
+    "back": "Dao rạch 2,4 mm (đầu ngắn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,40 mm, Chiều dài phần gập góc 6,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL25SH",
+    "back": "Dao rạch 2,5 mm (đầu ngắn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,50 mm, Chiều dài phần gập góc 7,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL26SH",
+    "back": "Dao rạch 2,65 mm (đầu ngắn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,65 mm, Chiều dài phần gập góc 7,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL27SH",
+    "back": "Dao rạch 2,75 mm (đầu ngắn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,75 mm, Chiều dài phần gập góc 7,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL28SH",
+    "back": "Dao rạch 2,8 mm (đầu ngắn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,80 mm, Chiều dài phần gập góc 7,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL29SH",
+    "back": "Dao rạch 2,9 mm (đầu ngắn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,90 mm, Chiều dài phần gập góc 7,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL30SH",
+    "back": "Dao rạch 3,0 mm (đầu ngắn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 3,00 mm, Chiều dài phần gập góc 7,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL10SK",
+    "back": "Dao rạch 1,0 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL12SK",
+    "back": "Dao rạch 1,2 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL14SK",
+    "back": "Dao rạch 1,4 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL18SK",
+    "back": "Dao rạch 1,8 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL20SK",
+    "back": "Dao rạch 2,0 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL22SK",
+    "back": "Dao rạch 2,2 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL23SK",
+    "back": "Dao rạch 2,3 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL24SK",
+    "back": "Dao rạch 2,4 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL25SK",
+    "back": "Dao rạch 2,5 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL26SK",
+    "back": "Dao rạch 2,65 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL27SK",
+    "back": "Dao rạch 2,75 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL28SK",
+    "back": "Dao rạch 2,8 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL30SK",
+    "back": "Dao rạch 3,0 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL32SK",
+    "back": "Dao rạch 3,2 mm (an toàn)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. ",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL18AB",
+    "back": "Dao rạch cong 1,8 mm (W 1,7 · H 0,3 mm)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 1,8 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL20AB",
+    "back": "Dao rạch cong 2,0 mm (W 1,85 · H 0,35 mm)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL22AB",
+    "back": "Dao rạch cong 2,2 mm (W 2,05 · H 0,35 mm)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,2 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL23AB",
+    "back": "Dao rạch cong 2,3 mm (W 2,2 · H 0,35 mm)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,3 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL25AB",
+    "back": "Dao rạch cong 2,5 mm (W 2,4 · H 0,35 mm)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,5 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL26AB",
+    "back": "Dao rạch cong 2,65 mm (W 2,5 · H 0,35 mm)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,65 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL28AB",
+    "back": "Dao rạch cong 2,8 mm (W 2,6 · H 0,4 mm)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,8 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL29AB",
+    "back": "Dao rạch cong 2,9 mm (W 2,7 · H 0,45 mm)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 2,9 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL30AB",
+    "back": "Dao rạch cong 3,0 mm (W 2,8 · H 0,45 mm)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 3,0 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL32AB",
+    "back": "Dao rạch cong 3,2 mm (W 3,0 · H 0,55 mm)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 3,2 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSL34AB",
+    "back": "Dao rạch cong 3,4 mm (W 3,2 · H 0,55 mm)",
+    "detail": "Dao rạch (Slit Knife), cán màu đỏ. Bề rộng lưỡi tối đa 3,4 mm.",
+    "color": "#E2353C"
+   },
+   {
+    "front": "MSP10",
+    "back": "Tạo cổng 1,0 mm góc 45°",
+    "detail": "Dao tạo cổng bên (Side Port Knife), cán màu xanh dương nhạt. ",
+    "color": "#7CC3E8"
+   },
+   {
+    "front": "MSP10L",
+    "back": "Tạo cổng 1,0 mm góc 30°",
+    "detail": "Dao tạo cổng bên (Side Port Knife), cán màu xanh dương nhạt. ",
+    "color": "#7CC3E8"
+   },
+   {
+    "front": "MST00",
+    "back": "Dao thẳng 0°",
+    "detail": "Dao thẳng (Straight Knife), cán màu hồng. ",
+    "color": "#EE93C3"
+   },
+   {
+    "front": "MST15",
+    "back": "Dao thẳng 15°",
+    "detail": "Dao thẳng (Straight Knife), cán màu hồng. ",
+    "color": "#EE93C3"
+   },
+   {
+    "front": "MST22",
+    "back": "Dao thẳng 22,5°",
+    "detail": "Dao thẳng (Straight Knife), cán màu hồng. ",
+    "color": "#EE93C3"
+   },
+   {
+    "front": "MST30",
+    "back": "Dao thẳng 30°",
+    "detail": "Dao thẳng (Straight Knife), cán màu hồng. ",
+    "color": "#EE93C3"
+   },
+   {
+    "front": "MST45",
+    "back": "Dao thẳng 45°",
+    "detail": "Dao thẳng (Straight Knife), cán màu hồng. ",
+    "color": "#EE93C3"
+   },
+   {
+    "front": "MST15MK",
+    "back": "Dao thẳng 15° (có vạch)",
+    "detail": "Dao thẳng (Straight Knife), cán màu hồng. ",
+    "color": "#EE93C3"
+   },
+   {
+    "front": "MST22MK",
+    "back": "Dao thẳng 22,5° (có vạch)",
+    "detail": "Dao thẳng (Straight Knife), cán màu hồng. ",
+    "color": "#EE93C3"
+   },
+   {
+    "front": "MST15SK",
+    "back": "Dao thẳng 15° (an toàn)",
+    "detail": "Dao thẳng (Straight Knife), cán màu hồng. ",
+    "color": "#EE93C3"
+   },
+   {
+    "front": "MST22SK",
+    "back": "Dao thẳng 22,5° (an toàn)",
+    "detail": "Dao thẳng (Straight Knife), cán màu hồng. ",
+    "color": "#EE93C3"
+   },
+   {
+    "front": "MST30SK",
+    "back": "Dao thẳng 30° (an toàn)",
+    "detail": "Dao thẳng (Straight Knife), cán màu hồng. ",
+    "color": "#EE93C3"
+   },
+   {
+    "front": "MCU20",
+    "back": "Dao lưỡi liềm vát lên 2,0 mm",
+    "detail": "Dao lưỡi liềm (Crescent Knife), cán màu vàng. Bề rộng lưỡi tối đa 2,00 mm, Chiều dài phần gập góc 6,5 mm, Góc gập 60°°.",
+    "color": "#F1C21B"
+   },
+   {
+    "front": "MCU26",
+    "back": "Dao lưỡi liềm vát lên 2,3 mm",
+    "detail": "Dao lưỡi liềm (Crescent Knife), cán màu vàng. Bề rộng lưỡi tối đa 2,30 mm, Chiều dài phần gập góc 6,5 mm, Góc gập 60°°.",
+    "color": "#F1C21B"
+   },
+   {
+    "front": "MCD26",
+    "back": "Dao lưỡi liềm vát xuống 2,3 mm",
+    "detail": "Dao lưỡi liềm (Crescent Knife), cán màu vàng. Bề rộng lưỡi tối đa 2,30 mm, Chiều dài phần gập góc 6,5 mm, Góc gập 60°°.",
+    "color": "#F1C21B"
+   },
+   {
+    "front": "MCS26",
+    "back": "Dao lưỡi liềm thẳng 2,3 mm",
+    "detail": "Dao lưỡi liềm (Crescent Knife), cán màu vàng. Bề rộng lưỡi tối đa 2,30 mm, Chiều dài phần gập góc không gập mm, Góc gập 0°.",
+    "color": "#F1C21B"
+   },
+   {
+    "front": "MCU20SH",
+    "back": "Dao lưỡi liềm vát lên 2,0 mm (đầu ngắn)",
+    "detail": "Dao lưỡi liềm (Crescent Knife), cán màu vàng. Bề rộng lưỡi tối đa 2,00 mm, Chiều dài phần gập góc 4,5 mm, Góc gập 60°°.",
+    "color": "#F1C21B"
+   },
+   {
+    "front": "MCU26SH",
+    "back": "Dao lưỡi liềm vát lên 2,3 mm (đầu ngắn)",
+    "detail": "Dao lưỡi liềm (Crescent Knife), cán màu vàng. Bề rộng lưỡi tối đa 2,30 mm, Chiều dài phần gập góc 4,5 mm, Góc gập 60°°.",
+    "color": "#F1C21B"
+   },
+   {
+    "front": "MCB10",
+    "back": "Dao lưỡi liềm nhỏ vát hai mặt 1,0 mm",
+    "detail": "Dao lưỡi liềm (Crescent Knife), cán màu vàng. Bề rộng lưỡi tối đa 1,00 mm, Chiều dài phần gập góc 6,5 mm, Góc gập 25°°.",
+    "color": "#F1C21B"
+   },
+   {
+    "front": "MCB12",
+    "back": "Dao lưỡi liềm nhỏ vát hai mặt 1,25 mm",
+    "detail": "Dao lưỡi liềm (Crescent Knife), cán màu vàng. Bề rộng lưỡi tối đa 1,25 mm, Chiều dài phần gập góc 6,5 mm, Góc gập 25°°.",
+    "color": "#F1C21B"
+   },
+   {
+    "front": "MCU20SK",
+    "back": "Dao lưỡi liềm vát lên 2,0 mm (an toàn)",
+    "detail": "Dao lưỡi liềm (Crescent Knife), cán màu vàng. Góc gập 60°°.",
+    "color": "#F1C21B"
+   },
+   {
+    "front": "MCU26SK",
+    "back": "Dao lưỡi liềm vát lên 2,3 mm (an toàn)",
+    "detail": "Dao lưỡi liềm (Crescent Knife), cán màu vàng. Góc gập 60°°.",
+    "color": "#F1C21B"
+   },
+   {
+    "front": "MRS26",
+    "back": "Dao rạch R 2,6 mm",
+    "detail": "Dao rạch R (cấy ghép) (R Slit Knife (Implant)), cán màu xanh dương. ",
+    "color": "#2F7BC8"
+   },
+   {
+    "front": "MRS32",
+    "back": "Dao rạch R 3,2 mm",
+    "detail": "Dao rạch R (cấy ghép) (R Slit Knife (Implant)), cán màu xanh dương. ",
+    "color": "#2F7BC8"
+   },
+   {
+    "front": "MRS35",
+    "back": "Dao rạch R 3,5 mm",
+    "detail": "Dao rạch R (cấy ghép) (R Slit Knife (Implant)), cán màu xanh dương. ",
+    "color": "#2F7BC8"
+   },
+   {
+    "front": "MRS37",
+    "back": "Dao rạch R 3,75 mm",
+    "detail": "Dao rạch R (cấy ghép) (R Slit Knife (Implant)), cán màu xanh dương. ",
+    "color": "#2F7BC8"
+   },
+   {
+    "front": "MRS41",
+    "back": "Dao rạch R 4,1 mm",
+    "detail": "Dao rạch R (cấy ghép) (R Slit Knife (Implant)), cán màu xanh dương. ",
+    "color": "#2F7BC8"
+   },
+   {
+    "front": "MRS52",
+    "back": "Dao rạch R 5,2 mm",
+    "detail": "Dao rạch R (cấy ghép) (R Slit Knife (Implant)), cán màu xanh dương. ",
+    "color": "#2F7BC8"
+   },
+   {
+    "front": "MRS55",
+    "back": "Dao rạch R 5,5 mm",
+    "detail": "Dao rạch R (cấy ghép) (R Slit Knife (Implant)), cán màu xanh dương. ",
+    "color": "#2F7BC8"
+   },
+   {
+    "front": "MVR19",
+    "back": "Dao MVR 19G",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 1,5 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR20",
+    "back": "Dao MVR 20G",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 1,2 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR23",
+    "back": "Dao MVR 23G",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 0,9 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR24",
+    "back": "Dao MVR 24G",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 0,8 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR25",
+    "back": "Dao MVR 25G (đường cắt củng mạc 25G, ống dẫn 23G)",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 0,55 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR19A",
+    "back": "Dao MVR góc 19G",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 1,5 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR20A",
+    "back": "Dao MVR góc 20G",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 1,2 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR21A",
+    "back": "Dao MVR góc 21G",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 1,1 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR23A",
+    "back": "Dao MVR góc 23G",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 0,9 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR24A",
+    "back": "Dao MVR góc 24G",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 0,8 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR23AD",
+    "back": "Dao MVR góc 23G",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 0,7 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MPK25",
+    "back": "Dao tạo cổng 25G",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 0,45 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MPK27",
+    "back": "Dao tạo cổng 27G",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 0,40 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR20ASK",
+    "back": "Dao MVR góc 20G (an toàn)",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 1,2 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR21ASK",
+    "back": "Dao MVR góc 21G (an toàn)",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 1,1 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR23ASK",
+    "back": "Dao MVR góc 23G (an toàn)",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 0,9 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MVR24ASK",
+    "back": "Dao MVR góc 24G (an toàn)",
+    "detail": "Dao MVR và dao tạo cổng (MVR Knife · Port Knife), cán màu xanh lá. Bề rộng lưỡi tối đa 0,8 mm.",
+    "color": "#27B06E"
+   },
+   {
+    "front": "MGL24",
+    "back": "Dao golf / dao củng mạc 2,4 mm",
+    "detail": "Dao golf / dao cắt mộng (Golf / Scleral Knife), cán màu nâu. ",
+    "color": "#A86A3D"
+   },
+   {
+    "front": "MLR50",
+    "back": "Dao LRI 500 µm",
+    "detail": "Dao LRI (LRI Knife), cán màu trắng. Chiều dài cán 0,500 mm.",
+    "color": "#E8ECF0"
+   },
+   {
+    "front": "MLR55",
+    "back": "Dao LRI 550 µm",
+    "detail": "Dao LRI (LRI Knife), cán màu trắng. Chiều dài cán 0,550 mm.",
+    "color": "#E8ECF0"
+   },
+   {
+    "front": "MLR60",
+    "back": "Dao LRI 600 µm",
+    "detail": "Dao LRI (LRI Knife), cán màu trắng. Chiều dài cán 0,600 mm.",
+    "color": "#E8ECF0"
+   },
+   {
+    "front": "MLR65",
+    "back": "Dao LRI 650 µm",
+    "detail": "Dao LRI (LRI Knife), cán màu trắng. Chiều dài cán 0,650 mm.",
+    "color": "#E8ECF0"
+   },
+   {
+    "front": "MDP30",
+    "back": "Dao tạo rãnh độ sâu 300 µm",
+    "detail": "Dao tạo rãnh (Depth Knife), cán màu trắng. ",
+    "color": "#E8ECF0"
+   },
+   {
+    "front": "MDP35",
+    "back": "Dao tạo rãnh độ sâu 350 µm",
+    "detail": "Dao tạo rãnh (Depth Knife), cán màu trắng. ",
+    "color": "#E8ECF0"
+   }
+  ],
+  "code": true
+ },
+ {
+  "id": "dao-ts",
+  "title": "Thông số kỹ thuật dao",
+  "group": "Dao nhãn khoa",
+  "desc": "Thông số chung của mọi dao nhãn khoa MANI và ký hiệu kích thước trên bản vẽ.",
+  "q": "{front} của dao nhãn khoa MANI?",
+  "rq": "Thông số \"{back}\" là gì?",
+  "cards": [
+   {
+    "front": "Mục đích sử dụng",
+    "back": "Rạch và chọc vào nhãn cầu"
+   },
+   {
+    "front": "Vật liệu lưỡi",
+    "back": "Thép không gỉ austenit JIS G 4308 SUS302 (chứa niken và crôm)"
+   },
+   {
+    "front": "Độ cứng lưỡi",
+    "back": "Độ cứng Vickers ≥ 500 Hv"
+   },
+   {
+    "front": "Phủ silicone",
+    "back": "Có, trừ dao golf và dao có nắp chắn (dao an toàn)"
+   },
+   {
+    "front": "Vật liệu cán",
+    "back": "PBT; polycarbonate với dao có nắp chắn; nhựa nhiệt dẻo độ bền cao với dòng an toàn SK"
+   },
+   {
+    "front": "Đường kính cán",
+    "back": "5,9 ± 0,5 mm"
+   },
+   {
+    "front": "Tiệt trùng",
+    "back": "Ethylene oxide (EO), SAL 10⁻⁶, túi Tyvek"
+   },
+   {
+    "front": "Hạn dùng",
+    "back": "5 năm; 3 năm với dao thẳng an toàn MST-SK và dao LRI MLR"
+   },
+   {
+    "front": "Đóng gói",
+    "back": "6 cái/hộp"
+   },
+   {
+    "front": "Phân loại",
+    "back": "EU MDD: Class IIa, Rule 6 · FDA: Class 1"
+   },
+   {
+    "front": "Ký hiệu kích thước A",
+    "back": "Chiều dài cán",
+    "detail": "Handle length"
+   },
+   {
+    "front": "Ký hiệu kích thước B",
+    "back": "Chiều dài phần gập góc",
+    "detail": "Angle length"
+   },
+   {
+    "front": "Ký hiệu kích thước C",
+    "back": "Góc gập",
+    "detail": "Angle"
+   },
+   {
+    "front": "Ký hiệu kích thước D",
+    "back": "Độ dày lưỡi",
+    "detail": "Blade thickness"
+   },
+   {
+    "front": "Ký hiệu kích thước E",
+    "back": "Bề rộng lưỡi tối đa",
+    "detail": "Maximum blade width"
+   }
+  ],
+  "tf": "{front}: {back}"
+ },
+ {
   "id": "chi-phauthuat",
   "title": "Chọn chỉ theo phẫu thuật",
   "group": "Chỉ khâu nhãn khoa",
@@ -930,6 +1701,952 @@ window.MANI_DECKS = [
   "code": true
  },
  {
+  "id": "chi-ma-all",
+  "title": "Bảng mã chỉ đầy đủ",
+  "group": "Chỉ khâu nhãn khoa",
+  "desc": "Toàn bộ 187 mã chỉ khâu nhãn khoa trong catalogue.",
+  "q": "Mã chỉ {front} là gì?",
+  "rq": "Mã nào là {back}?",
+  "cards": [
+   {
+    "front": "0550S",
+    "back": "11-0 Nylon Đen 13cm, 1 đầu kim · Kim tròn 4.0mm",
+    "detail": "Ứng dụng: Cho phòng thí nghiệm. Độ cong: 3/8 vòng 135°. Mã kim: OE04-05. Chiều dài chỉ: 13cm."
+   },
+   {
+    "front": "1000",
+    "back": "11-0 Nylon Đen 20cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-10. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "1000S",
+    "back": "11-0 Nylon Đen 10cm, 1 đầu kim · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-10. Chiều dài chỉ: 10cm."
+   },
+   {
+    "front": "1403",
+    "back": "11-0 Nylon Đen 20cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-14. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "1476",
+    "back": "11-0 Nylon Đen 30cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1478S",
+    "back": "11-0 Nylon Đen 10cm, 1 đầu kim · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 10cm."
+   },
+   {
+    "front": "1401",
+    "back": "10-0 Nylon Đen 30cm · Kim hình thang 5.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: Kim cong kép 90°/50°. Mã kim: ZB05-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1401S",
+    "back": "10-0 Nylon Đen 15cm, 1 đầu kim · Kim hình thang 5.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: Kim cong kép 90°/50°. Mã kim: ZB05-14. Chiều dài chỉ: 15cm."
+   },
+   {
+    "front": "1474",
+    "back": "10-0 Nylon Đen 20cm · Kim hình thang 5.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: Kim cong kép 90°/50°. Mã kim: ZB05-14. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "1001",
+    "back": "10-0 Nylon Đen 30cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-10. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1404",
+    "back": "10-0 Nylon Đen 30cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1404S",
+    "back": "10-0 Nylon Đen 15cm, 1 đầu kim · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-14. Chiều dài chỉ: 15cm."
+   },
+   {
+    "front": "1482",
+    "back": "10-0 Nylon Đen 15cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-14. Chiều dài chỉ: 15cm."
+   },
+   {
+    "front": "2000",
+    "back": "10-0 Nylon Đen 30cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1406",
+    "back": "10-0 Nylon Đen 30cm · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1406S",
+    "back": "10-0 Nylon Đen 15cm, 1 đầu kim · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 15cm."
+   },
+   {
+    "front": "1468S",
+    "back": "10-0 Nylon Đen 6cm, 1 đầu kim · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 6cm."
+   },
+   {
+    "front": "1452",
+    "back": "10-0 Nylon Đen 15cm · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 15cm."
+   },
+   {
+    "front": "2002",
+    "back": "10-0 Nylon Đen 30cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2002S",
+    "back": "10-0 Nylon Đen 15cm, 1 đầu kim · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 15cm."
+   },
+   {
+    "front": "1410",
+    "back": "10-0 Nylon Đen 30cm · Kim hình thang 7.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 1/2 vòng 180°. Mã kim: ZH07-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1410S",
+    "back": "10-0 Nylon Đen 15cm, 1 đầu kim · Kim hình thang 7.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 1/2 vòng 180°. Mã kim: ZH07-14. Chiều dài chỉ: 15cm."
+   },
+   {
+    "front": "1053S",
+    "back": "10-0 Nylon Đen 20cm, 1 đầu kim · Kim tròn 4.0mm",
+    "detail": "Ứng dụng: Khâu kết mạc trong phẫu thuật Glaucoma. Độ cong: 3/8 vòng 135°. Mã kim: TE04-10. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "1052S",
+    "back": "10-0 Nylon Đen 20cm, 1 đầu kim · Kim tròn 5.0mm",
+    "detail": "Ứng dụng: Khâu kết mạc trong phẫu thuật Glaucoma. Độ cong: 3/8 vòng 135°. Mã kim: TE05-10. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "1475",
+    "back": "10-0 Nylon Đen 30cm · Kim tròn 5.5mm",
+    "detail": "Ứng dụng: Khâu kết mạc trong phẫu thuật Glaucoma. Độ cong: 7/16 vòng 158°. Mã kim: TG055-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1459",
+    "back": "10-0 Nylon Đen 45cm · Kim tròn 6.0mm",
+    "detail": "Ứng dụng: Khâu kết mạc trong phẫu thuật Glaucoma. Độ cong: 3/8 vòng 135°. Mã kim: TE06-14. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "1459S",
+    "back": "10-0 Nylon Đen 13cm, 1 đầu kim · Kim tròn 6.0mm",
+    "detail": "Ứng dụng: Khâu kết mạc trong phẫu thuật Glaucoma. Độ cong: 3/8 vòng 135°. Mã kim: TE06-14. Chiều dài chỉ: 13cm."
+   },
+   {
+    "front": "1430",
+    "back": "10-0 Nylon Đen 30cm · Kim tròn thân chữ nhật 6.5mm",
+    "detail": "Ứng dụng: Khâu kết mạc trong phẫu thuật Glaucoma. Độ cong: 3/8 vòng 135°. Mã kim: OVE065-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1430S",
+    "back": "10-0 Nylon Đen 15cm, 1 đầu kim · Kim tròn thân chữ nhật 6.5mm",
+    "detail": "Ứng dụng: Khâu kết mạc trong phẫu thuật Glaucoma. Độ cong: 3/8 vòng 135°. Mã kim: OVE065-14. Chiều dài chỉ: 15cm."
+   },
+   {
+    "front": "1432",
+    "back": "10-0 Nylon Đen 30cm · Kim tròn thân chữ nhật 6.0mm",
+    "detail": "Ứng dụng: Khâu kết mạc trong phẫu thuật Glaucoma. Độ cong: 7/16 vòng 158°. Mã kim: OVG06-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1433",
+    "back": "10-0 Nylon Đen 30cm · Kim tròn thân chữ nhật 6.0mm",
+    "detail": "Ứng dụng: Khâu kết mạc trong phẫu thuật Glaucoma. Độ cong: 3/8 vòng 135°. Mã kim: OVE06-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1415",
+    "back": "10-0 Polypropylene Xanh 30cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1417",
+    "back": "10-0 Polypropylene Xanh 30cm · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1417S",
+    "back": "10-0 Polypropylene Xanh 15cm, 1 đầu kim · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 15cm."
+   },
+   {
+    "front": "2021",
+    "back": "10-0 Polypropylene Xanh 30cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1402",
+    "back": "9-0 Nylon Đen 30cm · Kim hình thang 5.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: Kim cong kép 90°/50°. Mã kim: ZB05-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1405",
+    "back": "9-0 Nylon Đen 30cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1407",
+    "back": "9-0 Nylon Đen 30cm · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1407S",
+    "back": "9-0 Nylon Đen 15cm, 1 đầu kim · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 15cm."
+   },
+   {
+    "front": "2003",
+    "back": "9-0 Nylon Đen 30cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2003S",
+    "back": "9-0 Nylon Đen 15cm, 1 đầu kim · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 15cm."
+   },
+   {
+    "front": "1453",
+    "back": "9-0 Lụa nguyên bản Xanh 45cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-14. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "1413",
+    "back": "9-0 Lụa nguyên bản Xanh 45cm · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "1413S",
+    "back": "9-0 Lụa nguyên bản Xanh 20cm, 1 đầu kim · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "1480",
+    "back": "9-0 Lụa nguyên bản Xanh 15cm · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 15cm."
+   },
+   {
+    "front": "2020",
+    "back": "9-0 Lụa nguyên bản Xanh 45cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2020S",
+    "back": "9-0 Lụa nguyên bản Xanh 20cm, 1 đầu kim · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "1450",
+    "back": "9-0 Lụa nguyên bản Xanh 45cm · Kim tròn 6.0mm",
+    "detail": "Ứng dụng: Khâu kết mạc trong phẫu thuật Glaucoma. Độ cong: 3/8 vòng 135°. Mã kim: TE06-14. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "1416",
+    "back": "9-0 Polypropylene Xanh 30cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1418",
+    "back": "9-0 Polypropylene Xanh 30cm · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2022",
+    "back": "9-0 Polypropylene Xanh 30cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc, giác mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1421",
+    "back": "8-0 Nylon Đen 30cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2054",
+    "back": "8-0 Nylon Đen 30cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc. Độ cong: 1/4 vòng 90°. Mã kim: ZK065-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2056",
+    "back": "8-0 Nylon Đen 30cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2028",
+    "back": "8-0 Nylon Đen 30cm · Kim hình thang 7.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc. Độ cong: 1/2 vòng 180°. Mã kim: ZH07-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2461",
+    "back": "8-0 Nylon Đen 50cm · Kim tam giác ngược 11.0mm",
+    "detail": "Ứng dụng: Khâu da. Độ cong: 3/8 vòng 135°. Mã kim: RE11-24. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "2461S",
+    "back": "8-0 Nylon Đen 50cm · Kim tam giác ngược 11.0mm",
+    "detail": "Ứng dụng: Khâu da. Độ cong: 3/8 vòng 135°. Mã kim: RE11-24. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "1467",
+    "back": "8-0 Lụa Đen 45cm · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-18. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2023",
+    "back": "8-0 Lụa Đen 45cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2023S",
+    "back": "8-0 Lụa Đen 20cm, 1 đầu kim · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "1419",
+    "back": "8-0 Lụa nguyên bản Xanh 45cm · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2024",
+    "back": "8-0 Lụa nguyên bản Xanh 45cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2024S",
+    "back": "8-0 Lụa nguyên bản Xanh 20cm, 1 đầu kim · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "2051",
+    "back": "8-0 Lụa nguyên bản Xanh 30cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2019",
+    "back": "8-0 Lụa nguyên bản Xanh 45cm · Kim hình thang 7.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 1/2 vòng 180°. Mã kim: ZH07-20. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "1466",
+    "back": "8-0 Lụa nguyên bản Xanh 45cm · Kim tròn 6.0mm",
+    "detail": "Ứng dụng: Khâu kết mạc trong phẫu thuật Glaucoma. Độ cong: 3/8 vòng 135°. Mã kim: TE06-14. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "1490",
+    "back": "8-0 PGA tự tiêu Tím 30cm · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE06-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2090",
+    "back": "8-0 PGA tự tiêu Tím 30cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2090S",
+    "back": "8-0 PGA tự tiêu Tím 20cm, 1 đầu kim · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "1491",
+    "back": "8-0 PGA tự tiêu Tím 30cm · Kim tròn 6.0mm",
+    "detail": "Ứng dụng: Khâu kết mạc trong phẫu thuật Glaucoma. Độ cong: 3/8 vòng 135°. Mã kim: TE06-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1457",
+    "back": "7-0 Nylon Đen 30cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2058",
+    "back": "7-0 Nylon Đen 30cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2855",
+    "back": "7-0 Nylon Đen 45cm · Kim hình thang 8.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE08-28. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2455S",
+    "back": "7-0 Nylon Đen 45cm, 1 đầu kim · Kim tam giác ngược 7.0mm",
+    "detail": "Ứng dụng: Khâu da. Độ cong: 3/8 vòng 135°. Mã kim: RE07-24. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2457S",
+    "back": "7-0 Nylon Đen 50cm, 1 đầu kim · Kim tam giác ngược 9.0mm",
+    "detail": "Ứng dụng: Khâu da. Độ cong: 3/8 vòng 135°. Mã kim: RE09-24. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "2463",
+    "back": "7-0 Nylon Đen 30cm · Kim tam giác ngược 11.0mm",
+    "detail": "Ứng dụng: Khâu da. Độ cong: 3/8 vòng 135°. Mã kim: RE11-24. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "3361",
+    "back": "7-0 Nylon Đen 30cm · Kim chích 8.0mm",
+    "detail": "Ứng dụng: Khâu da. Độ cong: 3/8 vòng 135°. Mã kim: PE08-33. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "3361S",
+    "back": "7-0 Nylon Đen 45cm, 1 đầu kim · Kim chích 8.0mm",
+    "detail": "Ứng dụng: Khâu da. Độ cong: 3/8 vòng 135°. Mã kim: PE08-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3364",
+    "back": "7-0 Nylon Đen 50cm · Kim chích 11.0mm",
+    "detail": "Ứng dụng: Khâu da. Độ cong: 3/8 vòng 135°. Mã kim: PE11-33. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "3364S",
+    "back": "7-0 Nylon Đen 50cm, 1 đầu kim · Kim chích 11.0mm",
+    "detail": "Ứng dụng: Khâu da. Độ cong: 3/8 vòng 135°. Mã kim: PE11-33. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "3365",
+    "back": "7-0 Nylon Đen 30cm · Kim tròn đầu cắt 15.0mm",
+    "detail": "Ứng dụng: Khâu mi mắt (tái tạo và định hình rãnh mi). Độ cong: 3/8 vòng 135°. Mã kim: YE15-33. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "3388",
+    "back": "7-0 Nylon Trong 30cm · Kim tròn đầu cắt 15.0mm",
+    "detail": "Ứng dụng: Khâu mi mắt (tái tạo và định hình rãnh mi). Độ cong: 3/8 vòng 135°. Mã kim: YE15-33. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2008",
+    "back": "7-0 Lụa Đen 45cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2063",
+    "back": "7-0 Lụa Đen 30cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2008S",
+    "back": "7-0 Lụa Đen 30cm, 1 đầu kim · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2062S",
+    "back": "7-0 Lụa Đen 45cm, 1 đầu kim · Kim hình thang 8.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 1/2 vòng 180°. Mã kim: ZH08-20. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2860S",
+    "back": "7-0 Lụa Đen 50cm, 1 đầu kim · Kim chích 7.0mm",
+    "detail": "Ứng dụng: Khâu da. Độ cong: 3/8 vòng 135°. Mã kim: PE07-28. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "2068S",
+    "back": "7-0 Lụa Trắng 45cm, 1 đầu kim · Kim hình thang 8.0mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 1/2 vòng 180°. Mã kim: ZH08-20. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3306S",
+    "back": "7-0 Polypropylene Xanh 45cm, 1 đầu kim · Kim chích 8.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: PE08-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3307S",
+    "back": "7-0 Polypropylene Xanh 45cm, 1 đầu kim · Kim chích 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: PE11-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3309",
+    "back": "7-0 Polypropylene Xanh 30cm · Kim tròn đầu cắt 15.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: YE15-33. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "3313",
+    "back": "7-0 Polypropylene Xanh 60cm · Kim tròn đầu cắt 9.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: Y5E09-33. Chiều dài chỉ: 60cm."
+   },
+   {
+    "front": "3313S",
+    "back": "7-0 Polypropylene Xanh 50cm, 1 đầu kim · Kim tròn đầu cắt 9.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: Y5E09-33. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "3314",
+    "back": "7-0 Polypropylene Xanh 60cm · Kim tròn đầu cắt 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: Y5E11-33. Chiều dài chỉ: 60cm."
+   },
+   {
+    "front": "3314S",
+    "back": "7-0 Polypropylene Xanh 50cm, 1 đầu kim · Kim tròn đầu cắt 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: Y5E11-33. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "2091",
+    "back": "7-0 PGA tự tiêu Tím 30cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2091S",
+    "back": "7-0 PGA tự tiêu Tím 30cm, 1 đầu kim · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-20. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2092",
+    "back": "7-0 PGA tự tiêu Tím 45cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu củng mạc và kết mạc. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-20. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2854",
+    "back": "6-0 Nylon Đen 45cm · Kim hình thang 8.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: ZE08-28. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2859",
+    "back": "6-0 Nylon Đen 45cm · Kim hình thang 8.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 7/16 vòng 158°. Mã kim: ZG08-28. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2808",
+    "back": "6-0 Nylon Đen 30cm · Kim tam giác ngược 13.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: RE13-28. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2808S",
+    "back": "6-0 Nylon Đen 20cm, 1 đầu kim · Kim tam giác ngược 13.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: RE13-28. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "3379S",
+    "back": "6-0 Nylon Đen 30cm, 1 đầu kim · Kim chích 7.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: PE07-33. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "3362S",
+    "back": "6-0 Nylon Đen 50cm, 1 đầu kim · Kim chích 8.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 1/2 vòng 180°. Mã kim: PH08-33. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "3381S",
+    "back": "6-0 Nylon Đen 45cm, 1 đầu kim · Kim chích 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 1/2 vòng 180°. Mã kim: PH11-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3382",
+    "back": "6-0 Nylon Đen 50cm · Kim chích 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: PE11-33. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "3382S",
+    "back": "6-0 Nylon Đen 45cm, 1 đầu kim · Kim chích 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: PE11-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3853S",
+    "back": "6-0 Nylon Đen 45cm, 1 đầu kim · Kim chích 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: PE11-38. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3363S",
+    "back": "6-0 Nylon Đen 45cm, 1 đầu kim · Kim chích 13.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 1/2 vòng 180°. Mã kim: PH13-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3386",
+    "back": "6-0 Nylon Đen 30cm · Kim tròn đầu cắt 15.0mm",
+    "detail": "Ứng dụng: Khâu tạo hình nếp mí mắt. Độ cong: 3/8 vòng 135°. Mã kim: YE15-33. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "3387",
+    "back": "6-0 Nylon Trong 50cm · Kim chích 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: PE11-33. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "2804",
+    "back": "6-0 Lụa Đen 45cm · Kim hình thang 5.5mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 7/16 vòng 158°. Mã kim: ZG055-28. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2801",
+    "back": "6-0 Lụa Đen 45cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: ZE065-28. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3354S",
+    "back": "6-0 Lụa Đen 50cm, 1 đầu kim · Kim hình thang 10.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: ZE10-33. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "2853",
+    "back": "6-0 Lụa Đen 45cm · Kim tam giác ngược 7.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: RE07-28. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2805",
+    "back": "6-0 Lụa Đen 45cm · Kim tam giác ngược 8.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 5/16 vòng 113°. Mã kim: RI08-28. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3305",
+    "back": "6-0 Lụa Đen 45cm · Kim tam giác ngược 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: RE11-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3305S",
+    "back": "6-0 Lụa Đen 45cm, 1 đầu kim · Kim tam giác ngược 11.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát, khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: RE11-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3366",
+    "back": "6-0 Lụa Đen 55cm · Kim chích 10.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát, khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: PE10-33. Chiều dài chỉ: 55cm."
+   },
+   {
+    "front": "3356",
+    "back": "6-0 Lụa Đen 55cm · Kim tròn 13.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: TE13-33. Chiều dài chỉ: 55cm."
+   },
+   {
+    "front": "3353",
+    "back": "6-0 Lụa Đen 55cm · Kim tròn đầu cắt 13.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: YE13-33. Chiều dài chỉ: 55cm."
+   },
+   {
+    "front": "3850S",
+    "back": "6-0 Lụa Đen 60cm, 1 đầu kim · Kim tròn đầu cắt 14.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: YE14-38. Chiều dài chỉ: 60cm."
+   },
+   {
+    "front": "3310S",
+    "back": "6-0 Polypropylene Xanh 45cm, 1 đầu kim · Kim chích 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: PE11-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3312",
+    "back": "6-0 Polypropylene Xanh 30cm · Kim tròn đầu cắt 15.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: YE15-33. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "3316",
+    "back": "6-0 Polypropylene Xanh 60cm · Kim tròn đầu cắt 9.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: Y5E09-33. Chiều dài chỉ: 60cm."
+   },
+   {
+    "front": "3316S",
+    "back": "6-0 Polypropylene Xanh 50cm, 1 đầu kim · Kim tròn đầu cắt 9.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: Y5E09-33. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "3317",
+    "back": "6-0 Polypropylene Xanh 60cm · Kim tròn đầu cắt 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: Y5E11-33. Chiều dài chỉ: 60cm."
+   },
+   {
+    "front": "3317S",
+    "back": "6-0 Polypropylene Xanh 50cm, 1 đầu kim · Kim tròn đầu cắt 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: Y5E11-33. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "2490",
+    "back": "6-0 PGA tự tiêu Tím 45cm · Kim hình thang 6.5mm",
+    "detail": "Ứng dụng: Khâu & cố định cơ vận nhãn trong điều trị lác. Độ cong: 1/4 vòng 90°. Mã kim: ZK065-24. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2890",
+    "back": "6-0 PGA tự tiêu Tím 45cm · Kim lục giác 8.5mm",
+    "detail": "Ứng dụng: Khâu & cố định cơ vận nhãn trong điều trị lác. Độ cong: 1/4 vòng 90°. Mã kim: XK085-28. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3393",
+    "back": "6-0 PGA tự tiêu Tím 30cm · Kim chích 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: PE11-33. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2806",
+    "back": "5-0 Nylon Đen 30cm · Kim hình thang 6.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 1/4 vòng 90°. Mã kim: ZK06-28. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2865",
+    "back": "5-0 Nylon Đen 45cm · Kim hình thang 7.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: ZE07-28. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2856",
+    "back": "5-0 Nylon Đen 45cm · Kim hình thang 8.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: ZE08-28. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2807",
+    "back": "5-0 Nylon Đen 45cm · Kim lục giác 6.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 1/4 vòng 90°. Mã kim: XK06-28. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3383S",
+    "back": "5-0 Nylon Đen 45cm, 1 đầu kim · Kim chích 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 1/2 vòng 180°. Mã kim: PH11-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3854",
+    "back": "5-0 Nylon Đen 50cm · Kim tam giác ngược 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: RE11-38. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "3854S",
+    "back": "5-0 Nylon Đen 45cm, 1 đầu kim · Kim tam giác ngược 11.0mm",
+    "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: RE11-38. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "4350S",
+    "back": "5-0 Lụa Đen 50cm, 1 đầu kim · Kim tam giác ngược 11.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát, khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: RE11-43. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "3358S",
+    "back": "5-0 Lụa Đen 50cm, 1 đầu kim · Kim tam giác ngược 13.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát, khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: RE13-33. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "3856",
+    "back": "5-0 Lụa Đen 50cm · Kim chích 11.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát, khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: PE11-38. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "3856S",
+    "back": "5-0 Lụa Đen 50cm, 1 đầu kim · Kim chích 11.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát, khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: PE11-38. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "3355",
+    "back": "5-0 Lụa Đen 45cm · Kim tròn 13.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: TE13-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3355S",
+    "back": "5-0 Lụa Đen 30cm, 1 đầu kim · Kim tròn 13.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: TE13-33. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "3855",
+    "back": "5-0 Lụa Đen 60cm · Kim tròn 16.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: TE16-38. Chiều dài chỉ: 60cm."
+   },
+   {
+    "front": "3855S",
+    "back": "5-0 Lụa Đen 30cm, 1 đầu kim · Kim tròn 16.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: TE16-38. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "3377",
+    "back": "5-0 Polyester Trắng 45cm · Kim hình thang 8.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/4 vòng 90°. Mã kim: ZK08-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "2863",
+    "back": "5-0 Polyester Trắng 45cm · Kim lục giác 6.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/4 vòng 90°. Mã kim: X1K06-28. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3372",
+    "back": "5-0 Polyester Trắng 45cm · Kim lục giác 6.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/4 vòng 90°. Mã kim: XK06-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3370",
+    "back": "5-0 Polyester Trắng 45cm · Kim lục giác 8.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/4 vòng 90°. Mã kim: XK08-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3371",
+    "back": "5-0 Polyester Trắng 45cm · Kim lục giác 8.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/2 vòng 180°. Mã kim: XH08-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3380",
+    "back": "5-0 Polyester Trắng 75cm · Kim tròn 10.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 3/8 vòng 135°. Mã kim: TE10-33. Chiều dài chỉ: 75cm."
+   },
+   {
+    "front": "3376",
+    "back": "5-0 Polyester Xanh lá 45cm · Kim hình thang 8.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/4 vòng 90°. Mã kim: ZK08-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3375",
+    "back": "5-0 Polyester Xanh lá 45cm · Kim lục giác 6.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/4 vòng 90°. Mã kim: XK06-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3373",
+    "back": "5-0 Polyester Xanh lá 45cm · Kim lục giác 8.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/4 vòng 90°. Mã kim: XK08-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3374",
+    "back": "5-0 Polyester Xanh lá 45cm · Kim lục giác 8.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/2 vòng 180°. Mã kim: XH08-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3378",
+    "back": "5-0 Polyester Xanh lá 75cm · Kim tròn 10.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 3/8 vòng 135°. Mã kim: TE10-33. Chiều dài chỉ: 75cm."
+   },
+   {
+    "front": "3391",
+    "back": "5-0 PGA tự tiêu Tím 45cm · Kim lục giác 8.5mm",
+    "detail": "Ứng dụng: Khâu & cố định cơ vận nhãn trong điều trị lác. Độ cong: 1/4 vòng 90°. Mã kim: XK085-33. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3392",
+    "back": "5-0 PGA tự tiêu Tím 30cm · Kim lục giác 8.0mm",
+    "detail": "Ứng dụng: Khâu & cố định cơ vận nhãn trong điều trị lác. Độ cong: 1/4 vòng 90°. Mã kim: XK08-33. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "4300",
+    "back": "4-0 Lụa Đen 45cm · Kim tam giác ngược 13.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 7/16 vòng 158°. Mã kim: RG13-43. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "4351",
+    "back": "4-0 Lụa Đen 50cm · Kim tam giác ngược 13.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: RE13-43. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "4351S",
+    "back": "4-0 Lụa Đen 50cm, 1 đầu kim · Kim tam giác ngược 13.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: RE13-43. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "4359",
+    "back": "4-0 Lụa Đen 55cm · Kim chích 13.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: PE13-43. Chiều dài chỉ: 55cm."
+   },
+   {
+    "front": "4359S",
+    "back": "4-0 Lụa Đen 50cm, 1 đầu kim · Kim chích 13.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: PE13-43. Chiều dài chỉ: 50cm."
+   },
+   {
+    "front": "3801",
+    "back": "4-0 Lụa Đen 45cm · Kim tròn 13.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: TE13-38. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3801S",
+    "back": "4-0 Lụa Đen 45cm, 1 đầu kim · Kim tròn 13.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: TE13-38. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "3851",
+    "back": "4-0 Lụa Đen 55cm · Kim tròn 13.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: TE13-38. Chiều dài chỉ: 55cm."
+   },
+   {
+    "front": "3861",
+    "back": "4-0 Lụa Đen 45cm · Kim tròn 16.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: TE16-38. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "5351",
+    "back": "4-0 Lụa Đen 75cm · Kim tròn 16.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 1/2 vòng 180°. Mã kim: TH16-53. Chiều dài chỉ: 75cm."
+   },
+   {
+    "front": "4302S",
+    "back": "4-0 Lụa Đen 75cm, 1 đầu kim · Kim tròn đầu cắt 14.0mm",
+    "detail": "Ứng dụng: Mũi khâu kiểm soát. Độ cong: 3/8 vòng 135°. Mã kim: YE14-43. Chiều dài chỉ: 75cm."
+   },
+   {
+    "front": "3857",
+    "back": "4-0 Lụa Trắng 45cm · Kim tròn 25.0mm",
+    "detail": "Ứng dụng: Khâu da. Độ cong: 7/16 vòng 158°. Mã kim: TG25-38. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "4360",
+    "back": "4-0 Lụa Trắng 60cm · Kim lục giác 6.5mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/4 vòng 90°. Mã kim: XK065-43. Chiều dài chỉ: 60cm."
+   },
+   {
+    "front": "4356",
+    "back": "4-0 Polyester Trắng 45cm · Kim hình thang 8.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/4 vòng 90°. Mã kim: ZK08-43. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "4357",
+    "back": "4-0 Polyester Trắng 45cm · Kim lục giác 6.5mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/4 vòng 90°. Mã kim: XK065-43. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "4352",
+    "back": "4-0 Polyester Trắng 45cm · Kim lục giác 8.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/4 vòng 90°. Mã kim: XK08-43. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "4355",
+    "back": "4-0 Polyester Xanh lá 45cm · Kim hình thang 8.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/4 vòng 90°. Mã kim: ZK08-43. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "4353",
+    "back": "4-0 Polyester Xanh lá 45cm · Kim lục giác 8.0mm",
+    "detail": "Ứng dụng: Sử dụng trong phẫu thuật dịch kính. Độ cong: 1/4 vòng 90°. Mã kim: XK08-43. Chiều dài chỉ: 45cm."
+   },
+   {
+    "front": "1455P",
+    "back": "10-0 (treo IOL) Polypropylene Xanh 30cm · Kim hình thang cạnh cắt + Kim hình thang 16.0mm + 4.5mm",
+    "detail": "Ứng dụng: Cặp chỉ 2 đầu kim. Độ cong: Kim thẳng + 7/16 vòng 158°. Mã kim: VS16-14 + ZG045-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1458P",
+    "back": "10-0 (treo IOL) Polypropylene Xanh 30cm · Kim hình thang cạnh cắt + Kim hình thang 18.0mm + 6.0mm",
+    "detail": "Ứng dụng: Cặp chỉ 2 đầu kim. Độ cong: 1/4 vòng 90° + 3/8 vòng 135°. Mã kim: VK18-24 + ZE06-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1460P",
+    "back": "10-0 (treo IOL) Polypropylene Xanh 30cm · Kim hình thang cạnh cắt + Kim hình thang 18.0mm + 4.5mm",
+    "detail": "Ứng dụng: Cặp chỉ 2 đầu kim. Độ cong: Kim thẳng + 7/16 vòng 158°. Mã kim: VS18-14 + ZG045-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1470",
+    "back": "10-0 (treo IOL) Polypropylene Xanh 20cm · Kim hình thang cạnh cắt 16.0mm",
+    "detail": "Ứng dụng: Tái tạo mống mắt / treo cố định IOL. Độ cong: Kim thẳng. Mã kim: VS16-14. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "1486L",
+    "back": "10-0 (treo IOL) Polypropylene Xanh 15cm · Kim hình thang cạnh cắt 16.0mm",
+    "detail": "Ứng dụng: Chỉ khâu có vòng sẵn (gắn vào kim). Độ cong: Kim thẳng. Mã kim: VS16-14. Chiều dài chỉ: 15cm."
+   },
+   {
+    "front": "2451L",
+    "back": "10-0 (treo IOL) Polypropylene Xanh 20cm · Kim hình thang cạnh cắt 15.0mm",
+    "detail": "Ứng dụng: Chỉ khâu có vòng sẵn (gắn vào kim). Độ cong: 1/4 vòng 90°. Mã kim: VK15-24. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "2450",
+    "back": "10-0 (treo IOL) Polypropylene Xanh 20cm · Kim hình thang cạnh cắt 13.0mm",
+    "detail": "Ứng dụng: Tái tạo mống mắt / treo cố định IOL. Độ cong: 1/4 vòng 90°. Mã kim: VK13-24. Chiều dài chỉ: 20cm."
+   },
+   {
+    "front": "1465P",
+    "back": "9-0 (treo IOL) Polypropylene Xanh 30cm · Kim hình thang cạnh cắt + Kim hình thang 16.0mm + 4.5mm",
+    "detail": "Ứng dụng: Cặp chỉ 2 đầu kim. Độ cong: Kim thẳng + 7/16 vòng 158°. Mã kim: VS16-14 + ZG045-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "1494P",
+    "back": "9-0 (treo IOL) Polypropylene Xanh 30cm · Kim hình thang cạnh cắt + Kim hình thang 18.0mm + 4.5mm",
+    "detail": "Ứng dụng: Cặp chỉ 2 đầu kim. Độ cong: Kim thẳng + 7/16 vòng 158°. Mã kim: VS18-14 + ZG045-14. Chiều dài chỉ: 30cm."
+   },
+   {
+    "front": "2452L",
+    "back": "9-0 (treo IOL) Polypropylene Xanh 20cm · Kim hình thang cạnh cắt 15.0mm",
+    "detail": "Ứng dụng: Chỉ khâu có vòng sẵn (gắn vào kim). Độ cong: 1/4 vòng 90°. Mã kim: VK15-24. Chiều dài chỉ: 20cm."
+   }
+  ],
+  "code": true
+ },
+ {
   "id": "vi-phau",
   "title": "Kìm vi phẫu & móc mở vùng bè",
   "group": "Dụng cụ vi phẫu",
@@ -994,6 +2711,98 @@ window.MANI_DECKS = [
    }
   ],
   "code": true
+ },
+ {
+  "id": "vp-ud",
+  "title": "Ứng dụng & cách dùng vi phẫu",
+  "group": "Dụng cụ vi phẫu",
+  "desc": "Kìm vi phẫu và móc mở vùng bè dùng trong ca mổ nào, thao tác và bảo quản ra sao.",
+  "q": "{front}",
+  "rq": null,
+  "cards": [
+   {
+    "front": "Kìm vi phẫu MANI dùng trong phẫu thuật nào?",
+    "back": "Phẫu thuật dịch kính, võng mạc qua hệ thống trocar (bóc màng trước võng mạc, bóc màng giới hạn trong ILM)",
+    "wrong": [
+     "Phẫu thuật Phaco tán nhuyễn thể thủy tinh",
+     "Phẫu thuật cắt mộng thịt",
+     "Phẫu thuật cắt bè củng giác mạc"
+    ]
+   },
+   {
+    "front": "Đưa kìm vi phẫu vào và rút ra khỏi mắt thế nào?",
+    "back": "Khi đầu kìm đóng, qua canuyn / cổng cùng gauge với kìm",
+    "wrong": [
+     "Khi đầu kìm mở để kẹp mô ngay",
+     "Qua cổng lớn hơn kìm 2 gauge cho dễ đưa vào",
+     "Rút ra khi đầu kìm còn đang kẹp mô"
+    ]
+   },
+   {
+    "front": "Lưu ý khi thao tác kìm vi phẫu trong mắt?",
+    "back": "Tránh chạm đầu cắt dịch kính, không ấn quá mức (gãy, cong), gỡ mô bám vào đầu kìm sớm",
+    "wrong": [
+     "Ấn mạnh để đầu kìm bám chắc mô",
+     "Dùng đầu kìm gạt đầu cắt dịch kính sang bên",
+     "Để mô bám lại đầu kìm tới cuối ca mới gỡ"
+    ]
+   },
+   {
+    "front": "Kìm vi phẫu có tái sử dụng được không?",
+    "back": "Không tái sử dụng, không tiệt trùng lại",
+    "wrong": [
+     "Tái sử dụng sau khi hấp tiệt trùng",
+     "Dùng lại tối đa 5 lần",
+     "Tái sử dụng nếu đầu kìm chưa cong"
+    ]
+   },
+   {
+    "front": "Kìm vi phẫu làm bằng vật liệu gì?",
+    "back": "Đầu kìm, thân kìm, ống gia cố bằng thép không gỉ; tay cầm bằng polyacetal",
+    "wrong": [
+     "Toàn bộ bằng titan",
+     "Đầu kìm bằng nhựa, tay cầm bằng thép",
+     "Thân kìm bằng nhôm, tay cầm bằng silicone"
+    ]
+   },
+   {
+    "front": "Bảo quản kìm vi phẫu thế nào?",
+    "back": "Tránh làm hỏng, thủng bao bì; không để nơi có clo, iốt, axit hoặc kiềm mạnh",
+    "wrong": [
+     "Ngâm trong dung dịch iốt để giữ vô khuẩn",
+     "Bảo quản cùng hoá chất khử khuẩn chứa clo",
+     "Mở bao bì sẵn để kiểm tra trước ca mổ"
+    ]
+   },
+   {
+    "front": "Móc mở vùng bè MANI dùng cho phẫu thuật nào?",
+    "back": "Phẫu thuật glôcôm: mở vùng bè (trabeculotomy) từ phía trong tiền phòng",
+    "wrong": [
+     "Phẫu thuật dịch kính, võng mạc",
+     "Phẫu thuật Phaco",
+     "Phẫu thuật cắt mộng thịt"
+    ]
+   },
+   {
+    "front": "Móc mở vùng bè đưa vào mắt qua đâu?",
+    "back": "Qua đường rạch cổng bên từ 1 mm, tạo bằng dao tạo cổng bên MSP",
+    "wrong": [
+     "Qua đường rạch chính 2,75 mm tạo bằng dao MSL",
+     "Qua cổng trocar 25G tạo bằng dao MVR",
+     "Qua vạt củng mạc tạo bằng dao MCU"
+    ]
+   },
+   {
+    "front": "Mở vùng bè khác cắt bè củng giác mạc thế nào?",
+    "back": "Mở vùng bè rạch mở vào ống Schlemm từ phía trong tiền phòng; cắt bè củng giác mạc (trabeculectomy) tạo vạt củng mạc, cắt bè rồi khâu vạt",
+    "wrong": [
+     "Hai tên gọi của cùng một phẫu thuật",
+     "Mở vùng bè phải tạo vạt củng mạc rồi khâu lại",
+     "Cắt bè củng giác mạc làm hoàn toàn từ phía trong tiền phòng"
+    ]
+   }
+  ],
+  "tf": "{front} Trả lời: {back}."
  },
  {
   "id": "eye-ma",
@@ -3544,6 +5353,29 @@ window.MANI_PATH = [
      "match",
      "tf"
     ]
+   },
+   {
+    "id": "dao-6",
+    "title": "Thông số kỹ thuật",
+    "decks": [
+     "dao-ts"
+    ],
+    "types": [
+     "mcq",
+     "tf"
+    ]
+   },
+   {
+    "id": "dao-7",
+    "title": "Mã dao chi tiết",
+    "decks": [
+     "dao-sku"
+    ],
+    "types": [
+     "mcq",
+     "type",
+     "tf"
+    ]
    }
   ]
  },
@@ -3634,6 +5466,18 @@ window.MANI_PATH = [
      "choosepic",
      "mcq",
      "match",
+     "tf"
+    ]
+   },
+   {
+    "id": "chi-7",
+    "title": "Bảng mã chỉ đầy đủ",
+    "decks": [
+     "chi-ma-all"
+    ],
+    "types": [
+     "mcq",
+     "type",
      "tf"
     ]
    }
@@ -3743,6 +5587,17 @@ window.MANI_PATH = [
     "types": [
      "pic",
      "choosepic",
+     "mcq",
+     "tf"
+    ]
+   },
+   {
+    "id": "vp-3",
+    "title": "Ứng dụng & cách dùng",
+    "decks": [
+     "vp-ud"
+    ],
+    "types": [
      "mcq",
      "tf"
     ]
