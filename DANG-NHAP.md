@@ -5,7 +5,7 @@ Mã đăng nhập 6 số được gửi từ chính Gmail của anh (Gmail miễ
 
 **Chặn ở cửa:** khi đã gắn URL máy chủ, mở app sẽ gặp màn đăng nhập trước; chưa đăng nhập (chưa được duyệt) thì không vào được phần Học, Tra cứu, Ôn tập.
 
-**Duyệt người dùng:** lần đầu một email xin đăng nhập, app gửi yêu cầu về **Gmail của người tạo Sheet** (tài khoản anh dùng ở Bước 1) kèm họ tên, vai trò, khu vực và 2 nút **Duyệt** / **Từ chối**. Bấm Duyệt thì người đó nhận email báo và đăng nhập được; các lần sau không cần duyệt lại.
+**Duyệt người dùng:** lần đầu một email xin đăng nhập, app gửi yêu cầu về **Gmail của người tạo Sheet** (tài khoản anh dùng ở Bước 1) kèm họ tên, vai trò, khu vực và 2 nút **Duyệt** / **Từ chối**. Bấm Duyệt (mở trang duyệt trong app Học MANI) rồi bấm **Xác nhận duyệt** thì người đó nhận email báo và đăng nhập được; các lần sau không cần duyệt lại.
 Muốn nhận yêu cầu ở email khác: Apps Script ▸ **Cài đặt dự án** ▸ **Thuộc tính tập lệnh** ▸ thêm `ADMIN_EMAIL`.
 
 ## Bước 1: Tạo Google Sheet và dán code

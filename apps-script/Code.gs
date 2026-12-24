@@ -12,6 +12,7 @@
  *   - "TienDo":   1 dòng / người. Cột tóm tắt để quản lý xem, cột cuối là dữ liệu đầy đủ (JSON).
  */
 var APP_NAME = 'Học MANI';
+var APP_URL = 'https://thang22p.github.io/ManiSale/';   // nút Duyệt mở trang duyệt trong app (tránh lỗi trang Google khi đang đăng nhập nhiều tài khoản)
 var CODE_TTL = 600;        // mã 6 số có hiệu lực 10 phút
 var MAX_TRIES = 5;         // số lần nhập sai tối đa / mã
 var HEAD = ['Email', 'Họ tên', 'Vai trò', 'Khu vực', 'Cấp', 'Tổng XP', 'Sao', 'Bài đã học', 'Chuỗi ngày', 'Tỷ lệ đúng', 'Hoạt động cuối', 'Token', 'Dữ liệu', 'Dữ liệu (tiếp)', 'Dữ liệu (tiếp)', 'Dữ liệu (tiếp)'];
@@ -21,7 +22,7 @@ function doPost(e) {
   var out;
   try {
     var req = JSON.parse(e.postData.contents);
-    var fn = { request_code: requestCode, verify: verify, pull: pull, push: push, logout: logout }[req.action];
+    var fn = { request_code: requestCode, verify: verify, pull: pull, push: push, logout: logout, decide: decidePost_ }[req.action];
     out = fn ? fn(req) : { ok: false, error: 'Yêu cầu không hợp lệ' };
   } catch (err) {
     out = { ok: false, error: 'Lỗi máy chủ: ' + err.message };
@@ -84,7 +85,7 @@ function askApproval_(email, req) {
   if (cache.get('ask:' + email)) return { ok: false, pending: true, error: 'Yêu cầu đã gửi tới quản lý, đang chờ duyệt. Bạn sẽ nhận email khi được duyệt.' };
   var prof = req.profile || {};
   if (!p) sheet_('ChoDuyet', PEND_HEAD).appendRow([new Date(), email, prof.name || '', prof.role || '', prof.region || '', 'Chờ duyệt', '']);
-  var url = ScriptApp.getService().getUrl();
+  var url = (PropertiesService.getScriptProperties().getProperty('APP_URL') || APP_URL) + '#/duyet';
   function link(a, label, bg) {
     return '<a href="' + url + '?a=' + a + '&e=' + encodeURIComponent(email) + '&k=' + sign_(a, email) + '" style="display:inline-block;padding:12px 22px;margin-right:8px;border-radius:10px;background:' + bg + ';color:#fff;text-decoration:none;font-weight:bold">' + label + '</a>';
   }
@@ -103,10 +104,17 @@ function askApproval_(email, req) {
   cache.put('ask:' + email, '1', 21600);  // không gửi lại yêu cầu trong 6 giờ
   return { ok: false, pending: true, error: 'Đã gửi yêu cầu tới quản lý duyệt. Bạn sẽ nhận email khi được duyệt, sau đó quay lại đăng nhập.' };
 }
+function decidePost_(req) {
+  var a = req.a === 'approve' ? 'approve' : 'reject', email = normEmail_(req.e);
+  if (!email || req.k !== sign_(a, email)) return { ok: false, error: 'Liên kết không hợp lệ hoặc đã bị sửa.' };
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try { return { ok: true, message: decide_(a, email, req.k) }; } finally { lock.releaseLock(); }
+}
 function decide_(a, email, k) {
   if (!email || k !== sign_(a, email)) return 'Liên kết không hợp lệ.';
   var p = pendingRow_(email);
   if (a === 'approve') {
+    if (allowed_(email) && p && p.sh.getRange(p.row, 6).getValue() === 'Đã duyệt') return 'Email ' + email + ' đã được duyệt trước đó.';
     if (!allowed_(email)) sheet_('DanhSach', ['Email đã được duyệt']).appendRow([email]);
     if (p) p.sh.getRange(p.row, 6, 1, 2).setValues([['Đã duyệt', new Date()]]);
     MailApp.sendEmail({ to: email, subject: '[' + APP_NAME + '] Tài khoản đã được duyệt',

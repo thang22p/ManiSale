@@ -1318,7 +1318,29 @@
   })();
 
   /* ================= Điều hướng ================= */
+  /* Trang duyệt: quản lý mở từ nút Duyệt / Từ chối trong Gmail */
+  function approvePage(qs) {
+    document.body.classList.add('gated');
+    var ok = qs.a === 'approve', email = qs.e || '';
+    render('<div class="gate"><div class="gate-logo"><img src="icons/icon-192.png" alt="" width="72" height="72"></div><h1>Duyệt đăng nhập</h1>' +
+      '<div class="gate-card' + (ok ? '' : ' wait') + '" id="ap-card"><span class="gate-step">' + (ok ? 'Cho phép vào app' : 'Từ chối') + '</span>' +
+      '<b>' + esc(email) + '</b><p>' + (ok ? 'Người này sẽ nhận email báo đã được duyệt và đăng nhập được vào app Học MANI.' : 'Người này sẽ không đăng nhập được vào app.') + '</p>' +
+      '<button class="btn' + (ok ? '' : ' bad') + '" id="ap-go">' + (ok ? 'Xác nhận duyệt' : 'Xác nhận từ chối') + '</button></div>' +
+      '<p class="gate-sub" style="margin-top:14px"><a href="#/">Về app</a></p></div>');
+    document.getElementById('ap-go').addEventListener('click', function () {
+      var btn = this; btn.disabled = true; btn.textContent = 'Đang xử lý…';
+      api('decide', { a: qs.a, e: email, k: qs.k }).then(function (r) {
+        document.getElementById('ap-card').innerHTML = '<span class="gate-step">' + (r.ok ? icon('check', 14) + ' Xong' : 'Chưa xử lý được') + '</span><b>' + esc(r.ok ? r.message : r.error) + '</b>';
+      }).catch(function () { btn.disabled = false; btn.textContent = 'Thử lại'; toast('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); });
+    });
+  }
+
   function route() {
+    var hh = location.hash.replace(/^#\/?/, '');
+    if (hh.indexOf('duyet') === 0) {
+      var aq = {}; (hh.split('?')[1] || '').split('&').forEach(function (kv) { var x = kv.split('='); if (x[0]) aq[x[0]] = decodeURIComponent(x[1] || ''); });
+      L = null; return approvePage(aq);
+    }
     if (gated()) { L = null; return gate(); }
     document.body.classList.remove('gated');
     var h = location.hash.replace(/^#\/?/, '');
