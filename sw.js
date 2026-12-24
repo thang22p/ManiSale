@@ -1,7 +1,7 @@
 /* Service worker: cho app chạy offline sau lần mở đầu tiên.
    Có mạng: luôn lấy bản mới nhất (network-first), lưu lại vào bộ nhớ đệm.
    Mất mạng: dùng bản đã lưu. */
-var CACHE = 'hoc-mani-v1';
+var CACHE = 'hoc-mani-v2';
 var CORE = ['./', 'index.html', 'style.css', 'app.js', 'data/decks.js', 'data/assets.json',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 

@@ -40,3 +40,9 @@ Script sinh lại `data/decks.js`, `data/assets.json` và `img/`. Không sửa t
 
 GitHub ▸ Settings ▸ Pages ▸ Build and deployment ▸ Source: **Deploy from a branch**, chọn `main` / `(root)`.
 Trang sẽ có ở `https://thang22p.github.io/ManiSale/`.
+
+## Học như game (12/2026)
+- **Lộ trình 7 chặng, 29 bài**: Giải phẫu mắt · Dao nhãn khoa · Chỉ khâu nhãn khoa · Kim Eyeless · Dụng cụ vi phẫu · Kìm đính da Manipler · Thuật ngữ. Mỗi chặng mở dần từng bài, hết chặng có rương thưởng +50 XP.
+- **8 dạng bài tập**: chọn đáp án, nhìn hình đoán, chọn hình đúng, ghép cặp, đúng / sai, gõ mã, sắp xếp thứ tự (bước mổ Phaco, cách dùng Manipler, độ cong kim, cỡ chỉ), chạm vào sơ đồ nhãn cầu.
+- **Điểm thưởng**: XP, cấp độ, sao 1–3 mỗi bài, chuỗi ngày học, mục tiêu XP mỗi ngày, huy hiệu, combo trả lời đúng liên tiếp, âm thanh và pháo giấy. Câu sai được hỏi lại cuối bài và vào mục **Ôn câu sai**.
+- Tab **Ôn tập**: ôn câu sai, luyện nhanh 10 câu, sơ đồ nhãn cầu, thư viện flashcard. Tab **Hồ sơ**: cấp độ, huy hiệu, tiến độ, biểu đồ 7 ngày, lịch sử, cài đặt.

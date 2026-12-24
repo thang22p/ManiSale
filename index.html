@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Học sản phẩm nhãn khoa MANI</title>
-<meta name="description" content="Flashcard và quiz về dao, chỉ khâu, kìm vi phẫu nhãn khoa và kim Eyeless MANI cho nhân viên kinh doanh mới.">
+<meta name="description" content="Học sản phẩm MANI như chơi game: giải phẫu mắt, dao, chỉ khâu, kim Eyeless, kìm vi phẫu, Manipler. Flashcard, quiz, ghép cặp, sắp xếp, nhìn hình đoán.">
 <meta name="theme-color" content="#2C4A5E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -13,22 +13,34 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Học MANI">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="top">
-  <a href="#/" class="brand">
+  <a href="#/" class="brand" aria-label="Trang chủ">
     <span class="brand-mark">MANI</span>
-    <span class="brand-text">Học sản phẩm nhãn khoa</span>
+    <span class="brand-text">Học sản phẩm</span>
   </a>
-  <nav class="top-nav">
-    <a href="#/" data-nav="home">Bộ thẻ</a>
-    <a href="#/ket-qua" data-nav="ket-qua">Kết quả</a>
-    <button class="install-btn" data-install hidden>Tải app</button>
+  <nav class="tabs" aria-label="Điều hướng chính">
+    <a href="#/" data-nav="home">Học</a>
+    <a href="#/on-tap" data-nav="on-tap">Ôn tập</a>
+    <a href="#/ho-so" data-nav="ho-so">Hồ sơ</a>
   </nav>
+  <div class="stats">
+    <a class="chip-stat fire" id="st-streak" href="#/ho-so" title="Chuỗi ngày học"></a>
+    <a class="chip-stat gem" id="st-xp" href="#/ho-so" title="Tổng XP"></a>
+    <button class="icon-btn" id="st-sound" aria-label="Bật tắt âm thanh"></button>
+    <button class="install-btn" data-install hidden>Tải app</button>
+  </div>
 </header>
+
 <main id="app" tabindex="-1"></main>
-<footer class="foot" id="foot"></footer>
+
+<nav class="bottom-nav" aria-label="Điều hướng chính">
+  <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 11l9-7.5 9 7.5V21h-6v-6H9v6H3z" fill="currentColor"/></svg><span>Học</span></a>
+  <a href="#/on-tap" data-nav="on-tap"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="6" y="2.5" width="14" height="17" rx="2.5" fill="currentColor" opacity=".55"/><rect x="3" y="5" width="14" height="17" rx="2.5" fill="currentColor"/></svg><span>Ôn tập</span></a>
+  <a href="#/ho-so" data-nav="ho-so"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="4.5" fill="currentColor"/><path d="M3.5 21.5a8.5 8.5 0 0 1 17 0z" fill="currentColor"/></svg><span>Hồ sơ</span></a>
+</nav>
 
 <div class="modal" id="install-modal" hidden role="dialog" aria-modal="true" aria-labelledby="install-title">
   <div class="modal-box">
@@ -44,7 +56,7 @@
   </div>
 </div>
 
-<script src="data/decks.js?v=3"></script>
-<script src="app.js?v=4"></script>
+<script src="data/decks.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

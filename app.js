@@ -1,35 +1,50 @@
-/* Học sản phẩm nhãn khoa MANI: flashcard + quiz, lưu tiến độ trên trình duyệt. */
+/* Học sản phẩm MANI: lộ trình kiểu game, 8 dạng bài tập, flashcard, hồ sơ.
+   Tiến độ lưu trên trình duyệt (localStorage). */
 (function () {
   'use strict';
 
   var DECKS = window.MANI_DECKS || [];
+  var SEQ = window.MANI_SEQ || [];
+  var EYE = window.MANI_EYE || [];
+  var PATH = window.MANI_PATH || [];
   var META = window.MANI_META || {};
-  var BY_ID = {};
+  var BY_ID = {}, SEQ_BY = {}, EYE_BY = {}, LESSON_BY = {};
   DECKS.forEach(function (d) { BY_ID[d.id] = d; });
+  SEQ.forEach(function (s) { SEQ_BY[s.id] = s; });
+  EYE.forEach(function (p) { EYE_BY[p.id] = p; });
+  PATH.forEach(function (ch) {
+    ch.lessons.forEach(function (l, i) { l.chapter = ch; l.index = i; LESSON_BY[l.id] = l; });
+  });
   var app = document.getElementById('app');
 
-  /* ---------- Lưu trữ ---------- */
+  /* ================= Lưu trữ ================= */
   var KEY = 'mani-hoc-nhan-khoa-v1';
-  function load() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  var store = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+  function defaults() {
+    store.known = store.known || {};
+    store.weak = store.weak || {};
+    store.stars = store.stars || {};
+    store.xp = store.xp || 0;
+    store.days = store.days || {};
+    store.streak = store.streak || { n: 0, last: null, best: 0 };
+    store.badges = store.badges || {};
+    store.log = store.log || [];
+    store.chest = store.chest || {};
+    store.answers = store.answers || { right: 0, total: 0 };
+    if (store.sound === undefined) store.sound = true;
+    store.goal = store.goal || 50;
   }
-  var store = load();
-  store.known = store.known || {};
-  store.history = store.history || [];
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* bộ nhớ đầy hoặc chế độ riêng tư */ }
-  }
+  defaults();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* hết bộ nhớ */ } }
   function cardKey(deck, card) { return deck.id + '|' + card.front; }
   function isKnown(deck, card) { return !!store.known[cardKey(deck, card)]; }
   function setKnown(deck, card, v) {
     if (v) store.known[cardKey(deck, card)] = 1; else delete store.known[cardKey(deck, card)];
     save();
   }
-  function knownCount(deck) {
-    return deck.cards.filter(function (c) { return isKnown(deck, c); }).length;
-  }
+  function knownCount(deck) { return deck.cards.filter(function (c) { return isKnown(deck, c); }).length; }
 
-  /* ---------- Tiện ích ---------- */
+  /* ================= Tiện ích ================= */
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -37,397 +52,907 @@
   }
   function shuffle(a) {
     a = a.slice();
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = a[i]; a[i] = a[j]; a[j] = t;
-    }
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
-  function fill(tpl, card) { return tpl.replace('{front}', card.front).replace('{back}', card.back); }
-  function groups() {
-    var out = [];
-    DECKS.forEach(function (d) {
-      var g = out.filter(function (x) { return x.name === d.group; })[0];
-      if (!g) { g = { name: d.group, decks: [] }; out.push(g); }
-      g.decks.push(d);
-    });
-    return out;
+  function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function fill(tpl, front, back) { return tpl.split('{front}').join(front).split('{back}').join(back); }
+  function dkey(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function today() { return dkey(new Date()); }
+  function dayDiff(a, b) {
+    function p(s) { var x = s.split('-'); return new Date(+x[0], +x[1] - 1, +x[2]).getTime(); }
+    return Math.round((p(b) - p(a)) / 86400000);
   }
+  function short(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; }
+  function norm(s) { return String(s).toUpperCase().replace(/[\s\-.·_/]/g, ''); }
   function fmtDate(t) {
     var d = new Date(t);
     function p(n) { return (n < 10 ? '0' : '') + n; }
-    return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
-  }
-  function totalCards() { return DECKS.reduce(function (s, d) { return s + d.cards.length; }, 0); }
-  function totalKnown() { return DECKS.reduce(function (s, d) { return s + knownCount(d); }, 0); }
-  function setNav(name) {
-    document.querySelectorAll('[data-nav]').forEach(function (a) {
-      a.classList.toggle('on', a.getAttribute('data-nav') === name);
-    });
-  }
-  function render(html) {
-    app.innerHTML = html;
-    window.scrollTo(0, 0);
+    return p(d.getDate()) + '/' + p(d.getMonth() + 1) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
 
-  /* ---------- Trang chủ ---------- */
-  function home() {
+  /* ================= Biểu tượng (SVG) ================= */
+  var IC = {
+    flame: '<path d="M12 2c1 3.5-1.6 5.2-1.6 8 0 1.3.9 2.3 2.1 2.3 1.6 0 2.4-1.4 2-3.4 2.6 1.9 4.5 4.6 4.5 7.6A7 7 0 0 1 12 23a7 7 0 0 1-7-6.5c0-4.6 3.5-6.9 5-9.6.7-1.3 1.5-3 2-4.9z" fill="currentColor"/>',
+    gem: '<path d="M6 3h12l4 6-10 13L2 9l4-6z" fill="currentColor"/><path d="M2 9h20M9 3l3 6 3-6M12 9v13" stroke="#fff" stroke-opacity=".45" stroke-width="1.3" fill="none"/>',
+    star: '<path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="currentColor"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="10.5" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.4" fill="none"/>',
+    check: '<path d="M4.5 12.5l5 5L19.5 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+    sound: '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+    mute: '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    book: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5z" fill="currentColor"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" stroke="currentColor" stroke-width="2" fill="none"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="9" cy="9.5" r="1.8" fill="currentColor"/><path d="M4 18l5-5 3.5 3.5L16 13l4 5" stroke="currentColor" stroke-width="2" fill="none"/>',
+    grid: '<rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" opacity=".6"/><rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" opacity=".6"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+    key: '<rect x="2" y="6" width="20" height="12" rx="2.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M6 10h1M10 10h1M14 10h1M18 10h0M7 14h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    order: '<path d="M10 6h11M10 12h11M10 18h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 4.5h1.5V9M3.5 9h3M3.5 13.5c0-1 .8-1.5 1.5-1.5s1.5.5 1.5 1.3c0 1.2-3 2.2-3 3.7h3" stroke="currentColor" stroke-width="1.6" fill="none"/>',
+    target: '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>',
+    tf: '<circle cx="8" cy="12" r="6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M5.5 12l1.8 1.8 3.2-3.6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15 8l6 8M21 8l-6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    trophy: '<path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H3.5a3.5 3.5 0 0 0 4 4M17 5h3.5a3.5 3.5 0 0 1-4 4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10 13h4v4h-4zM7 21h10v-2.5H7z" fill="currentColor"/>',
+    chest: '<path d="M3 10h18v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20z" fill="currentColor"/><path d="M3 10a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5" fill="currentColor" opacity=".75"/><rect x="10" y="9" width="4" height="5" rx="1" fill="#fff"/>',
+    home: '<path d="M3 11l9-7.5 9 7.5V21h-6v-6H9v6H3z" fill="currentColor"/>',
+    cards: '<rect x="6" y="2.5" width="14" height="17" rx="2.5" fill="currentColor" opacity=".55"/><rect x="3" y="5" width="14" height="17" rx="2.5" fill="currentColor"/>',
+    user: '<circle cx="12" cy="8" r="4.5" fill="currentColor"/><path d="M3.5 21.5a8.5 8.5 0 0 1 17 0z" fill="currentColor"/>',
+    bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>',
+    retry: '<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+  };
+  function icon(name, size, cls) {
+    return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" width="' + (size || 20) + '" height="' + (size || 20) + '" aria-hidden="true">' + (IC[name] || '') + '</svg>';
+  }
+
+  /* ================= Âm thanh ================= */
+  var audio = null;
+  function tone(freq, start, dur, type, vol) {
+    if (!store.sound) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      var t = audio.currentTime + start;
+      var o = audio.createOscillator(), g = audio.createGain();
+      o.type = type || 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + dur + 0.05);
+    } catch (e) { /* trình duyệt không hỗ trợ */ }
+  }
+  var sfx = {
+    ok: function () { tone(660, 0, 0.12, 'sine'); tone(990, 0.09, 0.22, 'sine'); },
+    bad: function () { tone(220, 0, 0.22, 'triangle', 0.16); tone(180, 0.12, 0.25, 'triangle', 0.14); },
+    tap: function () { tone(520, 0, 0.05, 'sine', 0.06); },
+    done: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.11, 0.25, 'sine', 0.16); }); }
+  };
+
+  /* ================= Hiệu ứng ================= */
+  function confetti() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cv = document.createElement('canvas');
+    cv.className = 'confetti';
+    document.body.appendChild(cv);
+    var w = cv.width = window.innerWidth, h = cv.height = window.innerHeight, ctx = cv.getContext('2d');
+    var colors = ['#F2C230', '#2F78B7', '#23956A', '#D2556B', '#6A55CF', '#D9822B'];
+    var ps = [];
+    for (var i = 0; i < 140; i++) {
+      ps.push({ x: w / 2 + (Math.random() - 0.5) * w * 0.3, y: h * 0.35, vx: (Math.random() - 0.5) * 12, vy: -Math.random() * 13 - 4,
+        s: 5 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, c: rnd(colors) });
+    }
+    var t0 = performance.now();
+    (function frame(t) {
+      ctx.clearRect(0, 0, w, h);
+      ps.forEach(function (p) {
+        p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.vx *= 0.99; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore();
+      });
+      if (t - t0 < 2600) requestAnimationFrame(frame); else cv.remove();
+    })(t0);
+  }
+  function toast(msg) {
+    var el = document.createElement('div');
+    el.className = 'toast'; el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(function () { el.classList.add('out'); }, 2200);
+    setTimeout(function () { el.remove(); }, 2700);
+  }
+
+  /* ================= Cấp độ, chuỗi ngày, huy hiệu ================= */
+  var LEVELS = [[0, 'Tập sự'], [150, 'Học viên'], [400, 'Sale nhãn khoa'], [800, 'Tư vấn viên'], [1500, 'Chuyên gia sản phẩm'], [3000, 'Bậc thầy MANI']];
+  function level(xp) {
+    var i = 0;
+    while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1][0]) i++;
+    var next = LEVELS[i + 1];
+    return { n: i + 1, name: LEVELS[i][1], from: LEVELS[i][0], to: next ? next[0] : null };
+  }
+  function streakNow() {
+    var s = store.streak;
+    if (!s.last) return 0;
+    return dayDiff(s.last, today()) <= 1 ? s.n : 0;
+  }
+  function todayXP() { return store.days[today()] || 0; }
+  function addXP(n) {
+    store.xp += n;
+    var t = today();
+    store.days[t] = (store.days[t] || 0) + n;
+    var s = store.streak;
+    if (s.last !== t) {
+      s.n = (s.last && dayDiff(s.last, t) === 1) ? s.n + 1 : 1;
+      s.last = t;
+      s.best = Math.max(s.best || 0, s.n);
+    }
+    save();
+  }
+  function chapterDone(ch) { return ch.lessons.every(function (l) { return (store.stars[l.id] || 0) > 0; }); }
+  var BADGES = [
+    { id: 'first', name: 'Khởi động', desc: 'Hoàn thành bài học đầu tiên', ic: 'bolt', c: '#2F78B7',
+      test: function () { return Object.keys(store.stars).length > 0; } },
+    { id: 'perfect', name: 'Hoàn hảo', desc: 'Một bài không sai câu nào', ic: 'star', c: '#E0A800',
+      test: function () { return store.log.some(function (l) { return l.mistakes === 0 && l.total >= 5; }); } },
+    { id: 's3', name: 'Chuỗi 3 ngày', desc: 'Học 3 ngày liên tiếp', ic: 'flame', c: '#E8590C',
+      test: function () { return (store.streak.best || 0) >= 3; } },
+    { id: 's7', name: 'Chuỗi 7 ngày', desc: 'Học 7 ngày liên tiếp', ic: 'flame', c: '#C92A2A',
+      test: function () { return (store.streak.best || 0) >= 7; } },
+    { id: 'xp500', name: '500 XP', desc: 'Tích luỹ 500 điểm kinh nghiệm', ic: 'gem', c: '#6A55CF',
+      test: function () { return store.xp >= 500; } },
+    { id: 'xp1500', name: '1.500 XP', desc: 'Tích luỹ 1.500 điểm kinh nghiệm', ic: 'gem', c: '#4C3BAA',
+      test: function () { return store.xp >= 1500; } },
+    { id: 'eye', name: 'Hiểu mắt', desc: 'Trả lời đúng cả 14 cấu trúc nhãn cầu', ic: 'eye', c: '#D2556B',
+      test: function () { return EYE.every(function (p) { return store.known['mat-cautruc|' + p.vi]; }); } }
+  ].concat(PATH.map(function (ch) {
+    return { id: 'ch-' + ch.id, name: ch.title, desc: 'Hoàn thành chặng ' + ch.title, ic: 'trophy', c: ch.color,
+      test: function () { return chapterDone(ch); } };
+  }));
+  function checkBadges() {
+    var got = [];
+    BADGES.forEach(function (b) {
+      if (!store.badges[b.id] && b.test()) { store.badges[b.id] = Date.now(); got.push(b); }
+    });
+    if (got.length) save();
+    return got;
+  }
+
+  /* ================= Thanh trên ================= */
+  function updateTop() {
+    var st = document.getElementById('st-streak'), xp = document.getElementById('st-xp'), snd = document.getElementById('st-sound');
+    if (st) st.innerHTML = icon('flame', 20) + '<b>' + streakNow() + '</b>';
+    if (xp) xp.innerHTML = icon('gem', 18) + '<b>' + store.xp + '</b>';
+    if (snd) snd.innerHTML = icon(store.sound ? 'sound' : 'mute', 20);
+  }
+  function setNav(name) {
+    document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === name); });
+    document.body.classList.remove('in-lesson');
+    updateTop();
+  }
+  function render(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+
+  /* ================= Sơ đồ nhãn cầu (SVG, mặt cắt dọc, phía trước bên trái) ================= */
+  var EYE_PTS = {
+    cornea: [152, 200], ac: [180, 160], pupil: [204, 200], iris: [204, 247], pc: [213, 166], lens: [238, 222],
+    ciliary: [223, 133], conj: [242, 76], sclera: [445, 296], retina: [444, 120], macula: [464, 192],
+    optic: [545, 233], vitreous: [340, 205], muscle: [470, 38]
+  };
+  function eyeSVG(opts) {
+    opts = opts || {};
+    var labels = opts.labels, mark = opts.mark || {};
+    var s = '<svg class="eye-svg" viewBox="125 15 475 375" role="img" aria-label="Sơ đồ mặt cắt nhãn cầu">' +
+      '<path d="M290 58 Q420 28 575 36" stroke="#C9706E" stroke-width="20" fill="none" stroke-linecap="round"/>' +
+      '<path d="M290 342 Q420 372 575 364" stroke="#C9706E" stroke-width="20" fill="none" stroke-linecap="round"/>' +
+      '<path d="M462 226 L590 246" stroke="#E8C15A" stroke-width="34" stroke-linecap="round"/>' +
+      '<circle cx="330" cy="200" r="150" fill="#FBF9F4" stroke="#C8D3DD" stroke-width="2"/>' +
+      '<circle cx="330" cy="200" r="137" fill="#E4F1FA"/>' +
+      '<path d="M250 86 A139 139 0 1 1 250 314" stroke="#E07E8C" stroke-width="6" fill="none"/>' +
+      '<ellipse cx="465" cy="192" rx="5" ry="9" fill="#B23A48"/>' +
+      '<path d="M200 125 A81.25 81.25 0 0 0 200 275 L206 275 L206 125 Z" fill="#D3EAF7"/>' +
+      '<path d="M200 125 A81.25 81.25 0 0 0 200 275" stroke="#6FAFD3" stroke-width="7" fill="none"/>' +
+      '<path d="M197.5 123.5 A153 153 0 0 1 277.7 56.2 M197.5 276.5 A153 153 0 0 0 277.7 343.8" stroke="#5DB87A" stroke-width="4" fill="none"/>' +
+      '<polygon points="206,126 236,116 224,152" fill="#B87333"/><polygon points="206,274 236,284 224,248" fill="#B87333"/>' +
+      '<rect x="199" y="128" width="9" height="58" rx="4" fill="#7A5230"/><rect x="199" y="214" width="9" height="58" rx="4" fill="#7A5230"/>' +
+      '<ellipse cx="229" cy="200" rx="20" ry="52" fill="#FFF4CC" stroke="#E2C25E" stroke-width="2.5"/>';
+    var top = '';
+    Object.keys(EYE_PTS).forEach(function (id) {
+      var p = EYE_PTS[id], cls = mark[id] || '';
+      if (labels || cls) {
+        s += '<g class="eye-pt ' + cls + '" data-part="' + id + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="9"/>';
+        if (cls === 'good' || (labels && cls === 'sel')) {
+          var lx = p[0] + 13, anchor = 'start';
+          if (p[0] > 420) { lx = p[0] - 13; anchor = 'end'; }
+          top += '<g class="eye-pt ' + cls + '"><text x="' + lx + '" y="' + (p[1] + 5) + '" text-anchor="' + anchor + '">' + esc(EYE_BY[id] ? EYE_BY[id].vi : id) + '</text></g>';
+        }
+        s += '</g>';
+      }
+    });
+    return s + top + '</svg>';
+  }
+  function eyeNearest(svg, evt) {
+    var pt = svg.createSVGPoint();
+    pt.x = evt.clientX; pt.y = evt.clientY;
+    var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    var best = null, bd = 1e9;
+    Object.keys(EYE_PTS).forEach(function (id) {
+      var q = EYE_PTS[id], d = Math.pow(q[0] - p.x, 2) + Math.pow(q[1] - p.y, 2);
+      if (d < bd) { bd = d; best = id; }
+    });
+    return bd < 75 * 75 ? best : null;
+  }
+
+  /* ================= Tạo bài tập ================= */
+  var TYPE_NAME = {
+    mcq: ['Chọn đáp án', 'book'], pic: ['Nhìn hình đoán', 'image'], choosepic: ['Chọn hình đúng', 'grid'],
+    match: ['Ghép cặp', 'link'], tf: ['Đúng hay sai?', 'tf'], type: ['Gõ mã', 'key'], order: ['Sắp xếp', 'order'], diagram: ['Chạm vào hình', 'target']
+  };
+  function cardsOf(lesson, deck) {
+    var c = deck.cards;
+    if (lesson && lesson.part) c = c.slice(lesson.part[0], lesson.part[1]);
+    return c;
+  }
+  function picLabel(deck, c) {
+    if (deck.picLabel === 'front') return c.front;
+    if (deck.picLabel === 'both') return c.front + ' · ' + c.back;
+    return c.back;
+  }
+  function distractors(deck, card, field, pool) {
+    if (field === 'back' && card.wrong) return shuffle(card.wrong).slice(0, 3);
+    var ans = card[field], out = [];
+    shuffle(pool || deck.cards).concat(shuffle(deck.cards)).forEach(function (c) {
+      if (field === 'front' && c.back === card.back) return;
+      var v = c[field];
+      if (v !== ans && out.indexOf(v) < 0) out.push(v);
+    });
+    return out.slice(0, 3);
+  }
+  function matchable(cards) {
+    var ok = cards.filter(function (c) { return c.front.length <= 48 && c.back.length <= 48 && !c.wrong; });
+    return uniq(ok.map(function (c) { return c.back; })).length >= 4 && uniq(ok.map(function (c) { return c.front; })).length >= 4 ? ok : null;
+  }
+  function weight(deck, card) {
+    var w = 1 + (store.weak[cardKey(deck, card)] || 0) * 2;
+    if (!isKnown(deck, card)) w += 1;
+    return w * (0.5 + Math.random());
+  }
+
+  function makeEx(type, deck, card, lesson) {
+    var ex = { type: type, deck: deck, card: card, lesson: lesson };
+    var pool = lesson ? cardsOf(lesson, deck) : deck.cards;
+    if (pool.length < 4) pool = deck.cards;
+    if (type === 'mcq') {
+      var backs = {}, fronts = {};
+      deck.cards.forEach(function (c) { backs[c.back] = (backs[c.back] || 0) + 1; fronts[c.front] = (fronts[c.front] || 0) + 1; });
+      var rev = deck.rq && !card.wrong && backs[card.back] === 1 && fronts[card.front] === 1 && Math.random() < 0.35;
+      ex.text = fill(rev ? deck.rq : deck.q, card.front, card.back);
+      ex.answer = rev ? card.front : card.back;
+      ex.options = shuffle([ex.answer].concat(distractors(deck, card, rev ? 'front' : 'back', pool)));
+    } else if (type === 'pic') {
+      var withImg = deck.cards.filter(function (c) { return c.img && c !== card; });
+      ex.text = deck.pic;
+      ex.answer = picLabel(deck, card);
+      var others = uniq(shuffle(withImg).map(function (c) { return picLabel(deck, c); })).filter(function (o) { return o !== ex.answer; });
+      ex.options = shuffle([ex.answer].concat(others.slice(0, 3)));
+    } else if (type === 'choosepic') {
+      var imgs = deck.cards.filter(function (c) { return c.img && c !== card; });
+      ex.text = 'Chọn hình đúng: ' + picLabel(deck, card);
+      ex.answer = card.img;
+      ex.options = shuffle([card.img].concat(shuffle(imgs).slice(0, 3).map(function (c) { return c.img; })));
+    } else if (type === 'tf') {
+      var truth = Math.random() < 0.5;
+      var wrongs = distractors(deck, card, 'back', pool);
+      if (!wrongs.length) truth = true;
+      ex.shown = truth ? card.back : rnd(wrongs);
+      ex.truth = truth;
+      ex.text = fill(deck.tf || '{front}: {back}', card.front, ex.shown);
+      ex.answer = truth ? 'Đúng' : 'Sai';
+    } else if (type === 'type') {
+      ex.text = 'Gõ mã của: ' + card.back;
+      var acc = [];
+      deck.cards.forEach(function (c) {
+        if (c.back === card.back) c.front.split(/·|\/|,/).forEach(function (x) { if (x.trim()) acc.push(norm(x.trim())); });
+      });
+      ex.accept = acc;
+      ex.answer = card.front;
+    } else if (type === 'match') {
+      var cand = matchable(pool) || matchable(deck.cards);
+      var picked = [], seenB = {}, seenF = {};
+      [card].concat(shuffle(cand)).forEach(function (c) {
+        if (picked.length < 4 && cand.indexOf(c) >= 0 && !seenB[c.back] && !seenF[c.front]) { picked.push(c); seenB[c.back] = 1; seenF[c.front] = 1; }
+      });
+      ex.pairs = picked;
+      ex.left = shuffle(picked.map(function (c, i) { return { i: i, t: c.front }; }));
+      ex.right = shuffle(picked.map(function (c, i) { return { i: i, t: c.back }; }));
+      ex.text = 'Ghép mỗi mục bên trái với ý đúng bên phải';
+    } else if (type === 'diagram') {
+      var part = EYE_BY[card.part];
+      ex.part = card.part;
+      ex.text = 'Chạm vào: ' + (part ? part.vi : card.front);
+      ex.sub = part ? part.en : '';
+      ex.answer = part ? part.vi : card.front;
+    }
+    return ex;
+  }
+  function makeOrder(seq, lesson) {
+    var items = seq.items.map(function (it, i) { return { i: i, t: it.t, d: it.d }; });
+    if (seq.pick && items.length > seq.pick) items = shuffle(items).slice(0, seq.pick).sort(function (a, b) { return a.i - b.i; });
+    var pool = shuffle(items);
+    if (pool.every(function (x, i) { return x === items[i]; })) pool.reverse();
+    return { type: 'order', seq: seq, lesson: lesson, deck: null, card: null, items: items, pool: pool, text: seq.prompt };
+  }
+  function supports(type, deck, card, lesson) {
+    if (type === 'mcq' || type === 'tf') return true;
+    if (type === 'pic' || type === 'choosepic') return !!(deck.pic && card.img);
+    if (type === 'type') return !!deck.code;
+    if (type === 'diagram') return !!(lesson && lesson.diagram && card.part);
+    if (type === 'match') return !!matchable(cardsOf(lesson, deck)) && card.front.length <= 48 && card.back.length <= 48 && !card.wrong;
+    return false;
+  }
+
+  function buildLesson(lesson, opts) {
+    opts = opts || {};
+    var n = opts.n || 9;
+    var q = [], entries = [], used = {};
+    lesson.decks.forEach(function (id) {
+      var d = BY_ID[id];
+      cardsOf(lesson, d).forEach(function (c) { entries.push({ deck: d, card: c, w: weight(d, c) }); });
+    });
+    entries.sort(function (a, b) { return b.w - a.w; });
+    function take(type) {
+      var i, e;
+      for (i = 0; i < entries.length; i++) {
+        e = entries[i];
+        if (!used[cardKey(e.deck, e.card)] && supports(type, e.deck, e.card, lesson)) { used[cardKey(e.deck, e.card)] = 1; return e; }
+      }
+      for (i = 0; i < entries.length; i++) { if (supports(type, entries[i].deck, entries[i].card, lesson)) return entries[i]; }
+      return null;
+    }
+    (lesson.seq || []).forEach(function (sid) { if (SEQ_BY[sid]) q.push(makeOrder(SEQ_BY[sid], lesson)); });
+    if (lesson.diagram) {
+      for (var di = 0; di < 3; di++) { var ed = take('diagram'); if (ed) q.push(makeEx('diagram', ed.deck, ed.card, lesson)); }
+    }
+    if (lesson.types.indexOf('match') >= 0) { var em = take('match'); if (em) q.push(makeEx('match', em.deck, em.card, lesson)); }
+    var rest = lesson.types.filter(function (t) { return t !== 'match' && t !== 'diagram' && t !== 'order'; });
+    if (!rest.length) rest = ['mcq'];
+    var guard = 0;
+    while (q.length < n && guard++ < 300) {
+      var t = rnd(rest);
+      var e2 = take(t);
+      if (!e2) { rest = rest.filter(function (x) { return x !== t; }); if (!rest.length) break; continue; }
+      q.push(makeEx(t, e2.deck, e2.card, lesson));
+    }
+    return shuffle(q);
+  }
+
+  /* ================= Trang Học (lộ trình) ================= */
+  function lessonImg(l) {
+    for (var i = 0; i < l.decks.length; i++) {
+      var c = cardsOf(l, BY_ID[l.decks[i]]).filter(function (x) { return x.img; })[0];
+      if (c) return c.img;
+    }
+    return null;
+  }
+  function unlocked(l) { return l.index === 0 || (store.stars[l.chapter.lessons[l.index - 1].id] || 0) > 0; }
+  function starsHTML(n, size) {
+    var s = '';
+    for (var i = 1; i <= 3; i++) s += '<span class="st' + (i <= n ? ' on' : '') + '">' + icon('star', size || 14) + '</span>';
+    return s;
+  }
+  function ringSVG(pct, color, size) {
+    var r = 15.5, c = 2 * Math.PI * r;
+    return '<svg viewBox="0 0 36 36" width="' + size + '" height="' + size + '" class="ring"><circle cx="18" cy="18" r="' + r + '" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4"/>' +
+      '<circle cx="18" cy="18" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + (c * Math.min(pct, 1)).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 18 18)"/></svg>';
+  }
+  function currentLesson() {
+    var cur = null;
+    PATH.some(function (ch) { return ch.lessons.some(function (l) { if (!store.stars[l.id] && unlocked(l)) { cur = l; return true; } return false; }); });
+    return cur;
+  }
+
+  function home(scrollTo) {
     setNav('home');
-    var total = totalCards(), known = totalKnown();
-    var last = store.history[0];
-    var html = '<h1>Học sản phẩm nhãn khoa MANI</h1>' +
-      '<p class="lead">Dao phẫu thuật nhãn khoa, chỉ khâu, kìm vi phẫu, kim phẫu thuật Eyeless và thuật ngữ. Lật thẻ để học, làm quiz để kiểm tra. Tiến độ lưu trên máy này.</p>' +
-      '<div class="summary">' +
-      '<div class="stat"><b>' + known + '/' + total + '</b><span>Thẻ đã thuộc</span></div>' +
-      '<div class="stat"><b>' + DECKS.length + '</b><span>Bộ thẻ</span></div>' +
-      '<div class="stat"><b>' + (last ? Math.round(100 * last.score / last.total) + '%' : '–') + '</b><span>Quiz gần nhất</span></div>' +
+    var lv = level(store.xp), tx = todayXP(), goal = store.goal;
+    var lvPct = lv.to ? (store.xp - lv.from) / (lv.to - lv.from) : 1;
+    var current = currentLesson();
+    var html = '<section class="hero">' +
+      '<div class="hero-main"><div class="lv-badge">' + lv.n + '</div><div class="lv-info"><span>Cấp ' + lv.n + '</span><b>' + esc(lv.name) + '</b>' +
+      '<div class="xpbar"><i style="width:' + Math.round(lvPct * 100) + '%"></i></div>' +
+      '<small>' + (lv.to ? store.xp + ' / ' + lv.to + ' XP' : store.xp + ' XP · cấp cao nhất') + '</small></div></div>' +
+      '<div class="hero-goal">' + ringSVG(tx / goal, '#F2C230', 66) + '<div class="goal-txt"><b>' + Math.min(tx, goal) + '/' + goal + '</b><span>XP hôm nay</span></div></div>' +
+      '</section>';
+    if (current) {
+      html += '<a class="continue" href="#/bai/' + current.id + '" style="--c:' + current.chapter.color + '">' +
+        '<span class="cont-ic">' + icon('bolt', 22) + '</span><span class="cont-t"><small>Học tiếp</small><b>' + esc(current.title) + '</b><em>' + esc(current.chapter.title) + '</em></span>' +
+        '<span class="cont-go">Bắt đầu</span></a>';
+    }
+    html += Install.installed() ? '' : '<div class="install-card"><img src="icons/icon-192.png" alt="" width="44" height="44"><div><b>Tải app về điện thoại</b>Mở nhanh từ màn hình chính, học cả khi không có mạng.</div><button class="btn small" data-install>Tải app</button></div>';
+
+    var offs = [0, 58, 86, 58, 0, -58, -86, -58];
+    PATH.forEach(function (ch) {
+      var done = ch.lessons.filter(function (l) { return store.stars[l.id]; }).length;
+      var cover = ch.eye ? '<div class="ch-cover eye">' + eyeSVG() + '</div>' :
+        (ch.cover ? '<div class="ch-cover"><img src="' + esc(ch.cover) + '" alt="" loading="lazy"></div>' : '<div class="ch-cover ic">' + icon('book', 54) + '</div>');
+      html += '<section class="chapter" style="--c:' + ch.color + '" id="ch-' + ch.id + '">' +
+        '<div class="ch-head"><div class="ch-text"><span class="ch-kicker">' + done + '/' + ch.lessons.length + ' bài</span>' +
+        '<h2>' + esc(ch.title) + '</h2><p>' + esc(ch.sub) + '</p>' +
+        '<div class="ch-bar"><i style="width:' + Math.round(100 * done / ch.lessons.length) + '%"></i></div></div>' + cover + '</div>' +
+        '<div class="path">';
+      ch.lessons.forEach(function (l, i) {
+        var st = store.stars[l.id] || 0, open = unlocked(l), isCur = current === l, im = lessonImg(l);
+        var cls = 'node' + (st ? ' done' : '') + (open ? '' : ' locked') + (isCur ? ' current' : '');
+        html += '<div class="node-wrap" style="--x:' + offs[i % offs.length] + 'px">' +
+          (isCur ? '<span class="bubble">Bắt đầu</span>' : '') +
+          '<a class="' + cls + '" href="' + (open ? '#/bai/' + l.id : '#/khoa') + '" aria-label="' + esc(l.title) + (open ? '' : ' (đang khoá)') + '">' +
+          (open ? (im ? '<img src="' + esc(im) + '" alt="" loading="lazy">' : icon(l.diagram ? 'eye' : 'book', 30)) : icon('lock', 26)) +
+          (st ? '<span class="node-check">' + icon('check', 14) + '</span>' : '') + '</a>' +
+          '<div class="node-title">' + esc(l.title) + '</div><div class="node-stars">' + starsHTML(st, 13) + '</div></div>';
+      });
+      var allDone = chapterDone(ch);
+      html += '<div class="node-wrap" style="--x:' + offs[ch.lessons.length % offs.length] + 'px">' +
+        '<a class="node chest' + (allDone ? '' : ' locked') + (store.chest[ch.id] ? ' opened' : '') + '" href="' + (allDone ? '#/on-chang/' + ch.id : '#/khoa-ruong') + '" aria-label="Rương thưởng, ôn tập chặng">' +
+        icon('chest', 30) + '</a><div class="node-title">' + (store.chest[ch.id] ? 'Ôn tập chặng' : 'Rương thưởng +50 XP') + '</div></div>';
+      html += '</div></section>';
+    });
+    html += '<p class="foot-note">Nội dung từ ' + esc(META.source || 'MMH Wiki') + ', cập nhật ' + esc(META.updated || '') + '.</p>';
+    render(html);
+    Install.bind(app);
+    if (scrollTo) {
+      var el = document.getElementById('ch-' + scrollTo);
+      if (el) el.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  /* ================= Màn bài học ================= */
+  var L = null, sel = null;
+
+  function startLesson(lesson, queue, meta) {
+    if (!queue.length) { toast('Chưa đủ dữ liệu cho bài này'); return; }
+    L = { lesson: lesson, queue: queue, i: 0, done: 0, firstTotal: queue.length, firstRight: 0, mistakes: 0,
+      combo: 0, maxCombo: 0, t0: Date.now(), meta: meta || {} };
+    document.body.classList.add('in-lesson');
+    showEx();
+  }
+  function lessonFrame(inner, ex) {
+    var pct = Math.round(100 * L.done / L.queue.length);
+    var tn = TYPE_NAME[ex.type];
+    var color = (L.lesson && L.lesson.chapter && L.lesson.chapter.color) || '#2F78B7';
+    return '<div class="lesson" style="--c:' + color + '">' +
+      '<div class="ls-top"><button class="icon-btn" data-quit aria-label="Thoát bài">' + icon('x', 22) + '</button>' +
+      '<div class="ls-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<span class="combo' + (L.combo >= 3 ? ' on' : '') + '">' + icon('flame', 16) + ' x' + L.combo + '</span>' +
+      '<button class="icon-btn" data-sound aria-label="Bật tắt âm thanh">' + icon(store.sound ? 'sound' : 'mute', 20) + '</button></div>' +
+      '<div class="ex"><div class="ex-type">' + icon(tn[1], 16) + ' ' + tn[0] + (ex.retry ? ' · làm lại câu sai' : '') + '</div>' + inner + '</div>' +
+      '<div class="ls-foot" id="foot-bar"><div class="ls-foot-in"><button class="btn big" id="check" disabled>Kiểm tra</button></div></div>' +
+      '</div>';
+  }
+  function bindFrame() {
+    app.querySelector('[data-quit]').addEventListener('click', function () {
+      if (L.done === 0 || confirm('Thoát bài? Kết quả của bài này sẽ không được lưu.')) {
+        var back = L.meta.practice && !L.meta.chest ? '#/on-tap' : '#/';
+        L = null;
+        history.replaceState(null, '', back);
+        route();
+      }
+    });
+    app.querySelector('[data-sound]').addEventListener('click', function (e) {
+      store.sound = !store.sound; save(); e.currentTarget.innerHTML = icon(store.sound ? 'sound' : 'mute', 20);
+    });
+    var c = document.getElementById('check');
+    if (c) c.addEventListener('click', check);
+  }
+  function setCheckable(v) { var b = document.getElementById('check'); if (b) b.disabled = !v; }
+
+  function showEx() {
+    var ex = L.queue[L.i];
+    sel = null;
+    var h = '<h2 class="ex-q">' + esc(ex.text) + '</h2>';
+    if (ex.type === 'mcq' || ex.type === 'pic' || ex.type === 'tf') {
+      if (ex.type === 'pic') h += '<div class="ex-img"><img src="' + esc(ex.card.img) + '" alt=""></div>';
+      var opts = ex.type === 'tf' ? ['Đúng', 'Sai'] : ex.options;
+      h += '<div class="opts' + (ex.type === 'tf' ? ' tf' : '') + '">';
+      opts.forEach(function (o, i) {
+        h += '<button class="opt" data-o="' + i + '"><span class="k">' + (ex.type === 'tf' ? icon(i === 0 ? 'check' : 'x', 16) : 'ABCD'.charAt(i)) + '</span><span>' + esc(o) + '</span></button>';
+      });
+      h += '</div>';
+      render(lessonFrame(h, ex));
+      app.querySelectorAll('[data-o]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          app.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('sel'); });
+          b.classList.add('sel'); sel = opts[+b.getAttribute('data-o')]; sfx.tap(); setCheckable(true);
+        });
+      });
+    } else if (ex.type === 'choosepic') {
+      h += '<div class="pics">';
+      ex.options.forEach(function (o, i) { h += '<button class="pic" data-o="' + i + '"><img src="' + esc(o) + '" alt="Hình ' + (i + 1) + '"></button>'; });
+      h += '</div>';
+      render(lessonFrame(h, ex));
+      app.querySelectorAll('[data-o]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          app.querySelectorAll('.pic').forEach(function (x) { x.classList.remove('sel'); });
+          b.classList.add('sel'); sel = ex.options[+b.getAttribute('data-o')]; sfx.tap(); setCheckable(true);
+        });
+      });
+    } else if (ex.type === 'type') {
+      h += '<input class="type-in" id="type-in" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Gõ mã…" aria-label="Mã sản phẩm">' +
+        '<p class="hint">Không phân biệt chữ hoa, chữ thường, khoảng trắng và dấu gạch.</p>';
+      render(lessonFrame(h, ex));
+      var inp = document.getElementById('type-in');
+      inp.addEventListener('input', function () { sel = inp.value; setCheckable(inp.value.trim().length > 0); });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && inp.value.trim()) { e.preventDefault(); check(); } });
+      setTimeout(function () { inp.focus(); }, 60);
+    } else if (ex.type === 'match') {
+      h += '<div class="match"><div class="col">';
+      ex.left.forEach(function (x) { h += '<button class="mt" data-side="l" data-i="' + x.i + '">' + esc(x.t) + '</button>'; });
+      h += '</div><div class="col">';
+      ex.right.forEach(function (x) { h += '<button class="mt" data-side="r" data-i="' + x.i + '">' + esc(x.t) + '</button>'; });
+      h += '</div></div>';
+      render(lessonFrame(h, ex));
+      document.querySelector('.ls-foot-in').innerHTML = '<p class="foot-tip">Chạm một mục bên trái rồi chạm ý tương ứng bên phải</p>';
+      var pickL = null, pickR = null, matched = 0, wrong = 0;
+      app.querySelectorAll('.mt').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.classList.contains('ok') || !L) return;
+          var side = b.getAttribute('data-side');
+          app.querySelectorAll('.mt[data-side="' + side + '"]').forEach(function (x) { x.classList.remove('sel'); });
+          b.classList.add('sel'); sfx.tap();
+          if (side === 'l') pickL = b; else pickR = b;
+          if (pickL && pickR) {
+            var a = pickL, c = pickR; pickL = pickR = null;
+            if (a.getAttribute('data-i') === c.getAttribute('data-i')) {
+              a.classList.remove('sel'); c.classList.remove('sel'); a.classList.add('ok'); c.classList.add('ok');
+              matched++; tone(700 + matched * 90, 0, 0.12, 'sine', 0.12);
+              if (matched === ex.pairs.length) setTimeout(function () { finishEx(wrong === 0, wrong ? 'Ghép sai ' + wrong + ' lần' : ''); }, 350);
+            } else {
+              wrong++; sfx.bad(); a.classList.add('no'); c.classList.add('no');
+              setTimeout(function () { a.classList.remove('no', 'sel'); c.classList.remove('no', 'sel'); }, 500);
+            }
+          }
+        });
+      });
+    } else if (ex.type === 'order') {
+      h += '<ol class="ord-ans" id="ord-ans"></ol><div class="ord-pool" id="ord-pool"></div>';
+      render(lessonFrame(h, ex));
+      var ans = [];
+      var drawOrd = function () {
+        var a = document.getElementById('ord-ans'), p = document.getElementById('ord-pool');
+        a.innerHTML = ans.length ? ans.map(function (x, k) { return '<li><button class="chip in" data-k="' + k + '"><span class="num">' + (k + 1) + '</span>' + esc(x.t) + '</button></li>'; }).join('') :
+          '<li class="ord-empty">Chạm các mục bên dưới theo đúng thứ tự</li>';
+        p.innerHTML = ex.pool.filter(function (x) { return ans.indexOf(x) < 0; }).map(function (x) { return '<button class="chip" data-i="' + x.i + '">' + esc(x.t) + '</button>'; }).join('');
+        a.querySelectorAll('[data-k]').forEach(function (b) { b.addEventListener('click', function () { ans.splice(+b.getAttribute('data-k'), 1); sfx.tap(); drawOrd(); }); });
+        p.querySelectorAll('[data-i]').forEach(function (b) {
+          b.addEventListener('click', function () { ans.push(ex.pool.filter(function (x) { return x.i === +b.getAttribute('data-i'); })[0]); sfx.tap(); drawOrd(); });
+        });
+        sel = ans.slice();
+        setCheckable(ans.length === ex.items.length);
+      };
+      drawOrd();
+    } else if (ex.type === 'diagram') {
+      h += (ex.sub ? '<p class="ex-sub">' + esc(ex.sub) + '</p>' : '') +
+        '<div class="eye-box" id="eye-box">' + eyeSVG() + '</div><p class="hint">Chạm vào vị trí trên hình, rồi bấm Kiểm tra.</p>';
+      render(lessonFrame(h, ex));
+      var box = document.getElementById('eye-box');
+      box.addEventListener('click', function (e) {
+        if (box.classList.contains('done')) return;
+        var id = eyeNearest(box.querySelector('svg'), e);
+        if (!id) return;
+        sel = id; sfx.tap();
+        var m = {}; m[id] = 'sel';
+        box.innerHTML = eyeSVG({ mark: m });
+        setCheckable(true);
+      });
+    }
+    bindFrame();
+  }
+
+  function check() {
+    var ex = L.queue[L.i], ok = false, extra = '';
+    if (ex.type === 'type') {
+      ok = ex.accept.indexOf(norm(sel || '')) >= 0;
+    } else if (ex.type === 'order') {
+      ok = sel.every(function (x, k) { return x === ex.items[k]; });
+    } else if (ex.type === 'diagram') {
+      ok = sel === ex.part;
+      var m = {}; if (!ok && sel) m[sel] = 'bad'; m[ex.part] = 'good';
+      var box = document.getElementById('eye-box');
+      box.innerHTML = eyeSVG({ mark: m }); box.classList.add('done');
+    } else {
+      ok = sel === ex.answer;
+      var opts = ex.type === 'tf' ? ['Đúng', 'Sai'] : ex.options;
+      app.querySelectorAll('.opt, .pic').forEach(function (b, k) {
+        b.disabled = true;
+        if (opts[k] === ex.answer) b.classList.add('right');
+        else if (opts[k] === sel) b.classList.add('wrong');
+      });
+    }
+    if (ex.type === 'tf' && !ex.truth) extra = 'Đúng là: ' + ex.card.back + '.';
+    finishEx(ok, extra);
+  }
+
+  function answerText(ex) {
+    if (ex.type === 'choosepic') return picLabel(ex.deck, ex.card);
+    if (ex.type === 'type') return ex.card.front;
+    return ex.answer;
+  }
+  var PRAISE = ['Chính xác!', 'Tuyệt vời!', 'Giỏi lắm!', 'Quá chuẩn!', 'Đúng rồi!'];
+
+  function finishEx(ok, extra) {
+    var ex = L.queue[L.i];
+    var input = app.querySelector('.type-in'); if (input) input.disabled = true;
+    app.querySelectorAll('.chip, .mt').forEach(function (b) { b.disabled = true; });
+    if (!ex.retry) { store.answers.total++; if (ok) store.answers.right++; }
+    if (ok) {
+      L.combo++; L.maxCombo = Math.max(L.maxCombo, L.combo);
+      if (!ex.retry) L.firstRight++;
+      if (ex.deck && ex.card) {
+        var k = cardKey(ex.deck, ex.card);
+        if (store.weak[k]) { store.weak[k]--; if (!store.weak[k]) delete store.weak[k]; }
+        setKnown(ex.deck, ex.card, true);
+      }
+      if (ex.type === 'match') ex.pairs.forEach(function (c) { setKnown(ex.deck, c, true); });
+      sfx.ok();
+    } else {
+      L.combo = 0; L.mistakes++;
+      if (ex.deck && ex.card) {
+        var k2 = cardKey(ex.deck, ex.card);
+        store.weak[k2] = (store.weak[k2] || 0) + 1;
+        setKnown(ex.deck, ex.card, false);
+      }
+      sfx.bad();
+      var exEl = app.querySelector('.ex'); if (exEl) exEl.classList.add('shake');
+      if (!ex.retry) {
+        var again = ex.type === 'order' ? makeOrder(ex.seq, ex.lesson) : makeEx(ex.type, ex.deck, ex.card, ex.lesson);
+        again.retry = true;
+        L.queue.push(again);
+      }
+    }
+    save();
+    var detail = '';
+    if (ex.type === 'order') detail = ex.items.map(function (x, k) { return '<b>' + (k + 1) + '.</b> ' + esc(x.t) + (x.d ? ' <span class="muted">(' + esc(x.d) + ')</span>' : ''); }).join('<br>');
+    else if (ex.type === 'diagram') { var p = EYE_BY[ex.part]; detail = p ? '<b>' + esc(p.vi) + '</b> (' + esc(p.en) + '): ' + esc(p.d) : ''; }
+    else if (ex.type === 'match') detail = ex.pairs.map(function (c) { return '<b>' + esc(c.front) + '</b>: ' + esc(c.back); }).join('<br>');
+    else if (ex.card) detail = '<b>' + esc(ex.card.front) + '</b>: ' + esc(ex.card.back) + (ex.card.detail ? '. ' + esc(short(ex.card.detail, 260)) : '');
+    var foot = document.getElementById('foot-bar');
+    foot.className = 'ls-foot ' + (ok ? 'good' : 'bad');
+    foot.innerHTML = '<div class="ls-foot-in"><div class="fb"><div class="fb-head">' + icon(ok ? 'check' : 'x', 22) + '<b>' + (ok ? rnd(PRAISE) : 'Chưa đúng') + '</b>' +
+      (ok && L.combo >= 3 ? '<span class="fb-combo">' + icon('flame', 14) + ' ' + L.combo + ' câu liên tiếp</span>' : '') + '</div>' +
+      (!ok && ['match', 'order', 'diagram'].indexOf(ex.type) < 0 ? '<div class="fb-ans">Đáp án: ' + esc(answerText(ex)) + '</div>' : '') +
+      (extra ? '<div class="fb-ans">' + esc(extra) + '</div>' : '') +
+      (detail ? '<div class="fb-detail">' + detail + '</div>' : '') +
+      '</div><button class="btn big" id="next">Tiếp tục</button></div>';
+    var nb = document.getElementById('next');
+    nb.focus({ preventScroll: true });
+    nb.addEventListener('click', nextEx);
+    var cb = app.querySelector('.combo');
+    if (cb) { cb.innerHTML = icon('flame', 16) + ' x' + L.combo; cb.classList.toggle('on', L.combo >= 3); }
+    var bar = app.querySelector('.ls-bar i'); if (bar) bar.style.width = Math.round(100 * (L.done + 1) / L.queue.length) + '%';
+  }
+  function nextEx() {
+    L.done++; L.i++;
+    if (L.i >= L.queue.length) return finishLesson();
+    showEx();
+  }
+
+  function finishLesson() {
+    var acc = L.firstTotal ? L.firstRight / L.firstTotal : 1;
+    var stars = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
+    var xp = L.firstRight * 10 + stars * 5 + (L.mistakes === 0 ? 10 : 0);
+    var meta = L.meta, lesson = L.lesson, bonus = 0;
+    if (meta.chest && !store.chest[meta.chest]) { store.chest[meta.chest] = Date.now(); bonus = 50; }
+    if (lesson && lesson.id && !meta.practice) store.stars[lesson.id] = Math.max(store.stars[lesson.id] || 0, stars);
+    var lvBefore = level(store.xp).n;
+    addXP(xp + bonus);
+    store.log.unshift({ t: Date.now(), id: lesson && lesson.id, title: (lesson && lesson.chapter && lesson.id ? lesson.chapter.title + ' · ' : '') + (lesson ? lesson.title : 'Luyện tập'),
+      stars: stars, xp: xp + bonus, right: L.firstRight, total: L.firstTotal, mistakes: L.mistakes });
+    store.log = store.log.slice(0, 60);
+    save();
+    var newBadges = checkBadges();
+    var lvAfter = level(store.xp);
+    var secs = Math.round((Date.now() - L.t0) / 1000);
+    sfx.done();
+    if (stars >= 2) confetti();
+    var color = (lesson && lesson.chapter && lesson.chapter.color) || '#2F78B7';
+    var html = '<div class="result" style="--c:' + color + '">' +
+      '<div class="res-stars">' + [1, 2, 3].map(function (i) { return '<span class="big-star' + (i <= stars ? ' on' : '') + '" style="animation-delay:' + (i * 0.18) + 's">' + icon('star', 64) + '</span>'; }).join('') + '</div>' +
+      '<h1>' + (stars === 3 ? 'Xuất sắc!' : stars === 2 ? 'Làm tốt lắm!' : 'Hoàn thành bài!') + '</h1>' +
+      '<p class="res-sub">' + esc(lesson ? lesson.title : 'Luyện tập') + '</p>' +
+      '<div class="res-grid">' +
+      '<div class="res-box xp"><span>Tổng XP</span><b>' + icon('gem', 20) + ' +' + (xp + bonus) + '</b></div>' +
+      '<div class="res-box acc"><span>Chính xác</span><b>' + icon('target', 20) + ' ' + Math.round(acc * 100) + '%</b></div>' +
+      '<div class="res-box time"><span>Thời gian</span><b>' + icon('bolt', 20) + ' ' + Math.floor(secs / 60) + ':' + ('0' + secs % 60).slice(-2) + '</b></div>' +
       '</div>' +
-      '<div class="quick">' +
-      '<a class="btn" href="#/quiz">Làm quiz</a>' +
-      '<a class="btn ghost" href="#/hoc/tat-ca?chua=1">Ôn thẻ chưa thuộc</a>' +
-      '</div>' +
-      (Install.installed() ? '' :
-        '<div class="install-card"><img src="icons/icon-192.png" alt="" width="48" height="48">' +
-        '<div><b>Tải app về điện thoại</b>Mở nhanh từ màn hình chính, học được cả khi không có mạng.</div>' +
-        '<button class="btn small" data-install>Tải app</button></div>');
-    groups().forEach(function (g) {
-      html += '<h2>' + esc(g.name) + '</h2><div class="decks">';
+      (bonus ? '<div class="res-note">' + icon('chest', 20) + ' Mở rương thưởng: +50 XP</div>' : '') +
+      (lvAfter.n > lvBefore ? '<div class="res-note lv">' + icon('bolt', 20) + ' Lên cấp ' + lvAfter.n + ': ' + esc(lvAfter.name) + '</div>' : '') +
+      newBadges.map(function (b) { return '<div class="res-note badge-new" style="--b:' + b.c + '">' + icon(b.ic, 20) + ' Huy hiệu mới: <b>' + esc(b.name) + '</b></div>'; }).join('') +
+      '<div class="res-actions">' +
+      '<button class="btn big" id="res-next">Tiếp tục</button>' +
+      (stars < 3 && lesson && lesson.id && !meta.practice ? '<button class="btn big ghost" id="res-again">' + icon('retry', 18) + ' Học lại để lấy 3 sao</button>' : '') +
+      '</div></div>';
+    document.body.classList.add('in-lesson');
+    render(html);
+    var lesRef = lesson;
+    L = null;
+    document.getElementById('res-next').addEventListener('click', function () {
+      if (lesRef && lesRef.chapter && !meta.practice) { history.replaceState(null, '', '#/'); home(lesRef.chapter.id); }
+      else if (meta.chest) { history.replaceState(null, '', '#/'); home(meta.chest); }
+      else { history.replaceState(null, '', '#/on-tap'); review(); }
+    });
+    var ag = document.getElementById('res-again');
+    if (ag) ag.addEventListener('click', function () { startLesson(lesRef, buildLesson(lesRef)); });
+  }
+
+  /* ================= Ôn tập ================= */
+  function weakEntries() {
+    var out = [];
+    Object.keys(store.weak).forEach(function (k) {
+      var p = k.split('|'), d = BY_ID[p[0]];
+      if (!d) return;
+      var front = p.slice(1).join('|');
+      var c = d.cards.filter(function (x) { return x.front === front; })[0];
+      if (c) out.push({ deck: d, card: c, n: store.weak[k] });
+    });
+    return out.sort(function (a, b) { return b.n - a.n; });
+  }
+  function practiceQueue(entries, n) {
+    return entries.slice(0, n || 10).map(function (e) {
+      var ts = ['mcq', 'tf', 'pic', 'type', 'choosepic'].filter(function (t) { return supports(t, e.deck, e.card, null); });
+      return makeEx(rnd(ts), e.deck, e.card, null);
+    });
+  }
+  function review() {
+    setNav('on-tap');
+    var weak = weakEntries();
+    var html = '<h1 class="pg-title">Ôn tập</h1>' +
+      '<div class="rv-grid">' +
+      '<button class="rv-card" id="rv-weak"' + (weak.length ? '' : ' disabled') + ' style="--c:#D2556B">' + icon('retry', 30) +
+      '<b>Ôn câu sai</b><span>' + (weak.length ? weak.length + ' thẻ cần ôn lại' : 'Chưa có câu sai nào') + '</span></button>' +
+      '<button class="rv-card" id="rv-quick" style="--c:#2F78B7">' + icon('bolt', 30) + '<b>Luyện nhanh 10 câu</b><span>Trộn ngẫu nhiên mọi chủ đề</span></button>' +
+      '<a class="rv-card" href="#/so-do-mat" style="--c:#6A55CF">' + icon('eye', 30) + '<b>Sơ đồ nhãn cầu</b><span>Chạm từng cấu trúc để xem tên và chức năng</span></a>' +
+      '</div><h2 class="sec">Thư viện flashcard</h2>';
+    var groups = [];
+    DECKS.forEach(function (d) {
+      var g = groups.filter(function (x) { return x.name === d.group; })[0];
+      if (!g) { g = { name: d.group, decks: [] }; groups.push(g); }
+      g.decks.push(d);
+    });
+    groups.forEach(function (g) {
+      html += '<h3 class="grp">' + esc(g.name) + '</h3><div class="decks">';
       g.decks.forEach(function (d) {
         var k = knownCount(d), n = d.cards.length;
-        html += '<div class="deck">' +
-          '<h3>' + esc(d.title) + '</h3>' +
-          '<p>' + esc(d.desc) + '</p>' +
-          '<div class="meta"><span>' + n + ' thẻ</span><span>Đã thuộc ' + k + '/' + n + '</span></div>' +
-          '<div class="bar"><i style="width:' + Math.round(100 * k / n) + '%"></i></div>' +
-          '<div class="actions">' +
-          '<a class="btn small ghost" href="#/hoc/' + d.id + '">Flashcard</a>' +
-          '<a class="btn small" href="#/quiz/' + d.id + '">Quiz</a>' +
-          '</div></div>';
+        var im = d.cards.filter(function (c) { return c.img; })[0];
+        html += '<a class="deck" href="#/the/' + d.id + '">' +
+          (im ? '<img src="' + esc(im.img) + '" alt="" loading="lazy">' : '<span class="deck-ic">' + icon('cards', 26) + '</span>') +
+          '<span class="deck-t"><b>' + esc(d.title) + '</b><small>' + k + '/' + n + ' thẻ đã thuộc</small>' +
+          '<span class="bar"><i style="width:' + Math.round(100 * k / n) + '%"></i></span></span></a>';
       });
       html += '</div>';
     });
     render(html);
-    Install.bind(app);
+    if (weak.length) document.getElementById('rv-weak').addEventListener('click', function () { startLesson({ title: 'Ôn câu sai' }, practiceQueue(weak, 10), { practice: true }); });
+    document.getElementById('rv-quick').addEventListener('click', function () {
+      var all = [];
+      DECKS.forEach(function (d) { d.cards.forEach(function (c) { all.push({ deck: d, card: c }); }); });
+      startLesson({ title: 'Luyện nhanh' }, practiceQueue(shuffle(all), 10), { practice: true });
+    });
   }
 
-  /* ---------- Flashcard ---------- */
-  var study = null;
+  function eyeExplorer() {
+    setNav('on-tap');
+    var html = '<div class="pg-head"><a class="icon-btn" href="#/on-tap" aria-label="Quay lại">‹</a><h1 class="pg-title">Sơ đồ nhãn cầu</h1></div>' +
+      '<p class="lead">Mặt cắt dọc nhãn cầu, phía trước ở bên trái. Chạm vào từng chấm để xem tên và chức năng.</p>' +
+      '<div class="eye-box big" id="eye-box">' + eyeSVG({ labels: true }) + '</div>' +
+      '<div class="eye-info" id="eye-info"><b>Chạm vào một vị trí</b><span>Tên tiếng Việt, tiếng Anh và chức năng sẽ hiện ở đây.</span></div>' +
+      '<div class="quick"><a class="btn" href="#/bai/mat-1">Làm bài Cấu trúc nhãn cầu</a></div>';
+    render(html);
+    var box = document.getElementById('eye-box');
+    box.addEventListener('click', function (e) {
+      var id = eyeNearest(box.querySelector('svg'), e); if (!id) return;
+      var m = {}; m[id] = 'sel';
+      box.innerHTML = eyeSVG({ labels: true, mark: m });
+      var p = EYE_BY[id];
+      document.getElementById('eye-info').innerHTML = '<b>' + esc(p.vi) + ' <small>' + esc(p.en) + '</small></b><span>' + esc(p.d) + '</span>';
+      sfx.tap();
+    });
+  }
 
-  function studyStart(deckId, onlyUnknown) {
-    setNav('home');
-    var list = [];
-    var decks = deckId === 'tat-ca' ? DECKS : (BY_ID[deckId] ? [BY_ID[deckId]] : []);
-    if (!decks.length) return home();
-    decks.forEach(function (d) { d.cards.forEach(function (c) { list.push({ deck: d, card: c }); }); });
-    study = {
-      deckId: deckId,
-      title: deckId === 'tat-ca' ? 'Tất cả bộ thẻ' : decks[0].title,
-      all: list, onlyUnknown: !!onlyUnknown, shuffled: false, reverse: false, i: 0, flipped: false
-    };
-    studyBuild();
+  /* ================= Flashcard ================= */
+  var study = null;
+  function studyStart(deckId) {
+    setNav('on-tap');
+    var d = BY_ID[deckId]; if (!d) return review();
+    study = { deck: d, list: d.cards.slice(), i: 0, flipped: false, onlyUnknown: false, shuffled: false };
     studyRender();
   }
   function studyBuild() {
-    var list = study.all;
-    if (study.onlyUnknown) list = list.filter(function (x) { return !isKnown(x.deck, x.card); });
-    study.list = study.shuffled ? shuffle(list) : list.slice();
-    study.i = 0; study.flipped = false;
+    var l = study.deck.cards.slice();
+    if (study.onlyUnknown) l = l.filter(function (c) { return !isKnown(study.deck, c); });
+    study.list = study.shuffled ? shuffle(l) : l; study.i = 0; study.flipped = false;
   }
   function studyRender() {
-    var s = study, n = s.list.length;
-    var head = '<div class="study-head"><h1>' + esc(s.title) + '</h1>' +
-      '<a class="btn small ghost" href="#/">Về danh sách</a></div>' +
-      '<div class="toggles">' +
-      '<label><input type="checkbox" data-t="onlyUnknown"' + (s.onlyUnknown ? ' checked' : '') + '> Chỉ thẻ chưa thuộc</label>' +
-      '<label><input type="checkbox" data-t="shuffled"' + (s.shuffled ? ' checked' : '') + '> Xáo trộn</label>' +
-      '<label><input type="checkbox" data-t="reverse"' + (s.reverse ? ' checked' : '') + '> Hiện mặt sau trước</label>' +
-      '</div>';
-    if (!n) {
-      render(head + '<div class="empty">Anh đã thuộc hết thẻ trong phần này. Bỏ chọn "Chỉ thẻ chưa thuộc" để ôn lại, hoặc làm quiz để kiểm tra.</div>' +
-        '<div class="quick" style="margin-top:14px"><a class="btn" href="#/quiz' + (s.deckId !== 'tat-ca' ? '/' + s.deckId : '') + '">Làm quiz</a></div>');
-      bindToggles();
-      return;
-    }
-    var it = s.list[s.i], c = it.card, d = it.deck, known = isKnown(d, c);
-    var showFront = s.reverse ? c.back : c.front;
-    var showBack = s.reverse ? c.front : c.back;
-    var face;
-    if (!s.flipped) {
-      face = '<div class="side">' + esc(d.title) + '</div>' +
-        '<div class="front' + (showFront.length > 24 ? ' long' : '') + '">' + esc(showFront) + '</div>' +
-        '<div class="hint">Chạm vào thẻ hoặc nhấn phím cách để lật</div>';
-    } else {
-      face = '<div class="side">' + esc(showFront) + '</div>' +
-        (c.img ? '<img src="' + esc(c.img) + '" alt="' + esc(c.front) + '" loading="lazy">' : '') +
-        '<div class="back">' + esc(showBack) + '</div>' +
-        (c.detail ? '<div class="detail">' + esc(c.detail) + '</div>' : '');
-    }
-    render(head +
-      '<div class="study-head"><span class="count">Thẻ ' + (s.i + 1) + '/' + n + '</span></div>' +
-      '<div class="flash' + (known ? ' known' : '') + '" id="flash" role="button" tabindex="0" aria-label="Lật thẻ">' +
+    var s = study, d = s.deck, n = s.list.length;
+    var head = '<div class="pg-head"><a class="icon-btn" href="#/on-tap" aria-label="Quay lại">‹</a><h1 class="pg-title">' + esc(d.title) + '</h1></div>' +
+      '<div class="toggles"><label><input type="checkbox" data-t="onlyUnknown"' + (s.onlyUnknown ? ' checked' : '') + '> Chỉ thẻ chưa thuộc</label>' +
+      '<label><input type="checkbox" data-t="shuffled"' + (s.shuffled ? ' checked' : '') + '> Xáo trộn</label></div>';
+    if (!n) { render(head + '<div class="empty">Anh đã thuộc hết thẻ trong bộ này.</div>'); return bindToggles(); }
+    var c = s.list[s.i], known = isKnown(d, c);
+    var face = !s.flipped ?
+      '<div class="side">' + esc(d.group) + '</div><div class="front' + (c.front.length > 26 ? ' long' : '') + '">' + esc(c.front) + '</div><div class="hint">Chạm để lật thẻ</div>' :
+      '<div class="side">' + esc(c.front) + '</div>' + (c.img ? '<img src="' + esc(c.img) + '" alt="">' : '') +
+      '<div class="back">' + esc(c.back) + '</div>' + (c.detail ? '<div class="detail">' + esc(c.detail) + '</div>' : '');
+    render(head + '<div class="count">Thẻ ' + (s.i + 1) + '/' + n + '</div>' +
+      '<div class="flash' + (s.flipped ? ' flipped' : '') + (known ? ' known' : '') + '" id="flash" role="button" tabindex="0">' +
       (c.color ? '<span class="stripe" style="background:' + esc(c.color) + '"></span>' : '') +
-      (known ? '<span class="tag-known">Đã thuộc</span>' : '') + face + '</div>' +
-      '<div class="study-actions">' +
-      '<button class="btn ghost nav" data-a="prev"' + (s.i === 0 ? ' disabled' : '') + ' aria-label="Thẻ trước">‹ Trước</button>' +
-      '<button class="btn bad" data-a="no">Chưa thuộc</button>' +
-      '<button class="btn ok" data-a="yes">Đã thuộc</button>' +
-      '<button class="btn ghost nav" data-a="next"' + (s.i >= n - 1 ? ' disabled' : '') + ' aria-label="Thẻ sau">Sau ›</button>' +
-      '</div>');
-    document.getElementById('flash').addEventListener('click', flip);
-    app.querySelectorAll('[data-a]').forEach(function (b) {
-      b.addEventListener('click', function () { studyAct(b.getAttribute('data-a')); });
-    });
+      (known ? '<span class="tag-known">' + icon('check', 14) + ' Đã thuộc</span>' : '') + face + '</div>' +
+      '<div class="study-actions"><button class="btn ghost" data-a="prev" aria-label="Thẻ trước"' + (s.i === 0 ? ' disabled' : '') + '>‹</button>' +
+      '<button class="btn bad" data-a="no">Chưa thuộc</button><button class="btn ok" data-a="yes">Đã thuộc</button>' +
+      '<button class="btn ghost" data-a="next" aria-label="Thẻ sau"' + (s.i >= n - 1 ? ' disabled' : '') + '>›</button></div>');
+    document.getElementById('flash').addEventListener('click', function () { s.flipped = !s.flipped; sfx.tap(); studyRender(); });
+    app.querySelectorAll('[data-a]').forEach(function (b) { b.addEventListener('click', function () { studyAct(b.getAttribute('data-a')); }); });
     bindToggles();
   }
   function bindToggles() {
     app.querySelectorAll('[data-t]').forEach(function (cb) {
-      cb.addEventListener('change', function () {
-        study[cb.getAttribute('data-t')] = cb.checked;
-        if (cb.getAttribute('data-t') === 'reverse') { study.flipped = false; studyRender(); }
-        else { studyBuild(); studyRender(); }
-      });
+      cb.addEventListener('change', function () { study[cb.getAttribute('data-t')] = cb.checked; studyBuild(); studyRender(); });
     });
   }
-  function flip() { study.flipped = !study.flipped; studyRender(); }
   function studyAct(a) {
     var s = study;
-    if (a === 'prev' && s.i > 0) { s.i--; s.flipped = false; }
-    else if (a === 'next' && s.i < s.list.length - 1) { s.i++; s.flipped = false; }
+    if (a === 'prev' && s.i > 0) s.i--;
+    else if (a === 'next' && s.i < s.list.length - 1) s.i++;
     else if (a === 'yes' || a === 'no') {
-      var it = s.list[s.i];
-      setKnown(it.deck, it.card, a === 'yes');
-      if (s.onlyUnknown && a === 'yes') {
-        s.list.splice(s.i, 1);
-        if (s.i >= s.list.length) s.i = Math.max(0, s.list.length - 1);
-      } else if (s.i < s.list.length - 1) s.i++;
-      s.flipped = false;
+      setKnown(s.deck, s.list[s.i], a === 'yes');
+      if (s.onlyUnknown && a === 'yes') { s.list.splice(s.i, 1); if (s.i >= s.list.length) s.i = Math.max(0, s.list.length - 1); }
+      else if (s.i < s.list.length - 1) s.i++;
     }
-    studyRender();
+    s.flipped = false; studyRender();
   }
 
-  /* ---------- Quiz ---------- */
-  var quiz = null;
-
-  function quizSetup(deckId) {
-    setNav('home');
-    var pre = deckId && BY_ID[deckId] ? [deckId] : DECKS.map(function (d) { return d.id; });
-    var html = '<h1>Làm quiz</h1><p class="lead">Chọn bộ thẻ và số câu. Câu hỏi trắc nghiệm 4 đáp án, có giải thích sau mỗi câu. Câu trả lời sai được đưa về nhóm "chưa thuộc".</p>';
-    groups().forEach(function (g) {
-      html += '<h2>' + esc(g.name) + '</h2><div class="pick">';
-      g.decks.forEach(function (d) {
-        html += '<label><input type="checkbox" name="deck" value="' + d.id + '"' + (pre.indexOf(d.id) >= 0 ? ' checked' : '') + '> ' +
-          esc(d.title) + ' <small style="color:var(--muted)">(' + d.cards.length + ')</small></label>';
-      });
-      html += '</div>';
+  /* ================= Hồ sơ ================= */
+  function profile() {
+    setNav('ho-so');
+    var lv = level(store.xp), totalStars = 0, maxStars = 0;
+    PATH.forEach(function (ch) { ch.lessons.forEach(function (l) { totalStars += store.stars[l.id] || 0; maxStars += 3; }); });
+    var acc = store.answers.total ? Math.round(100 * store.answers.right / store.answers.total) : 0;
+    var html = '<h1 class="pg-title">Hồ sơ học tập</h1>' +
+      '<div class="pf-card"><div class="lv-badge big">' + lv.n + '</div><div class="pf-lv"><span class="muted">Cấp ' + lv.n + '</span><h2>' + esc(lv.name) + '</h2>' +
+      '<div class="xpbar"><i style="width:' + Math.round(100 * (lv.to ? (store.xp - lv.from) / (lv.to - lv.from) : 1)) + '%"></i></div>' +
+      '<small class="muted">' + (lv.to ? 'Còn ' + (lv.to - store.xp) + ' XP để lên cấp ' + (lv.n + 1) : 'Đã đạt cấp cao nhất') + '</small></div></div>' +
+      '<div class="pf-stats">' +
+      '<div class="pf-stat c-fire">' + icon('flame', 26) + '<b>' + streakNow() + '</b><span>Chuỗi ngày</span></div>' +
+      '<div class="pf-stat c-gem">' + icon('gem', 24) + '<b>' + store.xp + '</b><span>Tổng XP</span></div>' +
+      '<div class="pf-stat c-star">' + icon('star', 26) + '<b>' + totalStars + '/' + maxStars + '</b><span>Sao</span></div>' +
+      '<div class="pf-stat c-acc">' + icon('target', 24) + '<b>' + acc + '%</b><span>Chính xác</span></div>' +
+      '</div><h2 class="sec">Huy hiệu</h2><div class="badges">';
+    BADGES.forEach(function (b) {
+      var got = store.badges[b.id];
+      html += '<div class="badge' + (got ? ' got' : '') + '" style="--b:' + b.c + '"><span class="b-ic">' + icon(got ? b.ic : 'lock', 26) + '</span><b>' + esc(b.name) + '</b><small>' + esc(b.desc) + '</small></div>';
     });
-    html += '<div class="row">' +
-      '<button class="btn small ghost" data-sel="all">Chọn tất cả</button>' +
-      '<button class="btn small ghost" data-sel="none">Bỏ chọn</button></div>' +
-      '<div class="row"><label for="qn">Số câu</label> <select id="qn">' +
-      [10, 20, 30, 50].map(function (n) { return '<option value="' + n + '">' + n + ' câu</option>'; }).join('') +
-      '</select>' +
-      '<label><input type="checkbox" id="qweak"> Ưu tiên thẻ chưa thuộc</label></div>' +
-      '<div class="row"><button class="btn" id="qgo">Bắt đầu</button> <a class="btn ghost" href="#/">Huỷ</a></div>';
-    render(html);
-    app.querySelectorAll('[data-sel]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var on = b.getAttribute('data-sel') === 'all';
-        app.querySelectorAll('input[name=deck]').forEach(function (cb) { cb.checked = on; });
-      });
+    html += '</div><h2 class="sec">Tiến độ từng chặng</h2><div class="ch-prog">';
+    PATH.forEach(function (ch) {
+      var d = ch.lessons.filter(function (l) { return store.stars[l.id]; }).length;
+      html += '<a class="cp" href="#/" style="--c:' + ch.color + '"><span>' + esc(ch.title) + '</span><span class="bar"><i style="width:' + Math.round(100 * d / ch.lessons.length) + '%"></i></span><small>' + d + '/' + ch.lessons.length + '</small></a>';
     });
-    document.getElementById('qgo').addEventListener('click', function () {
-      var ids = Array.prototype.map.call(app.querySelectorAll('input[name=deck]:checked'), function (cb) { return cb.value; });
-      if (!ids.length) { alert('Anh chọn ít nhất 1 bộ thẻ.'); return; }
-      quizStart(ids, +document.getElementById('qn').value, document.getElementById('qweak').checked);
-    });
-  }
-
-  function makeQuestion(deck, card) {
-    var backs = {}, fronts = {};
-    deck.cards.forEach(function (c) {
-      backs[c.back] = (backs[c.back] || 0) + 1;
-      fronts[c.front] = (fronts[c.front] || 0) + 1;
-    });
-    // Hỏi ngược chỉ khi mặt sau là duy nhất trong bộ (để chỉ có 1 đáp án đúng)
-    var canReverse = deck.rq && backs[card.back] === 1 && fronts[card.front] === 1;
-    var reverse = canReverse && Math.random() < 0.4;
-    var answer = reverse ? card.front : card.back;
-    var pool = [];
-    deck.cards.forEach(function (c) {
-      var v = reverse ? c.front : c.back;
-      if (v !== answer && pool.indexOf(v) < 0) pool.push(v);
-    });
-    var opts = shuffle([answer].concat(shuffle(pool).slice(0, 3)));
-    return {
-      deck: deck, card: card, reverse: reverse,
-      text: fill(reverse ? deck.rq : deck.q, card),
-      options: opts, answer: answer, picked: null
-    };
-  }
-
-  function quizStart(ids, n, weakFirst) {
-    var all = [];
-    ids.forEach(function (id) { BY_ID[id].cards.forEach(function (c) { all.push({ deck: BY_ID[id], card: c }); }); });
-    all = shuffle(all);
-    if (weakFirst) {
-      all.sort(function (a, b) { return isKnown(a.deck, a.card) - isKnown(b.deck, b.card); });
+    html += '</div><h2 class="sec">7 ngày gần đây</h2><div class="week">';
+    for (var i = 6; i >= 0; i--) {
+      var dt = new Date(); dt.setDate(dt.getDate() - i);
+      var v = store.days[dkey(dt)] || 0;
+      html += '<div class="wd' + (i === 0 ? ' today' : '') + '"><b>' + v + '</b><span class="wbar"><i style="height:' + Math.min(100, Math.round(100 * v / store.goal)) + '%"></i></span><small>' + ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][dt.getDay()] + '</small></div>';
     }
-    var qs = all.slice(0, Math.min(n, all.length)).map(function (x) { return makeQuestion(x.deck, x.card); });
-    quiz = { ids: ids, qs: qs, i: 0, started: Date.now() };
-    location.hash = '#/quiz/lam';
-  }
-
-  function quizRender() {
-    if (!quiz) { location.hash = '#/quiz'; return; }
-    setNav('home');
-    var q = quiz.qs[quiz.i], n = quiz.qs.length;
-    var correct = quiz.qs.filter(function (x) { return x.picked !== null && x.picked === x.answer; }).length;
-    var showImg = q.card.img && !q.reverse && q.deck.id !== 'dao-ma' && q.deck.id !== 'dao-mau' && q.deck.id !== 'chi-nhan' && q.deck.id !== 'kim-dau';
-    var html = '<div class="q-progress"><span>Câu ' + (quiz.i + 1) + '/' + n + '</span><span>Đúng ' + correct + '</span></div>' +
-      '<div class="bar" style="margin-bottom:12px"><i style="width:' + Math.round(100 * quiz.i / n) + '%"></i></div>' +
-      '<div class="q-box"><div class="q-deck">' + esc(q.deck.title) + '</div>' +
-      '<div class="q-text">' + esc(q.text) + '</div>' +
-      (showImg ? '<img class="q-img" src="' + esc(q.card.img) + '" alt="">' : '') +
-      '<div class="options">';
-    q.options.forEach(function (o, idx) {
-      var cls = '';
-      if (q.picked !== null) {
-        if (o === q.answer) cls = ' right';
-        else if (o === q.picked) cls = ' wrong';
-      }
-      html += '<button class="opt' + cls + '" data-o="' + idx + '"' + (q.picked !== null ? ' disabled' : '') + '>' +
-        '<span class="k">' + 'ABCD'.charAt(idx) + '</span><span>' + esc(o) + '</span></button>';
-    });
-    html += '</div>';
-    if (q.picked !== null) {
-      var ok = q.picked === q.answer;
-      html += '<div class="explain"><b>' + (ok ? 'Chính xác.' : 'Chưa đúng. Đáp án: ' + esc(q.answer) + '.') + '</b> ' +
-        esc(q.card.front + ': ' + q.card.back + '.') + (q.card.detail ? ' ' + esc(q.card.detail) : '') + '</div>' +
-        '<div class="q-next"><button class="btn" id="qnext">' + (quiz.i < n - 1 ? 'Câu tiếp ›' : 'Xem kết quả') + '</button></div>';
-    }
-    html += '</div>';
-    render(html);
-    app.querySelectorAll('[data-o]').forEach(function (b) {
-      b.addEventListener('click', function () { quizPick(+b.getAttribute('data-o')); });
-    });
-    var nx = document.getElementById('qnext');
-    if (nx) { nx.addEventListener('click', quizNext); nx.focus(); }
-  }
-  function quizPick(idx) {
-    var q = quiz.qs[quiz.i];
-    if (q.picked !== null) return;
-    q.picked = q.options[idx];
-    if (q.picked !== q.answer) setKnown(q.deck, q.card, false);
-    quizRender();
-  }
-  function quizNext() {
-    if (quiz.i < quiz.qs.length - 1) { quiz.i++; quizRender(); }
-    else quizFinish();
-  }
-  function quizFinish() {
-    var qs = quiz.qs;
-    var score = qs.filter(function (q) { return q.picked === q.answer; }).length;
-    var names = quiz.ids.length === DECKS.length ? 'Tổng hợp tất cả bộ thẻ'
-      : quiz.ids.map(function (id) { return BY_ID[id].title; }).join(', ');
-    store.history.unshift({ t: Date.now(), decks: names, score: score, total: qs.length });
-    store.history = store.history.slice(0, 50);
-    save();
-    quiz.done = { score: score, names: names };
-    location.hash = '#/quiz/xong';
-  }
-  function quizResult() {
-    if (!quiz || !quiz.done) { location.hash = '#/quiz'; return; }
-    setNav('home');
-    var qs = quiz.qs, score = quiz.done.score, pct = Math.round(100 * score / qs.length);
-    var wrong = qs.filter(function (q) { return q.picked !== q.answer; });
-    var html = '<h1>Kết quả quiz</h1>' +
-      '<div class="score' + (pct >= 80 ? ' pass' : '') + '"><b>' + score + '/' + qs.length + '</b>' +
-      '<span>' + pct + '% · ' + (pct >= 80 ? 'Đạt (từ 80%)' : 'Chưa đạt, cần từ 80%') + '</span></div>' +
-      '<div class="quick" style="margin-top:14px">' +
-      '<button class="btn" id="again">Làm lại với câu mới</button>' +
-      (wrong.length ? '<a class="btn ghost" href="#/hoc/tat-ca?chua=1">Ôn thẻ chưa thuộc</a>' : '') +
-      '<a class="btn ghost" href="#/">Về danh sách</a></div>';
-    if (wrong.length) {
-      html += '<h2>Câu trả lời sai (' + wrong.length + ')</h2><div class="review">';
-      wrong.forEach(function (q) {
-        html += '<div class="item"><div>' + esc(q.text) + '</div>' +
-          '<div class="ans">Đáp án: ' + esc(q.answer) + '</div>' +
-          '<div class="yours">Anh chọn: ' + esc(q.picked) + '</div></div>';
-      });
-      html += '</div>';
-    }
-    render(html);
-    document.getElementById('again').addEventListener('click', function () {
-      quizStart(quiz.ids, quiz.qs.length, true);
-    });
-  }
-
-  /* ---------- Lịch sử ---------- */
-  function history() {
-    setNav('ket-qua');
-    var html = '<h1>Kết quả của tôi</h1>' +
-      '<div class="summary">' +
-      '<div class="stat"><b>' + totalKnown() + '/' + totalCards() + '</b><span>Thẻ đã thuộc</span></div>' +
-      '<div class="stat"><b>' + store.history.length + '</b><span>Lần làm quiz</span></div>' +
-      '<div class="stat"><b>' + (store.history.length ? Math.max.apply(null, store.history.map(function (h) { return Math.round(100 * h.score / h.total); })) + '%' : '–') + '</b><span>Điểm cao nhất</span></div>' +
-      '</div>';
-    html += '<h2>Tiến độ theo bộ thẻ</h2><table class="hist"><thead><tr><th>Bộ thẻ</th><th>Đã thuộc</th></tr></thead><tbody>';
-    DECKS.forEach(function (d) {
-      html += '<tr><td><a href="#/hoc/' + d.id + '">' + esc(d.title) + '</a></td><td>' + knownCount(d) + '/' + d.cards.length + '</td></tr>';
-    });
-    html += '</tbody></table>';
-    html += '<h2>Lịch sử quiz</h2>';
-    if (!store.history.length) html += '<div class="empty">Chưa làm quiz lần nào.</div>';
+    html += '</div><h2 class="sec">Lịch sử bài học</h2>';
+    if (!store.log.length) html += '<div class="empty">Chưa có bài học nào. Bắt đầu ở tab Học.</div>';
     else {
-      html += '<table class="hist"><thead><tr><th>Thời gian</th><th>Bộ thẻ</th><th>Điểm</th></tr></thead><tbody>';
-      store.history.forEach(function (h) {
-        html += '<tr><td>' + fmtDate(h.t) + '</td><td>' + esc(h.decks) + '</td><td>' + h.score + '/' + h.total + '</td></tr>';
+      html += '<div class="log">';
+      store.log.slice(0, 20).forEach(function (l) {
+        html += '<div class="log-i"><span class="log-st">' + starsHTML(l.stars || 0, 12) + '</span><span class="log-t">' + esc(l.title) + '<small>' + fmtDate(l.t) + ' · ' + l.right + '/' + l.total + ' đúng lần đầu</small></span><b>+' + l.xp + '</b></div>';
       });
-      html += '</tbody></table>';
+      html += '</div>';
     }
-    html += '<div class="row" style="margin-top:20px"><button class="btn small bad" id="reset">Xoá toàn bộ tiến độ</button></div>';
+    html += '<h2 class="sec">Cài đặt</h2><div class="settings">' +
+      '<label class="set"><span>Âm thanh</span><input type="checkbox" id="set-sound"' + (store.sound ? ' checked' : '') + '></label>' +
+      '<label class="set"><span>Mục tiêu mỗi ngày</span><select id="set-goal">' + [30, 50, 100, 150].map(function (g) { return '<option value="' + g + '"' + (g === store.goal ? ' selected' : '') + '>' + g + ' XP</option>'; }).join('') + '</select></label>' +
+      '<button class="btn small bad" id="reset">Xoá toàn bộ tiến độ</button></div>';
     render(html);
+    document.getElementById('set-sound').addEventListener('change', function (e) { store.sound = e.target.checked; save(); updateTop(); });
+    document.getElementById('set-goal').addEventListener('change', function (e) { store.goal = +e.target.value; save(); });
     document.getElementById('reset').addEventListener('click', function () {
-      if (confirm('Xoá toàn bộ thẻ đã thuộc và lịch sử quiz trên máy này?')) {
-        store = { known: {}, history: [] }; save(); history();
-      }
+      if (confirm('Xoá toàn bộ XP, sao, huy hiệu và lịch sử trên máy này?')) { store = {}; defaults(); save(); profile(); }
     });
   }
 
-  /* ---------- Điều hướng ---------- */
-  function route() {
-    var h = location.hash.replace(/^#\/?/, '');
-    var parts = h.split('?'), path = parts[0].split('/'), query = parts[1] || '';
-    if (path[0] === 'hoc' && path[1]) return studyStart(path[1], /(^|&)chua=1/.test(query));
-    if (path[0] === 'quiz') {
-      if (path[1] === 'lam') return quizRender();
-      if (path[1] === 'xong') return quizResult();
-      return quizSetup(path[1]);
-    }
-    if (path[0] === 'ket-qua') return history();
-    study = null;
-    home();
-  }
-  window.addEventListener('hashchange', route);
-
-  document.addEventListener('keydown', function (e) {
-    if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
-    if (study && document.getElementById('flash')) {
-      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
-      else if (e.key === 'ArrowRight') studyAct('next');
-      else if (e.key === 'ArrowLeft') studyAct('prev');
-      else if (e.key === '1') studyAct('no');
-      else if (e.key === '2') studyAct('yes');
-    } else if (quiz && /quiz\/lam/.test(location.hash)) {
-      var q = quiz.qs[quiz.i];
-      var k = 'abcd'.indexOf(e.key.toLowerCase());
-      if (q.picked === null && k >= 0 && k < q.options.length) quizPick(k);
-      else if (q.picked !== null && e.key === 'Enter') { e.preventDefault(); quizNext(); }
-    }
-  });
-
-
-  /* ---------- Tải app (PWA) ---------- */
+  /* ================= Tải app (PWA) ================= */
   var Install = (function () {
     var deferred = null;
     var ua = navigator.userAgent || '';
@@ -435,48 +960,31 @@
     var isAndroid = /Android/i.test(ua);
     var inApp = /Zalo|FBAN|FBAV|Instagram|Line\//i.test(ua);
     var modal = document.getElementById('install-modal');
-
     function installed() {
       return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
     }
     function steps() {
       if (inApp) {
-        return '<ol class="steps"><li>Bấm nút <b>⋯</b> ở góc trên của Zalo / Facebook.</li>' +
-          '<li>Chọn <b>Mở bằng trình duyệt</b> (Chrome hoặc Safari).</li>' +
-          '<li>Trên trình duyệt, bấm lại nút <b>Tải app</b>.</li></ol>' +
-          '<p class="steps-note">Trình duyệt bên trong Zalo, Facebook không cho cài app.</p>';
+        return '<ol class="steps"><li>Bấm nút <b>⋯</b> ở góc trên của Zalo / Facebook.</li><li>Chọn <b>Mở bằng trình duyệt</b> (Chrome hoặc Safari).</li>' +
+          '<li>Trên trình duyệt, bấm lại nút <b>Tải app</b>.</li></ol><p class="steps-note">Trình duyệt bên trong Zalo, Facebook không cho cài app.</p>';
       }
       if (isIOS) {
-        return '<ol class="steps"><li>Mở trang này bằng <b>Safari</b>.</li>' +
-          '<li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới.</li>' +
-          '<li>Kéo xuống, chọn <b>Thêm vào MH chính</b> (Add to Home Screen).</li>' +
-          '<li>Bấm <b>Thêm</b>. Biểu tượng <b>Học MANI</b> xuất hiện trên màn hình chính.</li></ol>';
+        return '<ol class="steps"><li>Mở trang này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới.</li>' +
+          '<li>Kéo xuống, chọn <b>Thêm vào MH chính</b> (Add to Home Screen).</li><li>Bấm <b>Thêm</b>. Biểu tượng <b>Học MANI</b> xuất hiện trên màn hình chính.</li></ol>';
       }
       if (isAndroid) {
-        return '<ol class="steps"><li>Mở trang này bằng <b>Chrome</b>.</li>' +
-          '<li>Bấm nút <b>⋮</b> ở góc trên bên phải.</li>' +
-          '<li>Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</li>' +
-          '<li>Bấm <b>Cài đặt</b>.</li></ol>';
+        return '<ol class="steps"><li>Mở trang này bằng <b>Chrome</b>.</li><li>Bấm nút <b>⋮</b> ở góc trên bên phải.</li>' +
+          '<li>Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</li><li>Bấm <b>Cài đặt</b>.</li></ol>';
       }
       return '<ol class="steps"><li>Mở trang này bằng <b>Chrome</b> hoặc <b>Edge</b> trên máy tính.</li>' +
-        '<li>Bấm biểu tượng <b>cài đặt</b> (màn hình có mũi tên xuống) ở cuối thanh địa chỉ, ' +
-        'hoặc menu <b>⋮</b> ▸ <b>Truyền, lưu và chia sẻ</b> ▸ <b>Cài đặt trang dưới dạng ứng dụng</b>.</li>' +
+        '<li>Bấm biểu tượng <b>cài đặt</b> (màn hình có mũi tên xuống) ở cuối thanh địa chỉ, hoặc menu <b>⋮</b> ▸ <b>Truyền, lưu và chia sẻ</b> ▸ <b>Cài đặt trang dưới dạng ứng dụng</b>.</li>' +
         '<li>Bấm <b>Cài đặt</b>. App mở trong cửa sổ riêng và có biểu tượng trên máy.</li></ol>';
     }
-    function showSteps() {
-      document.getElementById('install-steps').innerHTML = steps();
-      modal.hidden = false;
-      modal.querySelector('[data-close]').focus();
-    }
+    function showSteps() { document.getElementById('install-steps').innerHTML = steps(); modal.hidden = false; modal.querySelector('[data-close]').focus(); }
     function hideSteps() { modal.hidden = true; }
     function click() {
-      if (deferred) {
-        var p = deferred; deferred = null;
-        p.prompt();
-        p.userChoice.then(function () { refresh(); });
-      } else {
-        showSteps();
-      }
+      if (deferred) { var p = deferred; deferred = null; p.prompt(); p.userChoice.then(function () { refresh(); }); }
+      else showSteps();
     }
     function refresh() {
       var hide = installed();
@@ -487,13 +995,10 @@
     }
     function bind(root) {
       root.querySelectorAll('[data-install]').forEach(function (b) {
-        if (b._bound) return;
-        b._bound = true;
-        b.addEventListener('click', click);
+        if (b._bound) return; b._bound = true; b.addEventListener('click', click);
       });
       refresh();
     }
-
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; refresh(); });
     window.addEventListener('appinstalled', function () { deferred = null; hideSteps(); refresh(); });
     modal.addEventListener('click', function (e) { if (e.target === modal || e.target.hasAttribute('data-close')) hideSteps(); });
@@ -503,9 +1008,42 @@
     }
     return { installed: installed, bind: bind };
   })();
-  Install.bind(document.querySelector('.top'));
 
-  document.getElementById('foot').textContent =
-    'Nội dung từ ' + (META.source || 'MMH Wiki') + ', cập nhật ' + (META.updated || '') + '. Tài liệu đào tạo nhân viên kinh doanh MMH.';
+  /* ================= Điều hướng ================= */
+  function route() {
+    var h = location.hash.replace(/^#\/?/, '');
+    var path = h.split('?')[0].split('/');
+    L = null;
+    if (path[0] === 'bai' && LESSON_BY[path[1]]) {
+      var l = LESSON_BY[path[1]];
+      if (!unlocked(l)) { toast('Hoàn thành bài trước để mở bài này'); location.replace('#/'); return; }
+      return startLesson(l, buildLesson(l));
+    }
+    if (path[0] === 'khoa') { toast('Hoàn thành bài trước để mở bài này'); location.replace('#/'); return; }
+    if (path[0] === 'khoa-ruong') { toast('Hoàn thành mọi bài trong chặng để mở rương'); location.replace('#/'); return; }
+    if (path[0] === 'on-chang') {
+      var ch = PATH.filter(function (c) { return c.id === path[1]; })[0];
+      if (!ch || !chapterDone(ch)) { location.replace('#/'); return; }
+      var mix = { id: null, title: 'Ôn tập chặng ' + ch.title, chapter: ch,
+        decks: uniq([].concat.apply([], ch.lessons.map(function (x) { return x.decks; }))),
+        types: ['mcq', 'tf', 'pic', 'type', 'match'], diagram: !!ch.eye };
+      return startLesson(mix, buildLesson(mix, { n: 12 }), { chest: ch.id, practice: true });
+    }
+    if (path[0] === 'on-tap') return review();
+    if (path[0] === 'the' && path[1]) return studyStart(path[1]);
+    if (path[0] === 'so-do-mat') return eyeExplorer();
+    if (path[0] === 'ho-so') return profile();
+    home();
+  }
+  window.addEventListener('hashchange', route);
+  document.getElementById('st-sound').addEventListener('click', function () { store.sound = !store.sound; save(); updateTop(); });
+  document.addEventListener('keydown', function (e) {
+    if (!L || /INPUT|SELECT|TEXTAREA/.test((e.target && e.target.tagName) || '')) return;
+    var n = document.getElementById('next'), c = document.getElementById('check');
+    if (e.key === 'Enter') { if (n) { e.preventDefault(); n.click(); } else if (c && !c.disabled) { e.preventDefault(); c.click(); } return; }
+    var k = '1234'.indexOf(e.key);
+    if (k >= 0 && !n) { var b = app.querySelectorAll('.opt, .pic')[k]; if (b && !b.disabled) b.click(); }
+  });
+  Install.bind(document.querySelector('.top'));
   route();
 })();

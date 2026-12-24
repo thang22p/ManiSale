@@ -38,11 +38,23 @@ def img(folder, name):
 
 decks = []
 
-def deck(id_, title, group, desc, cards, q, rq):
-    """q: câu hỏi mặt trước → mặt sau; rq: câu hỏi ngược (None nếu không hỏi ngược)."""
+def deck(id_, title, group, desc, cards, q, rq, code=False, pic=None, pic_label="back", tf=None):
+    """q: câu hỏi mặt trước → mặt sau; rq: câu hỏi ngược (None nếu không hỏi ngược).
+    code: mặt trước là mã, cho phép bài "Gõ mã".
+    pic: câu hỏi cho bài "Nhìn hình đoán" (chỉ khi ảnh của mỗi thẻ là riêng); pic_label: front | back | both.
+    tf: mẫu câu cho bài "Đúng / Sai", mặc định "{front}: {back}"."""
     # Thẻ trùng mặt sau vẫn giữ cho flashcard; app không hỏi ngược và không lấy làm đáp án nhiễu cho các thẻ này
     out = [c for c in cards if c["front"] and c["back"]]
-    decks.append({"id": id_, "title": title, "group": group, "desc": desc, "q": q, "rq": rq, "cards": out})
+    d = {"id": id_, "title": title, "group": group, "desc": desc, "q": q, "rq": rq, "cards": out}
+    if code:
+        d["code"] = True
+    if pic:
+        imgs = [c.get("img") for c in out if c.get("img")]
+        assert len(imgs) == len(set(imgs)) and len(imgs) >= 4, f"Bộ {id_}: ảnh phải riêng cho từng thẻ"
+        d["pic"] = pic; d["picLabel"] = pic_label
+    if tf:
+        d["tf"] = tf
+    decks.append(d)
 
 fam = {f["id"]: f for f in dao["families"]}
 
@@ -52,14 +64,15 @@ deck("dao-ma", "Mã nhóm dao", "Dao nhãn khoa",
      [{"front": f["pre"], "back": f"{f['vi']} ({f['en']})",
        "detail": f"Ứng dụng: {f['app']}. Màu cán: {f['colorName']}. {f['lede']}",
        "img": img("dao", f["img"]), "color": f["color"]} for f in dao["families"]],
-     "Mã {front} là nhóm dao nào?", "Nhóm {back} có tiền tố mã nào?")
+     "Mã {front} là nhóm dao nào?", "Nhóm {back} có tiền tố mã nào?",
+     code=True, pic="Đây là nhóm dao nào?", tf="Tiền tố mã {front} là {back}")
 
 # 2. Ứng dụng của nhóm dao
 deck("dao-ungdung", "Ứng dụng của dao", "Dao nhãn khoa",
      "Mỗi nhóm dao dùng để rạch hoặc chọc ở đâu.",
      [{"front": f"{f['vi']} · {f['pre']}", "back": f["app"], "detail": f["lede"],
        "img": img("dao", f["img"]), "color": f["color"]} for f in dao["families"]],
-     "{front} dùng để làm gì?", "Nhóm dao nào dùng để: {back}?")
+     "{front} dùng để làm gì?", "Nhóm dao nào dùng để: {back}?", tf="{front} dùng để: {back}")
 
 # 3. Màu cán
 deck("dao-mau", "Màu cán dao", "Dao nhãn khoa",
@@ -67,7 +80,7 @@ deck("dao-mau", "Màu cán dao", "Dao nhãn khoa",
      [{"front": f"{f['vi']} · {f['pre']}", "back": f"Cán màu {f['colorName'].lower()}",
        "detail": f"Ứng dụng: {f['app']}.", "img": img("dao", f["img"]), "color": f["color"]}
       for f in dao["families"]],
-     "{front} có màu cán gì?", None)
+     "{front} có màu cán gì?", None, tf="{front}: {back}")
 
 # 4. Biến thể dao (SH, SK, AB...)
 cards = []
@@ -80,7 +93,7 @@ for f in dao["families"]:
                       "img": img("dao", f["img"]), "color": f["color"]})
 deck("dao-bienthe", "Biến thể dao", "Dao nhãn khoa",
      "Hậu tố mã: đầu ngắn, an toàn, lưỡi cong, có vạch…", cards,
-     "Mã {front} là loại dao nào?", "Loại {back} có mã nào?")
+     "Mã {front} là loại dao nào?", "Loại {back} có mã nào?", code=True)
 
 # 5. Chọn dao theo bước phẫu thuật
 cards = []
@@ -99,13 +112,14 @@ deck("kim-dau", "Kiểu đầu kim", "Chỉ khâu nhãn khoa",
      [{"front": n["k"], "back": f"{n['vi']} ({n['en']})",
        "detail": f"Mô dùng: {n['tissue']}. {n['desc']}", "img": img("chi", f"tip-{n['k']}")}
       for n in chi["needles"]],
-     "Mã đầu kim {front} là kim gì?", "{back} có mã chữ nào?")
+     "Mã đầu kim {front} là kim gì?", "{back} có mã chữ nào?",
+     code=True, pic="Đầu kim trong hình là kiểu nào?", pic_label="both", tf="Mã đầu kim {front} là {back}")
 
 # 7. Độ cong kim
 deck("kim-cong", "Độ cong kim", "Chỉ khâu nhãn khoa",
      "Mã chữ độ cong K, I, E, G, H, B, S.",
-     [{"front": c["k"], "back": f"{c['frac']} ({c['deg']}°)", "detail": c["use"]} for c in chi["curves"]],
-     "Mã độ cong {front} là bao nhiêu?", "Độ cong {back} có mã chữ nào?")
+     [{"front": c["k"], "back": f"{c['frac']} ({c['deg']}°)" if c.get("deg") else c["frac"], "detail": c["use"]} for c in chi["curves"]],
+     "Mã độ cong {front} là bao nhiêu?", "Độ cong {back} có mã chữ nào?", code=True, tf="Mã độ cong {front} là {back}")
 
 # 8. Loại chỉ
 deck("chi-loai", "Loại chỉ khâu", "Chỉ khâu nhãn khoa",
@@ -114,7 +128,7 @@ deck("chi-loai", "Loại chỉ khâu", "Chỉ khâu nhãn khoa",
        "back": ("Tự tiêu" if m["abs"] else "Không tự tiêu") + " · " + m["struct"].split(":")[0],
        "detail": f"{m['lede']} Màu chỉ: {m['color']}. Màu nhãn hộp: {m['label']}. Dùng: " + "; ".join(m.get("uses", [])),
        "img": img("chi", m.get("img")), "color": m.get("labelHex")} for m in chi["materials"]],
-     "{front} có đặc điểm gì?", None)
+     "{front} có đặc điểm gì?", None, pic="Đây là loại chỉ nào?", pic_label="front")
 
 # 9. Màu nhãn hộp chỉ
 deck("chi-nhan", "Màu nhãn hộp chỉ", "Chỉ khâu nhãn khoa",
@@ -129,7 +143,8 @@ deck("chi-phauthuat", "Chọn chỉ theo phẫu thuật", "Chỉ khâu nhãn kho
      [{"front": p["vi"], "back": " · ".join(c[0] for c in p["codes"][:4]),
        "detail": p["lede"] + " " + " | ".join(p["points"]), "img": img("chi", p.get("photo"))}
       for p in chi["procedures"]],
-     "Phẫu thuật {front}: dùng mã chỉ nào?", "Các mã {back} dùng cho phẫu thuật nào?")
+     "Phẫu thuật {front}: dùng mã chỉ nào?", "Các mã {back} dùng cho phẫu thuật nào?",
+     pic="Hình minh hoạ phẫu thuật nào?", pic_label="front")
 
 # 11. Đọc mã chỉ (các mã gợi ý trong 13 phẫu thuật)
 rows = {r["Mã đặt hàng"].strip(): r for r in csv.DictReader(CSV.open(encoding="utf-8-sig"))}
@@ -146,7 +161,7 @@ for code in used:
                   "detail": f"Ứng dụng: {r['Ứng dụng chính']}. Độ cong: {r['Độ cong']}. Mã kim: {r['Mã kim']}. Chiều dài chỉ: {r['Chiều dài chỉ']}."})
 deck("chi-ma", "Đọc mã chỉ khâu", "Chỉ khâu nhãn khoa",
      f"{len(cards)} mã chỉ hay dùng nhất (mã gợi ý theo phẫu thuật).", cards,
-     "Mã chỉ {front} là gì?", "Mã nào là {back}?")
+     "Mã chỉ {front} là gì?", "Mã nào là {back}?", code=True)
 
 # 12. Kìm vi phẫu + móc mở vùng bè
 def tip_name(t):
@@ -169,7 +184,7 @@ for c in h["codes"]:
                   "detail": f"{h['en']}. Tổng chiều dài {c['total']}. Quy cách {c['pack']}."})
 deck("vi-phau", "Kìm vi phẫu & móc mở vùng bè", "Dụng cụ vi phẫu",
      "Đọc mã: M + dạng đầu kìm (SQ vuông, RD tròn, IL ILM) + gauge (25, 27) + A28 (Wide Grip 28 mm); không hậu tố là Slim Grip 33 mm.",
-     cards, "Mã {front} là dụng cụ gì?", "Mã nào là {back}?")
+     cards, "Mã {front} là dụng cụ gì?", "Mã nào là {back}?", code=True)
 
 # ---------- Kim phẫu thuật Eyeless ----------
 efam = {f["id"]: f for f in eye["families"]}
@@ -183,14 +198,15 @@ deck("eye-ma", "Mã mũi kim Eyeless", G,
      [{"front": n["code"], "back": f"{n['vi']} ({n['en']})",
        "detail": " ".join(n.get("feat", [])) + (f" Dùng cho: {n['use']}" if n.get("use") else ""),
        "img": kim_img(n), "color": efam[n["fam"]]["color"]} for n in eye["needles"]],
-     "Mã mũi kim {front} là kim gì?", "{back} có mã nào?")
+     "Mã mũi kim {front} là kim gì?", "{back} có mã nào?",
+     code=True, pic="Kiểu mũi kim trong hình là gì?", pic_label="both", tf="Mã mũi kim {front} là {back}")
 
 deck("eye-nhom", "Nhóm mũi kim", G,
      "Xếp 27 kiểu mũi kim vào 7 nhóm: kim tròn, tròn đầu cắt, tù, tam giác ngược, tam giác, spatula, lưỡi dẹt.",
      [{"front": f"{n['vi']} ({n['code']})", "back": efam[n["fam"]]["vi"],
        "detail": efam[n["fam"]]["desc"], "img": kim_img(n), "color": efam[n["fam"]]["color"]}
       for n in eye["needles"]],
-     "{front} thuộc nhóm nào?", None)
+     "{front} thuộc nhóm nào?", None, tf="{front} thuộc nhóm {back}")
 
 deck("eye-nhom-dd", "Đặc điểm nhóm kim", G,
      "Mỗi nhóm mũi kim xuyên mô thế nào, hợp với mô nào.",
@@ -223,7 +239,7 @@ deck("eye-cong", "Độ cong kim Eyeless", G,
      [{"front": c["code"],
        "back": f"{c['vi']} ({c['deg']}°)" if c["deg"] else c["vi"],
        "detail": f"Dùng cho: {c['use']}" if c.get("use") else ""} for c in eye["curves"]],
-     "Mã độ cong {front} là gì?", "{back} có mã chữ nào?")
+     "Mã độ cong {front} là gì?", "{back} có mã chữ nào?", code=True)
 
 order = sorted({b["bend"] for b in eye["bodies"]}, reverse=True)
 deck("eye-than", "Thân kim và độ bền uốn", G,
@@ -247,6 +263,158 @@ deck("eye-chuyenkhoa", "Kim theo chuyên khoa", G,
        "detail": sp.get("tissues", "") + (" " + sp["curvesNote"] if sp.get("curvesNote") else "")}
       for sp in eye["specialties"]],
      "Chuyên khoa {front} hay dùng mũi kim và độ cong nào?", "{back}: chuyên khoa nào?")
+
+# ---------- Công nghệ & điểm bán hàng ----------
+G = "Công nghệ & điểm bán hàng"
+DAO_USP = {
+    "bevel": "Sắc hơn, thuận tay, ổn định khi rạch",
+    "edge": "Cạnh cắt sắc, vết cắt đồng đều",
+    "nonglare": "Hạn chế phản xạ ánh sáng dưới kính hiển vi",
+    "steel": "Lưỡi rất mỏng mà vẫn cứng, mũi dao bền chắc",
+    "color": "Nhận ra nhanh nhóm dao trên bàn dụng cụ",
+    "silicone": "Giảm lực cản khi xuyên mô",
+    "marking": "Làm mốc bề rộng cổng bên và độ sâu đường rạch",
+    "safety": "Che lưỡi khi bàn giao, thải bỏ",
+}
+DAO_IMG = {"bevel": "bevel", "edge": "edge", "nonglare": "nonglare-front", "steel": "steel"}
+deck("cn-dao", "Công nghệ dao MANI", G,
+     "8 công nghệ của dao phẫu thuật nhãn khoa và lợi ích khi tư vấn.",
+     [{"front": t["vi"], "back": DAO_USP[t["id"]], "detail": t["text"], "img": img("dao", DAO_IMG.get(t["id"]))}
+      for t in dao["tech"] if t["id"] in DAO_USP],
+     "{front} mang lại lợi ích gì?", "Công nghệ dao nào giúp: {back}?",
+     pic="Hình minh hoạ công nghệ dao nào?", pic_label="front", tf="{front}: {back}")
+
+EF = {it["t"]: it for f in eye["features"] for it in f["items"]}
+CF = {f["id"]: f for f in chi["features"]}
+SP = {x["id"]: x for x in eye["specials"]}
+kim_cards = [
+    {"front": "Cạnh cắt mài ngang (kim)", "back": "Kim sắc bén, chất lượng ổn định",
+     "detail": EF["Cạnh cắt mài ngang (crosslapped edge)"]["d"], "img": img("eyeless", "cross-lapped-edge")},
+    {"front": "Phủ silicone (kim)", "back": "Xuyên mô lần đầu tốt, vẫn bền sau nhiều lần xuyên",
+     "detail": EF["Phủ silicone"]["d"]},
+    {"front": "Thép không gỉ bó sợi cứng (kim)", "back": "Dẻo, chịu uốn tốt, chống ăn mòn",
+     "detail": EF["Thép không gỉ bó sợi cứng MANI (Hard Fiber Stainless Steel)"]["d"], "img": img("eyeless", "steel-structure")},
+    {"front": "Lỗ đột chỉ bằng laser", "back": "Giảm tổn thương mô khi kim kéo chỉ",
+     "detail": CF["laser"]["text"] if "laser" in CF else [f for f in chi["features"] if "laser" in f["vi"].lower()][0]["text"],
+     "img": img("chi", "needle-structure")},
+    {"front": "Xử lý đặc biệt ở đuôi kim", "back": "Giữ chỉ tối ưu, lực kéo tuột chỉ ổn định",
+     "detail": EF["Xử lý đặc biệt"]["d"], "img": img("eyeless", "swage-treatment")},
+    {"front": "Vát mép ngoài và mép trong đuôi kim", "back": "Không làm tổn thương mô, hạn chế hỏng sợi chỉ",
+     "detail": EF["Vát mép ngoài và vát mép trong"]["d"], "img": img("eyeless", "swage-chamfer")},
+    {"front": "Kim hai lỗ", "back": "Dùng cho chỉ khâu dạng vòng (loop suture)",
+     "detail": SP["double"]["desc"], "img": img("eyeless", "double-hole")},
+    {"front": "Kim đen", "back": "Không phản quang, dễ nhìn kim khi phẫu trường có máu",
+     "detail": SP[[k for k in SP if k != "double"][0]]["desc"], "img": img("eyeless", "black-needle")},
+    {"front": "Eyeless (chỉ liền kim)", "back": "Chỉ một sợi đi qua mô, không gập đôi như xỏ mắt kim",
+     "detail": eye["meta"]["eyeless"]},
+]
+deck("cn-kim", "Công nghệ kim & chỉ", G,
+     "Điểm khác biệt của kim Eyeless và chỉ khâu MANI.", kim_cards,
+     "{front} mang lại lợi ích gì?", "Công nghệ nào giúp: {back}?",
+     pic="Hình minh hoạ công nghệ nào?", pic_label="front", tf="{front}: {back}")
+
+deck("cn-kim-nam", "MANI và công nghệ khoan laser", G,
+     "Mốc lịch sử về lỗ kim bằng laser.",
+     [{"front": "Năm MANI lần đầu khoan lỗ kim bằng laser", "back": "1972",
+       "detail": EF["Khoan laser từ năm 1972"]["d"], "wrong": ["1986", "1995", "2003"]},
+      {"front": "Lỗ kim bằng laser cho kim siêu nhỏ", "back": "Kim ít xâm lấn hơn",
+       "detail": EF["Lỗ kim bằng laser cho kim siêu nhỏ"]["d"],
+       "wrong": ["Kim rẻ hơn", "Kim dài hơn", "Không cần phủ silicone"]},
+      {"front": "Phủ silicone dao nhãn khoa (đơn sáng chế MANI)", "back": "Giảm khoảng một nửa lực cản khi xuyên củng mạc",
+       "detail": [t for t in dao["tech"] if t["id"] == "silicone"][0]["text"],
+       "wrong": ["Tăng gấp đôi độ cứng lưỡi", "Chống gỉ cho cán dao", "Đổi màu cán dao"]},
+      {"front": "Tỷ lệ phản xạ của phần dao được xử lý chống chói", "back": "≤ 6,5 %",
+       "detail": [t for t in dao["tech"] if t["id"] == "nonglare"][0]["text"],
+       "wrong": ["≤ 25 %", "≤ 50 %", "Khoảng 80 %"]}],
+     "{front}?", None)
+
+vp_cards = [
+    {"front": "Ống gia cố của kìm vi phẫu", "back": "Kìm 25G/27G cứng tương đương mức 23G",
+     "detail": "Ống gia cố giúp dụng cụ 25G/27G đạt độ cứng tương đương mức 23G, tăng khả năng kiểm soát và độ chính xác.",
+     "img": img("nhan-khoa", "forceps-cat-sleeve")},
+    {"front": "Lực bóp được tối ưu (kìm vi phẫu)", "back": "Thao tác tự nhiên, dễ kiểm soát, giảm run tay",
+     "detail": "Lực bóp ban đầu được tối ưu giúp tránh đầu kìm di chuyển ngoài ý muốn; lực bóp ổn định trong suốt hành trình bóp; tay cầm bóp được sâu hơn.",
+     "img": img("nhan-khoa", "forceps-cat-grip")},
+    {"front": "Nút trượt (kìm vi phẫu)", "back": "Điều chỉnh chiều dài phần thân kìm lộ ra",
+     "detail": "Wide Grip: phần thân kìm lộ ra 17 đến 28 mm. Slim Grip: 22 đến 33 mm."},
+    {"front": "Đầu kìm đóng mở bằng thân kìm tịnh tiến", "back": "Đầu kìm ổn định trên trục, không co rút khi bóp",
+     "detail": "Đầu kìm đóng mở nhờ chuyển động tịnh tiến của thân kìm, nên luôn giữ ổn định trên trục, giúp kẹp màng chính xác.",
+     "img": img("nhan-khoa", "forceps-cat-tips")},
+    {"front": "Đầu móc bo cong (móc mở vùng bè)", "back": "Nâng đầu móc khỏi thành ngoài ống Schlemm khi rạch",
+     "detail": "Đầu móc bo cong, giúp nâng đầu móc khỏi thành ngoài ống Schlemm khi di chuyển dọc vùng bè để rạch.",
+     "img": img("nhan-khoa", "hook-cat-curve")},
+    {"front": "Đầu móc có bề rộng nhất định", "back": "Mở ra dải rạch đủ rộng, không chỉ một đường mảnh",
+     "detail": "Dụng cụ đầu nhọn chỉ cắt được một đường mảnh, trong khi đầu móc có bề rộng nhất định, nên khi đẩy dọc vùng bè sẽ mở ra một dải rạch đủ rộng.",
+     "img": img("nhan-khoa", "hook-cat-width")},
+    {"front": "Mặt trong đánh bóng, hai mặt bên chống lóa", "back": "Dễ quan sát, hạn chế phản xạ ánh sáng",
+     "detail": "Mặt trong đầu móc được đánh bóng, giúp phẫu thuật viên dễ quan sát. Hai mặt bên được xử lý chống lóa.",
+     "img": img("nhan-khoa", "hook-cat-visibility")},
+    {"front": "Vạch đánh dấu trên cán móc", "back": "Cho biết hướng của đầu móc",
+     "detail": "Cán cầm to, bề mặt có vân chống trơn; có vạch đánh dấu cho biết hướng của đầu móc."},
+]
+deck("cn-viphau", "Điểm bán hàng dụng cụ vi phẫu", G,
+     "Kìm vi phẫu và móc mở vùng bè: tính năng và lợi ích.", vp_cards,
+     "{front} mang lại lợi ích gì?", "Tính năng nào giúp: {back}?",
+     pic="Hình minh hoạ tính năng nào?", pic_label="front", tf="{front}: {back}")
+
+# ---------- Kìm đính da Manipler (wiki: san-pham/manipler) ----------
+G = "Kìm đính da Manipler"
+deck("mp-sp", "Danh mục Manipler", G,
+     "4 mã: Manipler AZ, DSX, S-2 (35 ghim cỡ rộng) và kìm tháo ghim.",
+     [{"front": "AZ35WS", "back": "Manipler AZ 35W", "detail": "Ghim cỡ rộng, 35 ghim, dùng một lần. 6 chiếc/hộp, vô trùng (EO).",
+       "img": img("ngoai-khoa", "manipler-az-dsx")},
+      {"front": "DS35WS", "back": "Manipler DSX 35W", "detail": "Ghim cỡ rộng, 35 ghim, dùng một lần. 6 chiếc/hộp, vô trùng (EO).",
+       "img": img("ngoai-khoa", "manipler-dsx")},
+      {"front": "S235W", "back": "Manipler S-2 35W", "detail": "Ghim cỡ rộng, 35 ghim, dùng một lần. 6 chiếc/hộp, vô trùng (EO).",
+       "img": img("ngoai-khoa", "manipler-s2")},
+      {"front": "SR-1S", "back": "Kìm tháo ghim Manipler", "detail": "Kìm tháo ghim tái sử dụng. 1 chiếc/hộp, không vô trùng.",
+       "img": img("ngoai-khoa", "manipler-remover")}],
+     "Mã {front} là sản phẩm nào?", "{back} có mã đặt hàng nào?",
+     code=True, pic="Đây là sản phẩm nào?", tf="Mã {front} là {back}")
+
+deck("mp-dd", "Đặc điểm từng dòng Manipler", G,
+     "Điểm nổi bật của Manipler AZ, DSX và S-2.",
+     [{"front": "Chức năng chống kẹt ghim 6 nấc", "back": "Manipler DSX 35W",
+       "detail": "Manipler DSX 35W: lực bóp nhẹ; thiết kế nhỏ gọn cải thiện tầm nhìn khi thao tác, giảm rác thải y tế; chức năng chống kẹt ghim 6 nấc.",
+       "wrong": ["Manipler AZ 35W", "Manipler S-2 35W", "Kìm tháo ghim Manipler"]},
+      {"front": "Lực bóp và trọng lượng nhẹ, cấu trúc vững chắc, hiệu suất ổn định", "back": "Manipler AZ 35W",
+       "detail": "Manipler AZ 35W: lực bóp và trọng lượng nhẹ giúp thao tác bấm dễ dàng, chính xác; vật liệu thép chịu lực và thiết kế ghim tối ưu.",
+       "wrong": ["Manipler DSX 35W", "Manipler S-2 35W", "Kìm tháo ghim Manipler"]},
+      {"front": "Thiết kế công thái học, nhỏ gọn, tiết kiệm không gian lưu trữ", "back": "Manipler S-2 35W",
+       "detail": "Manipler S-2 35W: thiết kế công thái học, đóng ghim chính xác; nhỏ gọn, tiết kiệm không gian lưu trữ.",
+       "wrong": ["Manipler AZ 35W", "Manipler DSX 35W", "Kìm tháo ghim Manipler"]},
+      {"front": "Thiết kế nhỏ gọn cải thiện tầm nhìn, giảm rác thải y tế", "back": "Manipler DSX 35W",
+       "detail": "Manipler DSX 35W: lực bóp nhẹ; thiết kế nhỏ gọn cải thiện tầm nhìn khi thao tác, giảm rác thải y tế.",
+       "wrong": ["Manipler AZ 35W", "Manipler S-2 35W", "Kìm tháo ghim Manipler"]}],
+     "Đặc điểm \"{front}\" thuộc dòng nào?", None, tf="\"{front}\" là đặc điểm của {back}")
+
+deck("mp-ts", "Thông số & an toàn Manipler", G,
+     "Góc bấm, kích thước ghim, hạn dùng, lưu ý MRI.",
+     [{"front": "Góc bấm khuyến nghị của Manipler AZ", "back": "50°", "wrong": ["30°", "45°", "70°"],
+       "detail": "Góc giữa ray ghim và bề mặt mô khi bấm: Manipler AZ 50°, Manipler DSX 30° (thư khuyến nghị MANI 28/05/2026)."},
+      {"front": "Góc bấm khuyến nghị của Manipler DSX", "back": "30°", "wrong": ["50°", "45°", "15°"],
+       "detail": "Góc giữa ray ghim và bề mặt mô khi bấm: Manipler AZ 50°, Manipler DSX 30°."},
+      {"front": "Bề rộng ghim sau bấm", "back": "6,9 mm", "wrong": ["4,2 mm", "5,0 mm", "8,5 mm"],
+       "detail": "Cả Manipler AZ, DSX và S-2: rộng 6,9 mm, đường kính φ 0,58 mm."},
+      {"front": "Đường kính ghim", "back": "φ 0,58 mm", "wrong": ["φ 0,30 mm", "φ 0,90 mm", "φ 1,2 mm"],
+       "detail": "Ghim thép không gỉ 316L, đường kính φ 0,58 mm."},
+      {"front": "Chiều cao chân ghim Manipler AZ, DSX", "back": "4,2 mm", "wrong": ["4,0 mm", "6,9 mm", "3,0 mm"],
+       "detail": "Manipler AZ, DSX: cao chân ghim 4,2 mm. Manipler S-2: 4,0 mm."},
+      {"front": "Vật liệu ghim Manipler", "back": "Thép không gỉ 316L", "wrong": ["Titan", "Nhựa tự tiêu", "Thép không gỉ SUS302"],
+       "detail": "Ghim thép không gỉ 316L."},
+      {"front": "Hạn dùng Manipler", "back": "5 năm sau tiệt trùng (EO)", "wrong": ["1 năm", "3 năm", "Không có hạn dùng"],
+       "detail": "Bảo quản nhiệt độ phòng; dùng tới 5 năm sau tiệt trùng."},
+      {"front": "Khoảng cách tối thiểu giữa các ghim", "back": "5 mm", "wrong": ["1 mm", "2 mm", "10 mm"],
+       "detail": "Không bấm ghim với khoảng cách giữa các ghim dưới 5 mm."},
+      {"front": "Ghim Manipler khi chụp MRI", "back": "MR Conditional, từ trường ≤ 3 Tesla",
+       "wrong": ["Cấm chụp MRI", "An toàn với mọi máy MRI", "Phải tháo ghim trước khi chụp"],
+       "detail": "Ghim MANI là MR Conditional: từ trường tĩnh ≤ 3 Tesla, gradient ≤ 1.500 Gauss/cm, SAR toàn thân tối đa 4 W/kg trong 15 phút."},
+      {"front": "Quy cách Manipler AZ, DSX, S-2", "back": "6 chiếc/hộp, vô trùng (EO)", "wrong": ["1 chiếc/hộp, không vô trùng", "12 chiếc/hộp", "3 chiếc/hộp"],
+       "detail": "Kìm tháo ghim SR-1S: 1 chiếc/hộp, không vô trùng, tái sử dụng."},
+      {"front": "Số ghim trong một kìm Manipler 35W", "back": "35 ghim cỡ rộng", "wrong": ["25 ghim cỡ thường", "50 ghim", "15 ghim"],
+       "detail": "35W = 35 ghim cỡ rộng (Wide)."}],
+     "{front} là bao nhiêu / thế nào?", None, tf="{front}: {back}")
+
 
 # 13. Thuật ngữ dao & chỉ
 cards = [{"front": t["en"], "back": t["vi"], "detail": t.get("d", ""), "tag": t.get("c")}
@@ -273,6 +441,24 @@ def pick(*keys):
             out += items
     return out
 
+EYE_PARTS = [("cornea", "Cornea"), ("iris", "Iris"), ("pupil", "Pupil"), ("lens", "Crystalline Lens"),
+             ("ac", "Anterior Chamber"), ("pc", "Posterior Chamber"), ("ciliary", "Ciliary Body"),
+             ("sclera", "Sclera"), ("conj", "Conjunctiva"), ("retina", "Retina"), ("macula", "Macula"),
+             ("optic", "Optic Nerve"), ("vitreous", "Vitreous"), ("muscle", "Extraocular Muscles")]
+anat = {c["front"]: c for c in pick("ANATOMICAL")}
+diagram = []
+for pid, en in EYE_PARTS:
+    c = anat[en]
+    diagram.append({"id": pid, "en": en, "vi": c["back"], "d": c["detail"]})
+deck("mat-cautruc", "Cấu trúc nhãn cầu", "Giải phẫu mắt",
+     "14 cấu trúc của nhãn cầu: vị trí và chức năng.",
+     [{"front": x["vi"], "back": x["d"].split(",")[0].rstrip("."), "detail": f"{x['en']}. {x['d']}", "part": x["id"]} for x in diagram],
+     "{front} là gì?", "Cấu trúc nào: {back}?", tf="{front}: {back}")
+deck("mat-ta", "Tên giải phẫu Anh – Việt", "Giải phẫu mắt",
+     "Gọi đúng tên tiếng Anh và tiếng Việt của từng cấu trúc.",
+     [{"front": x["en"], "back": x["vi"], "detail": x["d"], "part": x["id"]} for x in diagram],
+     "\"{front}\" tiếng Việt là gì?", "\"{back}\" tiếng Anh là gì?", tf="\"{front}\" nghĩa là {back}")
+
 deck("gl-giaiphau", "Giải phẫu & bệnh lý mắt", "Thuật ngữ",
      "Cấu trúc giải phẫu và tình trạng bệnh lý (Anh → Việt).", pick("ANATOMICAL", "PATHOLOGICAL"),
      "\"{front}\" tiếng Việt là gì?", "\"{back}\" tiếng Anh là gì?")
@@ -281,8 +467,93 @@ deck("gl-phauthuat", "Tên phẫu thuật nhãn khoa", "Thuật ngữ",
      pick("SURGICAL TECHNIQUES", "G1."),
      "\"{front}\" tiếng Việt là gì?", "\"{back}\" tiếng Anh là gì?")
 
+# ---------- Bài sắp xếp (thứ tự đúng = thứ tự trong danh sách) ----------
+ph = {st["t"]: st for st in [p for p in dao["procedures"] if p["id"] == "phaco"][0]["steps"]}
+def fams(st):
+    return ", ".join(f"{fam[x]['vi']} ({fam[x]['pre'].split(' ')[0]})" for x in st["f"])
+usp_sizes = sorted({r["Cỡ chỉ (USP)"] for r in rows.values() if re.fullmatch(r"\d+-0", r["Cỡ chỉ (USP)"])},
+                   key=lambda u: -int(u.split("-")[0]))
+sequences = [
+    {"id": "phaco", "title": "Dao trong ca Phaco", "prompt": "Xếp các đường rạch của ca Phaco theo đúng thứ tự",
+     "items": [{"t": "Tạo cổng bên khoảng 1 mm", "d": fams(ph["Cổng bên khoảng 1 mm"])},
+               {"t": "Rạch đường rạch chính giác mạc trong", "d": fams(ph["Đường rạch chính giác mạc trong"])},
+               {"t": "Mở rộng vết mổ để đặt IOL", "d": fams(ph["Mở rộng vết mổ đặt IOL"])}]},
+    {"id": "manipler", "title": "Cách bấm ghim Manipler", "prompt": "Xếp các bước bấm ghim theo IFU Manipler AZ",
+     "items": [{"t": "Dùng kẹp có móc kéo hai mép da sát nhau, lật ra ngoài", "d": "Đặt nhẹ Manipler lên mép da đã lật."},
+               {"t": "Đặt nhẹ Manipler vào giữa hai mép da", "d": "Đặt đúng thì thẩm mỹ và dễ tháo; ấn quá mạnh làm khó tháo ghim."},
+               {"t": "Bóp cò hết cỡ", "d": "Ghim tự nhả khi thả cò; không thả cò trước khi chạm khung."},
+               {"t": "Thả cò về hẳn vị trí ban đầu", "d": "Không nhấc kìm khi cò đang chuyển động."},
+               {"t": "Nhấc kìm lên", "d": "Ghim đặt sai thì tháo bằng kìm tháo ghim và bấm lại."}]},
+    {"id": "chi-cong", "title": "Độ cong kim chỉ nhãn khoa", "prompt": "Xếp mã độ cong từ ít cong đến cong nhiều", "pick": 4,
+     "items": [{"t": c["k"], "d": f"{c['frac']} ({c['deg']}°)"} for c in sorted(
+         [c for c in chi["curves"] if c.get("deg")], key=lambda c: c["deg"])]},
+    {"id": "eye-cong", "title": "Độ cong kim Eyeless", "prompt": "Xếp mã độ cong từ ít cong đến cong nhiều", "pick": 4,
+     "items": [{"t": c["code"], "d": f"{c['vi']} ({c['deg']}°)"} for c in sorted(
+         [c for c in eye["curves"] if c.get("deg")], key=lambda c: c["deg"])]},
+    {"id": "than", "title": "Độ bền uốn của thân kim", "prompt": "Xếp kiểu thân kim theo độ bền uốn, cao nhất trước",
+     "items": [{"t": f"Thân {b['vi'].lower()}", "d": f"Độ bền uốn {str(b['bend']).replace('.', ',')}"}
+               for b in sorted(eye["bodies"], key=lambda b: -b["bend"]) if b["id"] != "triangle"]},
+    {"id": "usp", "title": "Cỡ chỉ USP", "prompt": "Xếp cỡ chỉ từ mảnh nhất đến to nhất", "pick": 4,
+     "items": [{"t": u, "d": "Số đứng trước -0 càng lớn, sợi chỉ càng mảnh."} for u in usp_sizes]},
+]
+assert [b["id"] for b in eye["bodies"]].count("triangle") == 1
+
+# ---------- Lộ trình học: chặng → bài ----------
+def L(id_, title, decks_, types, seq=None, diagram=False, part=None):
+    for d in decks_:
+        assert any(x["id"] == d for x in decks), d
+    les = {"id": id_, "title": title, "decks": decks_, "types": types}
+    if seq: les["seq"] = seq
+    if diagram: les["diagram"] = True
+    if part: les["part"] = part
+    return les
+
+path = [
+    {"id": "mat", "title": "Giải phẫu mắt", "sub": "Nền tảng để hiểu mọi ca mổ", "color": "#D2556B", "cover": None, "eye": True,
+     "lessons": [L("mat-1", "Cấu trúc nhãn cầu", ["mat-cautruc"], ["diagram", "mcq", "tf"], diagram=True),
+                 L("mat-2", "Tên Anh – Việt", ["mat-ta"], ["diagram", "match", "mcq", "tf"], diagram=True),
+                 L("mat-3", "Giải phẫu & bệnh lý", ["gl-giaiphau"], ["mcq", "match", "tf"]),
+                 L("mat-4", "Tên phẫu thuật", ["gl-phauthuat"], ["mcq", "match", "tf"])]},
+    {"id": "dao", "title": "Dao nhãn khoa", "sub": "9 nhóm dao, màu cán, biến thể, công nghệ", "color": "#2F78B7",
+     "cover": img("dao", "family"),
+     "lessons": [L("dao-1", "Mã nhóm dao", ["dao-ma"], ["pic", "mcq", "choosepic", "type", "tf"]),
+                 L("dao-2", "Màu cán & ứng dụng", ["dao-mau", "dao-ungdung"], ["mcq", "match", "tf"]),
+                 L("dao-3", "Biến thể dao", ["dao-bienthe"], ["mcq", "type", "tf"]),
+                 L("dao-4", "Dao trong ca mổ", ["dao-buoc"], ["mcq", "order"], seq=["phaco"]),
+                 L("dao-5", "Công nghệ dao", ["cn-dao", "cn-kim-nam"], ["pic", "mcq", "match", "tf"])]},
+    {"id": "chi", "title": "Chỉ khâu nhãn khoa", "sub": "Loại chỉ, đầu kim, độ cong, mã chỉ", "color": "#23956A",
+     "cover": img("chi", "hero"),
+     "lessons": [L("chi-1", "Loại chỉ & nhãn hộp", ["chi-loai", "chi-nhan"], ["pic", "choosepic", "mcq", "tf"]),
+                 L("chi-2", "Kiểu đầu kim", ["kim-dau"], ["pic", "choosepic", "type", "match", "mcq"]),
+                 L("chi-3", "Độ cong & cỡ chỉ", ["kim-cong"], ["mcq", "type", "order", "tf"], seq=["chi-cong", "usp"]),
+                 L("chi-4", "Chọn chỉ theo phẫu thuật", ["chi-phauthuat"], ["pic", "mcq", "tf"]),
+                 L("chi-5", "Đọc mã chỉ", ["chi-ma"], ["mcq", "type", "tf"]),
+                 L("chi-6", "Công nghệ kim & chỉ", ["cn-kim"], ["pic", "choosepic", "mcq", "match", "tf"])]},
+    {"id": "eye", "title": "Kim Eyeless", "sub": "27 mũi kim, thân kim, độ cong, đọc mã", "color": "#6A55CF",
+     "cover": img("eyeless", "cover-needle"),
+     "lessons": [L("eye-1", "Nhóm mũi kim", ["eye-nhom", "eye-nhom-dd"], ["mcq", "tf", "match"]),
+                 L("eye-2", "Mã mũi kim", ["eye-ma"], ["pic", "choosepic", "type", "mcq"]),
+                 L("eye-3", "Ứng dụng & chuyên khoa", ["eye-ungdung", "eye-chuyenkhoa"], ["mcq", "tf"]),
+                 L("eye-4", "Độ cong & thân kim", ["eye-cong", "eye-than"], ["mcq", "type", "order"], seq=["eye-cong", "than"]),
+                 L("eye-5", "Đọc mã kim", ["eye-docma"], ["mcq", "match", "tf"])]},
+    {"id": "vp", "title": "Dụng cụ vi phẫu", "sub": "Kìm vi phẫu và móc mở vùng bè", "color": "#D9822B",
+     "cover": img("nhan-khoa", "forceps-product"),
+     "lessons": [L("vp-1", "Đọc mã kìm & móc", ["vi-phau"], ["mcq", "type", "tf"]),
+                 L("vp-2", "Điểm bán hàng", ["cn-viphau"], ["pic", "choosepic", "mcq", "tf"])]},
+    {"id": "mp", "title": "Kìm đính da Manipler", "sub": "Ngoại khoa: ghim da và kìm tháo ghim", "color": "#1C8C9E",
+     "cover": img("ngoai-khoa", "manipler-az-dsx"),
+     "lessons": [L("mp-1", "Danh mục Manipler", ["mp-sp"], ["pic", "choosepic", "type", "mcq", "tf"]),
+                 L("mp-2", "Đặc điểm từng dòng", ["mp-dd"], ["mcq", "tf"]),
+                 L("mp-3", "Cách bấm ghim", ["mp-ts"], ["order", "mcq"], seq=["manipler"]),
+                 L("mp-4", "Thông số & an toàn", ["mp-ts"], ["mcq", "tf"])]},
+    {"id": "tn", "title": "Thuật ngữ dao & chỉ", "sub": "Anh – Việt cho tài liệu, catalogue", "color": "#55687A", "cover": None,
+     "lessons": [L("tn-1", "Thuật ngữ 1", ["thuatngu-sp"], ["mcq", "match", "tf"], part=[0, 20]),
+                 L("tn-2", "Thuật ngữ 2", ["thuatngu-sp"], ["mcq", "match", "tf"], part=[20, 40]),
+                 L("tn-3", "Thuật ngữ 3", ["thuatngu-sp"], ["mcq", "match", "tf"], part=[40, 99])]},
+]
+
 for d in decks:
-    assert len({c["back"] for c in d["cards"]}) >= 4, f"Bộ {d['id']} cần ít nhất 4 thẻ để làm quiz ({len(d['cards'])})"
+    assert all(len(c.get("wrong", [])) >= 3 for c in d["cards"]) or len({c["back"] for c in d["cards"]}) >= 4, f"Bộ {d['id']} cần ít nhất 4 thẻ để làm quiz ({len(d['cards'])})"
 
 # Ghi dữ liệu + chép ảnh
 (OUT / "data").mkdir(exist_ok=True)
@@ -291,7 +562,10 @@ meta = {"updated": max(dao["meta"]["updated"], chi["meta"]["updated"], vp["updat
 (OUT / "data" / "decks.js").write_text(
     "// Tệp sinh tự động bởi tools/build_data.py. Không sửa tay.\n"
     f"window.MANI_META = {json.dumps(meta, ensure_ascii=False)};\n"
-    f"window.MANI_DECKS = {json.dumps(decks, ensure_ascii=False, indent=1)};\n", encoding="utf-8")
+    f"window.MANI_DECKS = {json.dumps(decks, ensure_ascii=False, indent=1)};\n"
+    f"window.MANI_SEQ = {json.dumps(sequences, ensure_ascii=False, indent=1)};\n"
+    f"window.MANI_EYE = {json.dumps(diagram, ensure_ascii=False, indent=1)};\n"
+    f"window.MANI_PATH = {json.dumps(path, ensure_ascii=False, indent=1)};\n", encoding="utf-8")
 if (OUT / "img").exists():
     shutil.rmtree(OUT / "img")
 for folder, name in sorted(images):

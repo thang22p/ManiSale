@@ -72,7 +72,11 @@ window.MANI_DECKS = [
     "img": "img/dao/mdp.webp",
     "color": "#E8ECF0"
    }
-  ]
+  ],
+  "code": true,
+  "pic": "Đây là nhóm dao nào?",
+  "picLabel": "back",
+  "tf": "Tiền tố mã {front} là {back}"
  },
  {
   "id": "dao-ungdung",
@@ -145,7 +149,8 @@ window.MANI_DECKS = [
     "img": "img/dao/mdp.webp",
     "color": "#E8ECF0"
    }
-  ]
+  ],
+  "tf": "{front} dùng để: {back}"
  },
  {
   "id": "dao-mau",
@@ -218,7 +223,8 @@ window.MANI_DECKS = [
     "img": "img/dao/mdp.webp",
     "color": "#E8ECF0"
    }
-  ]
+  ],
+  "tf": "{front}: {back}"
  },
  {
   "id": "dao-bienthe",
@@ -319,7 +325,8 @@ window.MANI_DECKS = [
     "img": "img/dao/mvr.webp",
     "color": "#27B06E"
    }
-  ]
+  ],
+  "code": true
  },
  {
   "id": "dao-buoc",
@@ -482,7 +489,11 @@ window.MANI_DECKS = [
     "detail": "Mô dùng: Củng mạc, mống mắt. Dùng cố định kính nội nhãn (IOL) và phục hồi mống mắt; hay đi với kim thẳng hoặc 1/4 vòng.",
     "img": "img/chi/tip-V.webp"
    }
-  ]
+  ],
+  "code": true,
+  "pic": "Đầu kim trong hình là kiểu nào?",
+  "picLabel": "both",
+  "tf": "Mã đầu kim {front} là {back}"
  },
  {
   "id": "kim-cong",
@@ -519,15 +530,17 @@ window.MANI_DECKS = [
    },
    {
     "front": "B",
-    "back": "Kim cong kép (None°)",
+    "back": "Kim cong kép",
     "detail": "Hai đoạn cong (90° và 50°)."
    },
    {
     "front": "S",
-    "back": "Kim thẳng (0°)",
+    "back": "Kim thẳng",
     "detail": "Xuyên thẳng qua tiền phòng khi đặt IOL thứ phát, tái tạo mống mắt."
    }
-  ]
+  ],
+  "code": true,
+  "tf": "Mã độ cong {front} là {back}"
  },
  {
   "id": "chi-loai",
@@ -579,7 +592,9 @@ window.MANI_DECKS = [
     "img": "img/chi/p-pga.webp",
     "color": "#B184C9"
    }
-  ]
+  ],
+  "pic": "Đây là loại chỉ nào?",
+  "picLabel": "front"
  },
  {
   "id": "chi-nhan",
@@ -719,7 +734,9 @@ window.MANI_DECKS = [
     "detail": "Khâu cân cơ nâng mi vào sụn mi và khâu da. Dùng nylon hoặc polypropylene: chỉ tự tiêu có thể làm cân cơ nâng mi bong khỏi sụn mi khi tiêu, gây sụp mi tái phát | Sụn mi là mô dai nên dùng kim chích hoặc kim tròn đầu cắt | Khi vùi chỉ, nylon đen dễ thấy; polypropylene xanh ít lộ hơn và chắc hơn",
     "img": "img/chi/op-ptosis.webp"
    }
-  ]
+  ],
+  "pic": "Hình minh hoạ phẫu thuật nào?",
+  "picLabel": "front"
  },
  {
   "id": "chi-ma",
@@ -909,7 +926,8 @@ window.MANI_DECKS = [
     "back": "6-0 Polypropylene Xanh · Kim tròn đầu cắt 11.0mm",
     "detail": "Ứng dụng: Khâu da và cơ quanh mắt. Độ cong: 3/8 vòng 135°. Mã kim: Y5E11-33. Chiều dài chỉ: 60cm."
    }
-  ]
+  ],
+  "code": true
  },
  {
   "id": "vi-phau",
@@ -974,7 +992,8 @@ window.MANI_DECKS = [
     "back": "Móc mở vùng bè MANI · thân móc 20 mm",
     "detail": "MANI Trabeculotomy Hook. Tổng chiều dài 121 mm. Quy cách 3 cái/hộp."
    }
-  ]
+  ],
+  "code": true
  },
  {
   "id": "eye-ma",
@@ -1173,7 +1192,11 @@ window.MANI_DECKS = [
     "img": "img/eyeless/kim/v.webp",
     "color": "#2C7FA0"
    }
-  ]
+  ],
+  "code": true,
+  "pic": "Kiểu mũi kim trong hình là gì?",
+  "picLabel": "both",
+  "tf": "Mã mũi kim {front} là {back}"
  },
  {
   "id": "eye-nhom",
@@ -1372,7 +1395,8 @@ window.MANI_DECKS = [
     "img": "img/eyeless/kim/v.webp",
     "color": "#2C7FA0"
    }
-  ]
+  ],
+  "tf": "{front} thuộc nhóm {back}"
  },
  {
   "id": "eye-nhom-dd",
@@ -1599,7 +1623,8 @@ window.MANI_DECKS = [
     "back": "Kim cong kép",
     "detail": "Dùng cho: Phẫu thuật nội soi…"
    }
-  ]
+  ],
+  "code": true
  },
  {
   "id": "eye-than",
@@ -1740,6 +1765,451 @@ window.MANI_DECKS = [
     "detail": "Gân, dây chằng, bao gân, màng xương, cơ, da."
    }
   ]
+ },
+ {
+  "id": "cn-dao",
+  "title": "Công nghệ dao MANI",
+  "group": "Công nghệ & điểm bán hàng",
+  "desc": "8 công nghệ của dao phẫu thuật nhãn khoa và lợi ích khi tư vấn.",
+  "q": "{front} mang lại lợi ích gì?",
+  "rq": "Công nghệ dao nào giúp: {back}?",
+  "cards": [
+   {
+    "front": "Mặt vát MANI",
+    "back": "Sắc hơn, thuận tay, ổn định khi rạch",
+    "detail": "Lưỡi được mài hơi lệch từ mặt sau: sắc hơn, thuận tay hơn và ổn định hơn khi rạch. Tỷ lệ góc vát sau và trước ở mũi lớn hơn ở cạnh bên, nên mũi dao đi gần thẳng, cạnh bên chìm nhẹ, tạo vết rạch dễ tự đóng.",
+    "img": "img/dao/bevel.webp"
+   },
+   {
+    "front": "Cạnh cắt mài ngang",
+    "back": "Cạnh cắt sắc, vết cắt đồng đều",
+    "detail": "Hướng mài vuông góc với cạnh lưỡi dao cho cạnh cắt sắc và vết cắt đồng đều.",
+    "img": "img/dao/edge.webp"
+   },
+   {
+    "front": "Xử lý chống chói",
+    "back": "Hạn chế phản xạ ánh sáng dưới kính hiển vi",
+    "detail": "Xử lý mọi phần của dao trừ mép cắt và mặt sau, để giữ độ sắc mà vẫn ngăn phản xạ ánh sáng dưới kính hiển vi. Tỷ lệ phản xạ của phần xử lý ≤ 6,5 %, kiểm tra trong sản xuất.",
+    "img": "img/dao/nonglare-front.webp"
+   },
+   {
+    "front": "Thép không gỉ bó sợi cứng",
+    "back": "Lưỡi rất mỏng mà vẫn cứng, mũi dao bền chắc",
+    "detail": "Thép không gỉ austenit kéo nguội thành cấu trúc sợi, hoá bền bằng gia công nguội, không qua tôi: mũi dao bền chắc, lưỡi rất mỏng mà vẫn cứng cáp. Độ dày lưỡi dao rạch và dao lưỡi liềm 0,14 mm.",
+    "img": "img/dao/steel.webp"
+   },
+   {
+    "front": "Cán được mã hoá màu",
+    "back": "Nhận ra nhanh nhóm dao trên bàn dụng cụ",
+    "detail": "Mỗi hình dạng đầu lưỡi một màu cán, nhận ra nhanh trên bàn dụng cụ.",
+    "img": null
+   },
+   {
+    "front": "Phủ silicone",
+    "back": "Giảm lực cản khi xuyên mô",
+    "detail": "Lưỡi được phủ silicone (trừ dao golf và dao có nắp chắn). Trong đơn sáng chế của MANI, lớp phủ giảm khoảng một nửa lực cản khi xuyên củng mạc lợn (184,1 → 96,3 mN).",
+    "img": null
+   },
+   {
+    "front": "Vạch đánh dấu trên lưỡi",
+    "back": "Làm mốc bề rộng cổng bên và độ sâu đường rạch",
+    "detail": "Dao thẳng MK có vạch 1,0 và 1,2 mm làm mốc bề rộng cổng bên; dao rạch đầu ngắn SH có vạch 1,5 và 2,0 mm làm mốc độ sâu khi rạch giác mạc, củng mạc.",
+    "img": null
+   },
+   {
+    "front": "Dao an toàn có nắp chắn",
+    "back": "Che lưỡi khi bàn giao, thải bỏ",
+    "detail": "Nắp chắn trượt ra sau để lộ lưỡi và tự khoá; thu lưỡi vào nắp trước khi bàn giao, thải bỏ. Có ở dao thẳng, dao rạch, dao lưỡi liềm và dao MVR.",
+    "img": null
+   }
+  ],
+  "pic": "Hình minh hoạ công nghệ dao nào?",
+  "picLabel": "front",
+  "tf": "{front}: {back}"
+ },
+ {
+  "id": "cn-kim",
+  "title": "Công nghệ kim & chỉ",
+  "group": "Công nghệ & điểm bán hàng",
+  "desc": "Điểm khác biệt của kim Eyeless và chỉ khâu MANI.",
+  "q": "{front} mang lại lợi ích gì?",
+  "rq": "Công nghệ nào giúp: {back}?",
+  "cards": [
+   {
+    "front": "Cạnh cắt mài ngang (kim)",
+    "back": "Kim sắc bén, chất lượng ổn định",
+    "detail": "Công nghệ gia công tinh của MANI có hướng mài vuông góc với cạnh cắt, cho độ sắc cao và chất lượng ổn định. Áp dụng cho một số kiểu kim.",
+    "img": "img/eyeless/cross-lapped-edge.webp"
+   },
+   {
+    "front": "Phủ silicone (kim)",
+    "back": "Xuyên mô lần đầu tốt, vẫn bền sau nhiều lần xuyên",
+    "detail": "Xuyên mô lần đầu tốt, vẫn bền sau nhiều lần xuyên; có loại không phủ silicone ở lỗ kim."
+   },
+   {
+    "front": "Thép không gỉ bó sợi cứng (kim)",
+    "back": "Dẻo, chịu uốn tốt, chống ăn mòn",
+    "detail": "Vật liệu riêng của MANI, bền chắc từ mũi tới đuôi kim: độ dẻo cao, chịu uốn tốt, chống ăn mòn.",
+    "img": "img/eyeless/steel-structure.webp"
+   },
+   {
+    "front": "Lỗ đột chỉ bằng laser",
+    "back": "Giảm tổn thương mô khi kim kéo chỉ",
+    "detail": "Mọi kim liền chỉ (eyeless needle) của MANI có lỗ đột chỉ bằng laser, giảm tổn thương mô không mong muốn khi kim kéo chỉ qua mô.",
+    "img": "img/chi/needle-structure.webp"
+   },
+   {
+    "front": "Xử lý đặc biệt ở đuôi kim",
+    "back": "Giữ chỉ tối ưu, lực kéo tuột chỉ ổn định",
+    "detail": "Đuôi kim được xử lý riêng để giữ chỉ tối ưu, lực kéo tuột chỉ ổn định.",
+    "img": "img/eyeless/swage-treatment.webp"
+   },
+   {
+    "front": "Vát mép ngoài và mép trong đuôi kim",
+    "back": "Không làm tổn thương mô, hạn chế hỏng sợi chỉ",
+    "detail": "Mép ngoài đuôi kim được vát để không làm tổn thương mô; mép trong được vát để hạn chế làm hỏng sợi chỉ. Không phải mọi kim MANI đều vát mép, cần hỏi MANI cho từng mã.",
+    "img": "img/eyeless/swage-chamfer.webp"
+   },
+   {
+    "front": "Kim hai lỗ",
+    "back": "Dùng cho chỉ khâu dạng vòng (loop suture)",
+    "detail": "Bằng công nghệ gia công riêng, MANI làm kim có hai lỗ ở đuôi dùng cho chỉ khâu dạng vòng (loop suture): chỉ gắn chắc và góp phần thẩm mỹ cho đường khâu.",
+    "img": "img/eyeless/double-hole.webp"
+   },
+   {
+    "front": "Kim đen",
+    "back": "Không phản quang, dễ nhìn kim khi phẫu trường có máu",
+    "detail": "Bề mặt đen không phản quang giúp xuyên mô chính xác và nhìn kim rõ hơn khi phẫu trường có máu. Xử lý đen có ở nhiều kiểu kim.",
+    "img": "img/eyeless/black-needle.webp"
+   },
+   {
+    "front": "Eyeless (chỉ liền kim)",
+    "back": "Chỉ một sợi đi qua mô, không gập đôi như xỏ mắt kim",
+    "detail": "Eyeless nghĩa là kim không có mắt xỏ chỉ. Sợi chỉ được gắn sẵn vào lỗ kim ở đuôi kim (chỉ liền kim), nên kim và chỉ thành một khối; khi khâu, chỉ có một sợi đi qua mô, không phải hai sợi gập đôi như khi xỏ chỉ qua mắt kim."
+   }
+  ],
+  "pic": "Hình minh hoạ công nghệ nào?",
+  "picLabel": "front",
+  "tf": "{front}: {back}"
+ },
+ {
+  "id": "cn-kim-nam",
+  "title": "MANI và công nghệ khoan laser",
+  "group": "Công nghệ & điểm bán hàng",
+  "desc": "Mốc lịch sử về lỗ kim bằng laser.",
+  "q": "{front}?",
+  "rq": null,
+  "cards": [
+   {
+    "front": "Năm MANI lần đầu khoan lỗ kim bằng laser",
+    "back": "1972",
+    "detail": "Năm 1972, MANI lần đầu dùng công nghệ khoan laser để làm lỗ kim. Thiết kế lỗ kim gồm nhiều công nghệ nhằm tránh tổn thương không cần thiết khi kim xuyên mô.",
+    "wrong": [
+     "1986",
+     "1995",
+     "2003"
+    ]
+   },
+   {
+    "front": "Lỗ kim bằng laser cho kim siêu nhỏ",
+    "back": "Kim ít xâm lấn hơn",
+    "detail": "Công nghệ khoan laser tạo được lỗ kim ở đuôi cả những chiếc kim rất nhỏ, giúp kim ít xâm lấn hơn.",
+    "wrong": [
+     "Kim rẻ hơn",
+     "Kim dài hơn",
+     "Không cần phủ silicone"
+    ]
+   },
+   {
+    "front": "Phủ silicone dao nhãn khoa (đơn sáng chế MANI)",
+    "back": "Giảm khoảng một nửa lực cản khi xuyên củng mạc",
+    "detail": "Lưỡi được phủ silicone (trừ dao golf và dao có nắp chắn). Trong đơn sáng chế của MANI, lớp phủ giảm khoảng một nửa lực cản khi xuyên củng mạc lợn (184,1 → 96,3 mN).",
+    "wrong": [
+     "Tăng gấp đôi độ cứng lưỡi",
+     "Chống gỉ cho cán dao",
+     "Đổi màu cán dao"
+    ]
+   },
+   {
+    "front": "Tỷ lệ phản xạ của phần dao được xử lý chống chói",
+    "back": "≤ 6,5 %",
+    "detail": "Xử lý mọi phần của dao trừ mép cắt và mặt sau, để giữ độ sắc mà vẫn ngăn phản xạ ánh sáng dưới kính hiển vi. Tỷ lệ phản xạ của phần xử lý ≤ 6,5 %, kiểm tra trong sản xuất.",
+    "wrong": [
+     "≤ 25 %",
+     "≤ 50 %",
+     "Khoảng 80 %"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cn-viphau",
+  "title": "Điểm bán hàng dụng cụ vi phẫu",
+  "group": "Công nghệ & điểm bán hàng",
+  "desc": "Kìm vi phẫu và móc mở vùng bè: tính năng và lợi ích.",
+  "q": "{front} mang lại lợi ích gì?",
+  "rq": "Tính năng nào giúp: {back}?",
+  "cards": [
+   {
+    "front": "Ống gia cố của kìm vi phẫu",
+    "back": "Kìm 25G/27G cứng tương đương mức 23G",
+    "detail": "Ống gia cố giúp dụng cụ 25G/27G đạt độ cứng tương đương mức 23G, tăng khả năng kiểm soát và độ chính xác.",
+    "img": "img/nhan-khoa/forceps-cat-sleeve.webp"
+   },
+   {
+    "front": "Lực bóp được tối ưu (kìm vi phẫu)",
+    "back": "Thao tác tự nhiên, dễ kiểm soát, giảm run tay",
+    "detail": "Lực bóp ban đầu được tối ưu giúp tránh đầu kìm di chuyển ngoài ý muốn; lực bóp ổn định trong suốt hành trình bóp; tay cầm bóp được sâu hơn.",
+    "img": "img/nhan-khoa/forceps-cat-grip.webp"
+   },
+   {
+    "front": "Nút trượt (kìm vi phẫu)",
+    "back": "Điều chỉnh chiều dài phần thân kìm lộ ra",
+    "detail": "Wide Grip: phần thân kìm lộ ra 17 đến 28 mm. Slim Grip: 22 đến 33 mm."
+   },
+   {
+    "front": "Đầu kìm đóng mở bằng thân kìm tịnh tiến",
+    "back": "Đầu kìm ổn định trên trục, không co rút khi bóp",
+    "detail": "Đầu kìm đóng mở nhờ chuyển động tịnh tiến của thân kìm, nên luôn giữ ổn định trên trục, giúp kẹp màng chính xác.",
+    "img": "img/nhan-khoa/forceps-cat-tips.webp"
+   },
+   {
+    "front": "Đầu móc bo cong (móc mở vùng bè)",
+    "back": "Nâng đầu móc khỏi thành ngoài ống Schlemm khi rạch",
+    "detail": "Đầu móc bo cong, giúp nâng đầu móc khỏi thành ngoài ống Schlemm khi di chuyển dọc vùng bè để rạch.",
+    "img": "img/nhan-khoa/hook-cat-curve.webp"
+   },
+   {
+    "front": "Đầu móc có bề rộng nhất định",
+    "back": "Mở ra dải rạch đủ rộng, không chỉ một đường mảnh",
+    "detail": "Dụng cụ đầu nhọn chỉ cắt được một đường mảnh, trong khi đầu móc có bề rộng nhất định, nên khi đẩy dọc vùng bè sẽ mở ra một dải rạch đủ rộng.",
+    "img": "img/nhan-khoa/hook-cat-width.webp"
+   },
+   {
+    "front": "Mặt trong đánh bóng, hai mặt bên chống lóa",
+    "back": "Dễ quan sát, hạn chế phản xạ ánh sáng",
+    "detail": "Mặt trong đầu móc được đánh bóng, giúp phẫu thuật viên dễ quan sát. Hai mặt bên được xử lý chống lóa.",
+    "img": "img/nhan-khoa/hook-cat-visibility.webp"
+   },
+   {
+    "front": "Vạch đánh dấu trên cán móc",
+    "back": "Cho biết hướng của đầu móc",
+    "detail": "Cán cầm to, bề mặt có vân chống trơn; có vạch đánh dấu cho biết hướng của đầu móc."
+   }
+  ],
+  "pic": "Hình minh hoạ tính năng nào?",
+  "picLabel": "front",
+  "tf": "{front}: {back}"
+ },
+ {
+  "id": "mp-sp",
+  "title": "Danh mục Manipler",
+  "group": "Kìm đính da Manipler",
+  "desc": "4 mã: Manipler AZ, DSX, S-2 (35 ghim cỡ rộng) và kìm tháo ghim.",
+  "q": "Mã {front} là sản phẩm nào?",
+  "rq": "{back} có mã đặt hàng nào?",
+  "cards": [
+   {
+    "front": "AZ35WS",
+    "back": "Manipler AZ 35W",
+    "detail": "Ghim cỡ rộng, 35 ghim, dùng một lần. 6 chiếc/hộp, vô trùng (EO).",
+    "img": "img/ngoai-khoa/manipler-az-dsx.webp"
+   },
+   {
+    "front": "DS35WS",
+    "back": "Manipler DSX 35W",
+    "detail": "Ghim cỡ rộng, 35 ghim, dùng một lần. 6 chiếc/hộp, vô trùng (EO).",
+    "img": "img/ngoai-khoa/manipler-dsx.webp"
+   },
+   {
+    "front": "S235W",
+    "back": "Manipler S-2 35W",
+    "detail": "Ghim cỡ rộng, 35 ghim, dùng một lần. 6 chiếc/hộp, vô trùng (EO).",
+    "img": "img/ngoai-khoa/manipler-s2.webp"
+   },
+   {
+    "front": "SR-1S",
+    "back": "Kìm tháo ghim Manipler",
+    "detail": "Kìm tháo ghim tái sử dụng. 1 chiếc/hộp, không vô trùng.",
+    "img": "img/ngoai-khoa/manipler-remover.webp"
+   }
+  ],
+  "code": true,
+  "pic": "Đây là sản phẩm nào?",
+  "picLabel": "back",
+  "tf": "Mã {front} là {back}"
+ },
+ {
+  "id": "mp-dd",
+  "title": "Đặc điểm từng dòng Manipler",
+  "group": "Kìm đính da Manipler",
+  "desc": "Điểm nổi bật của Manipler AZ, DSX và S-2.",
+  "q": "Đặc điểm \"{front}\" thuộc dòng nào?",
+  "rq": null,
+  "cards": [
+   {
+    "front": "Chức năng chống kẹt ghim 6 nấc",
+    "back": "Manipler DSX 35W",
+    "detail": "Manipler DSX 35W: lực bóp nhẹ; thiết kế nhỏ gọn cải thiện tầm nhìn khi thao tác, giảm rác thải y tế; chức năng chống kẹt ghim 6 nấc.",
+    "wrong": [
+     "Manipler AZ 35W",
+     "Manipler S-2 35W",
+     "Kìm tháo ghim Manipler"
+    ]
+   },
+   {
+    "front": "Lực bóp và trọng lượng nhẹ, cấu trúc vững chắc, hiệu suất ổn định",
+    "back": "Manipler AZ 35W",
+    "detail": "Manipler AZ 35W: lực bóp và trọng lượng nhẹ giúp thao tác bấm dễ dàng, chính xác; vật liệu thép chịu lực và thiết kế ghim tối ưu.",
+    "wrong": [
+     "Manipler DSX 35W",
+     "Manipler S-2 35W",
+     "Kìm tháo ghim Manipler"
+    ]
+   },
+   {
+    "front": "Thiết kế công thái học, nhỏ gọn, tiết kiệm không gian lưu trữ",
+    "back": "Manipler S-2 35W",
+    "detail": "Manipler S-2 35W: thiết kế công thái học, đóng ghim chính xác; nhỏ gọn, tiết kiệm không gian lưu trữ.",
+    "wrong": [
+     "Manipler AZ 35W",
+     "Manipler DSX 35W",
+     "Kìm tháo ghim Manipler"
+    ]
+   },
+   {
+    "front": "Thiết kế nhỏ gọn cải thiện tầm nhìn, giảm rác thải y tế",
+    "back": "Manipler DSX 35W",
+    "detail": "Manipler DSX 35W: lực bóp nhẹ; thiết kế nhỏ gọn cải thiện tầm nhìn khi thao tác, giảm rác thải y tế.",
+    "wrong": [
+     "Manipler AZ 35W",
+     "Manipler S-2 35W",
+     "Kìm tháo ghim Manipler"
+    ]
+   }
+  ],
+  "tf": "\"{front}\" là đặc điểm của {back}"
+ },
+ {
+  "id": "mp-ts",
+  "title": "Thông số & an toàn Manipler",
+  "group": "Kìm đính da Manipler",
+  "desc": "Góc bấm, kích thước ghim, hạn dùng, lưu ý MRI.",
+  "q": "{front} là bao nhiêu / thế nào?",
+  "rq": null,
+  "cards": [
+   {
+    "front": "Góc bấm khuyến nghị của Manipler AZ",
+    "back": "50°",
+    "wrong": [
+     "30°",
+     "45°",
+     "70°"
+    ],
+    "detail": "Góc giữa ray ghim và bề mặt mô khi bấm: Manipler AZ 50°, Manipler DSX 30° (thư khuyến nghị MANI 28/05/2026)."
+   },
+   {
+    "front": "Góc bấm khuyến nghị của Manipler DSX",
+    "back": "30°",
+    "wrong": [
+     "50°",
+     "45°",
+     "15°"
+    ],
+    "detail": "Góc giữa ray ghim và bề mặt mô khi bấm: Manipler AZ 50°, Manipler DSX 30°."
+   },
+   {
+    "front": "Bề rộng ghim sau bấm",
+    "back": "6,9 mm",
+    "wrong": [
+     "4,2 mm",
+     "5,0 mm",
+     "8,5 mm"
+    ],
+    "detail": "Cả Manipler AZ, DSX và S-2: rộng 6,9 mm, đường kính φ 0,58 mm."
+   },
+   {
+    "front": "Đường kính ghim",
+    "back": "φ 0,58 mm",
+    "wrong": [
+     "φ 0,30 mm",
+     "φ 0,90 mm",
+     "φ 1,2 mm"
+    ],
+    "detail": "Ghim thép không gỉ 316L, đường kính φ 0,58 mm."
+   },
+   {
+    "front": "Chiều cao chân ghim Manipler AZ, DSX",
+    "back": "4,2 mm",
+    "wrong": [
+     "4,0 mm",
+     "6,9 mm",
+     "3,0 mm"
+    ],
+    "detail": "Manipler AZ, DSX: cao chân ghim 4,2 mm. Manipler S-2: 4,0 mm."
+   },
+   {
+    "front": "Vật liệu ghim Manipler",
+    "back": "Thép không gỉ 316L",
+    "wrong": [
+     "Titan",
+     "Nhựa tự tiêu",
+     "Thép không gỉ SUS302"
+    ],
+    "detail": "Ghim thép không gỉ 316L."
+   },
+   {
+    "front": "Hạn dùng Manipler",
+    "back": "5 năm sau tiệt trùng (EO)",
+    "wrong": [
+     "1 năm",
+     "3 năm",
+     "Không có hạn dùng"
+    ],
+    "detail": "Bảo quản nhiệt độ phòng; dùng tới 5 năm sau tiệt trùng."
+   },
+   {
+    "front": "Khoảng cách tối thiểu giữa các ghim",
+    "back": "5 mm",
+    "wrong": [
+     "1 mm",
+     "2 mm",
+     "10 mm"
+    ],
+    "detail": "Không bấm ghim với khoảng cách giữa các ghim dưới 5 mm."
+   },
+   {
+    "front": "Ghim Manipler khi chụp MRI",
+    "back": "MR Conditional, từ trường ≤ 3 Tesla",
+    "wrong": [
+     "Cấm chụp MRI",
+     "An toàn với mọi máy MRI",
+     "Phải tháo ghim trước khi chụp"
+    ],
+    "detail": "Ghim MANI là MR Conditional: từ trường tĩnh ≤ 3 Tesla, gradient ≤ 1.500 Gauss/cm, SAR toàn thân tối đa 4 W/kg trong 15 phút."
+   },
+   {
+    "front": "Quy cách Manipler AZ, DSX, S-2",
+    "back": "6 chiếc/hộp, vô trùng (EO)",
+    "wrong": [
+     "1 chiếc/hộp, không vô trùng",
+     "12 chiếc/hộp",
+     "3 chiếc/hộp"
+    ],
+    "detail": "Kìm tháo ghim SR-1S: 1 chiếc/hộp, không vô trùng, tái sử dụng."
+   },
+   {
+    "front": "Số ghim trong một kìm Manipler 35W",
+    "back": "35 ghim cỡ rộng",
+    "wrong": [
+     "25 ghim cỡ thường",
+     "50 ghim",
+     "15 ghim"
+    ],
+    "detail": "35W = 35 ghim cỡ rộng (Wide)."
+   }
+  ],
+  "tf": "{front}: {back}"
  },
  {
   "id": "thuatngu-sp",
@@ -2118,6 +2588,196 @@ window.MANI_DECKS = [
   ]
  },
  {
+  "id": "mat-cautruc",
+  "title": "Cấu trúc nhãn cầu",
+  "group": "Giải phẫu mắt",
+  "desc": "14 cấu trúc của nhãn cầu: vị trí và chức năng.",
+  "q": "{front} là gì?",
+  "rq": "Cấu trúc nào: {back}?",
+  "cards": [
+   {
+    "front": "Giác mạc",
+    "back": "Lớp trong suốt ở phía trước của mắt",
+    "detail": "Cornea. Lớp trong suốt ở phía trước của mắt, có chức năng khúc xạ ánh sáng và bảo vệ nhãn cầu.",
+    "part": "cornea"
+   },
+   {
+    "front": "Mống mắt",
+    "back": "Cấu trúc có màu sắc ở phía trước mắt",
+    "detail": "Iris. Cấu trúc có màu sắc ở phía trước mắt, điều chỉnh kích thước đồng tử để kiểm soát lượng ánh sáng đi vào mắt.",
+    "part": "iris"
+   },
+   {
+    "front": "Đồng tử",
+    "back": "Lỗ đen ở trung tâm mống mắt",
+    "detail": "Pupil. Lỗ đen ở trung tâm mống mắt, nơi ánh sáng đi vào bên trong nhãn cầu.",
+    "part": "pupil"
+   },
+   {
+    "front": "Thủy tinh thể",
+    "back": "Cấu trúc trong suốt nằm phía sau mống mắt",
+    "detail": "Crystalline Lens. Cấu trúc trong suốt nằm phía sau mống mắt, có khả năng thay đổi hình dạng để điều chỉnh tiêu điểm ánh sáng lên võng mạc.",
+    "part": "lens"
+   },
+   {
+    "front": "Tiền phòng",
+    "back": "Khoảng trống chứa thủy dịch nằm giữa giác mạc và mống mắt/thủy tinh thể",
+    "detail": "Anterior Chamber. Khoảng trống chứa thủy dịch nằm giữa giác mạc và mống mắt/thủy tinh thể.",
+    "part": "ac"
+   },
+   {
+    "front": "Hậu phòng",
+    "back": "Khoảng trống chứa thủy dịch nằm giữa mống mắt và thủy tinh thể",
+    "detail": "Posterior Chamber. Khoảng trống chứa thủy dịch nằm giữa mống mắt và thủy tinh thể.",
+    "part": "pc"
+   },
+   {
+    "front": "Thể mi",
+    "back": "Cấu trúc nằm phía sau mống mắt",
+    "detail": "Ciliary Body. Cấu trúc nằm phía sau mống mắt, sản xuất thủy dịch và chứa cơ thể mi giúp điều tiết thủy tinh thể.",
+    "part": "ciliary"
+   },
+   {
+    "front": "Củng mạc",
+    "back": "Lớp ngoài cùng",
+    "detail": "Sclera. Lớp ngoài cùng, màu trắng, không trong suốt của nhãn cầu, giúp duy trì hình dạng của mắt và bảo vệ các cấu trúc bên trong.",
+    "part": "sclera"
+   },
+   {
+    "front": "Kết mạc",
+    "back": "Màng nhầy trong suốt lót mặt trong của mi mắt và bao phủ phần trắng của nhãn cầu (củng mạc)",
+    "detail": "Conjunctiva. Màng nhầy trong suốt lót mặt trong của mi mắt và bao phủ phần trắng của nhãn cầu (củng mạc).",
+    "part": "conj"
+   },
+   {
+    "front": "Võng mạc",
+    "back": "Lớp mô thần kinh nhạy cảm với ánh sáng nằm ở mặt trong của nhãn cầu",
+    "detail": "Retina. Lớp mô thần kinh nhạy cảm với ánh sáng nằm ở mặt trong của nhãn cầu, chuyển đổi ánh sáng thành tín hiệu điện gửi đến não.",
+    "part": "retina"
+   },
+   {
+    "front": "Hoàng điểm",
+    "back": "Vùng nhỏ ở trung tâm võng mạc",
+    "detail": "Macula. Vùng nhỏ ở trung tâm võng mạc, chịu trách nhiệm cho thị lực trung tâm sắc nét và phân biệt màu sắc.",
+    "part": "macula"
+   },
+   {
+    "front": "Dây thần kinh thị giác",
+    "back": "Tập hợp các sợi thần kinh truyền tín hiệu thị giác từ võng mạc đến não",
+    "detail": "Optic Nerve. Tập hợp các sợi thần kinh truyền tín hiệu thị giác từ võng mạc đến não.",
+    "part": "optic"
+   },
+   {
+    "front": "Dịch kính",
+    "back": "Chất gel trong suốt lấp đầy khoang sau của nhãn cầu",
+    "detail": "Vitreous. Chất gel trong suốt lấp đầy khoang sau của nhãn cầu, giữa thủy tinh thể và võng mạc.",
+    "part": "vitreous"
+   },
+   {
+    "front": "Cơ vận nhãn",
+    "back": "Sáu cơ bám vào củng mạc",
+    "detail": "Extraocular Muscles. Sáu cơ bám vào củng mạc, điều khiển chuyển động của nhãn cầu.",
+    "part": "muscle"
+   }
+  ],
+  "tf": "{front}: {back}"
+ },
+ {
+  "id": "mat-ta",
+  "title": "Tên giải phẫu Anh – Việt",
+  "group": "Giải phẫu mắt",
+  "desc": "Gọi đúng tên tiếng Anh và tiếng Việt của từng cấu trúc.",
+  "q": "\"{front}\" tiếng Việt là gì?",
+  "rq": "\"{back}\" tiếng Anh là gì?",
+  "cards": [
+   {
+    "front": "Cornea",
+    "back": "Giác mạc",
+    "detail": "Lớp trong suốt ở phía trước của mắt, có chức năng khúc xạ ánh sáng và bảo vệ nhãn cầu.",
+    "part": "cornea"
+   },
+   {
+    "front": "Iris",
+    "back": "Mống mắt",
+    "detail": "Cấu trúc có màu sắc ở phía trước mắt, điều chỉnh kích thước đồng tử để kiểm soát lượng ánh sáng đi vào mắt.",
+    "part": "iris"
+   },
+   {
+    "front": "Pupil",
+    "back": "Đồng tử",
+    "detail": "Lỗ đen ở trung tâm mống mắt, nơi ánh sáng đi vào bên trong nhãn cầu.",
+    "part": "pupil"
+   },
+   {
+    "front": "Crystalline Lens",
+    "back": "Thủy tinh thể",
+    "detail": "Cấu trúc trong suốt nằm phía sau mống mắt, có khả năng thay đổi hình dạng để điều chỉnh tiêu điểm ánh sáng lên võng mạc.",
+    "part": "lens"
+   },
+   {
+    "front": "Anterior Chamber",
+    "back": "Tiền phòng",
+    "detail": "Khoảng trống chứa thủy dịch nằm giữa giác mạc và mống mắt/thủy tinh thể.",
+    "part": "ac"
+   },
+   {
+    "front": "Posterior Chamber",
+    "back": "Hậu phòng",
+    "detail": "Khoảng trống chứa thủy dịch nằm giữa mống mắt và thủy tinh thể.",
+    "part": "pc"
+   },
+   {
+    "front": "Ciliary Body",
+    "back": "Thể mi",
+    "detail": "Cấu trúc nằm phía sau mống mắt, sản xuất thủy dịch và chứa cơ thể mi giúp điều tiết thủy tinh thể.",
+    "part": "ciliary"
+   },
+   {
+    "front": "Sclera",
+    "back": "Củng mạc",
+    "detail": "Lớp ngoài cùng, màu trắng, không trong suốt của nhãn cầu, giúp duy trì hình dạng của mắt và bảo vệ các cấu trúc bên trong.",
+    "part": "sclera"
+   },
+   {
+    "front": "Conjunctiva",
+    "back": "Kết mạc",
+    "detail": "Màng nhầy trong suốt lót mặt trong của mi mắt và bao phủ phần trắng của nhãn cầu (củng mạc).",
+    "part": "conj"
+   },
+   {
+    "front": "Retina",
+    "back": "Võng mạc",
+    "detail": "Lớp mô thần kinh nhạy cảm với ánh sáng nằm ở mặt trong của nhãn cầu, chuyển đổi ánh sáng thành tín hiệu điện gửi đến não.",
+    "part": "retina"
+   },
+   {
+    "front": "Macula",
+    "back": "Hoàng điểm",
+    "detail": "Vùng nhỏ ở trung tâm võng mạc, chịu trách nhiệm cho thị lực trung tâm sắc nét và phân biệt màu sắc.",
+    "part": "macula"
+   },
+   {
+    "front": "Optic Nerve",
+    "back": "Dây thần kinh thị giác",
+    "detail": "Tập hợp các sợi thần kinh truyền tín hiệu thị giác từ võng mạc đến não.",
+    "part": "optic"
+   },
+   {
+    "front": "Vitreous",
+    "back": "Dịch kính",
+    "detail": "Chất gel trong suốt lấp đầy khoang sau của nhãn cầu, giữa thủy tinh thể và võng mạc.",
+    "part": "vitreous"
+   },
+   {
+    "front": "Extraocular Muscles",
+    "back": "Cơ vận nhãn",
+    "detail": "Sáu cơ bám vào củng mạc, điều khiển chuyển động của nhãn cầu.",
+    "part": "muscle"
+   }
+  ],
+  "tf": "\"{front}\" nghĩa là {back}"
+ },
+ {
   "id": "gl-giaiphau",
   "title": "Giải phẫu & bệnh lý mắt",
   "group": "Thuật ngữ",
@@ -2484,6 +3144,724 @@ window.MANI_DECKS = [
     "front": "Suture for IOL suspension technique",
     "back": "Chỉ phẫu thuật cho kỹ thuật treo IOL",
     "detail": ""
+   }
+  ]
+ }
+];
+window.MANI_SEQ = [
+ {
+  "id": "phaco",
+  "title": "Dao trong ca Phaco",
+  "prompt": "Xếp các đường rạch của ca Phaco theo đúng thứ tự",
+  "items": [
+   {
+    "t": "Tạo cổng bên khoảng 1 mm",
+    "d": "Dao tạo cổng bên (MSP), Dao thẳng (MST), Dao MVR và dao tạo cổng (MVR)"
+   },
+   {
+    "t": "Rạch đường rạch chính giác mạc trong",
+    "d": "Dao rạch (MSL)"
+   },
+   {
+    "t": "Mở rộng vết mổ để đặt IOL",
+    "d": "Dao rạch R (cấy ghép) (MRS)"
+   }
+  ]
+ },
+ {
+  "id": "manipler",
+  "title": "Cách bấm ghim Manipler",
+  "prompt": "Xếp các bước bấm ghim theo IFU Manipler AZ",
+  "items": [
+   {
+    "t": "Dùng kẹp có móc kéo hai mép da sát nhau, lật ra ngoài",
+    "d": "Đặt nhẹ Manipler lên mép da đã lật."
+   },
+   {
+    "t": "Đặt nhẹ Manipler vào giữa hai mép da",
+    "d": "Đặt đúng thì thẩm mỹ và dễ tháo; ấn quá mạnh làm khó tháo ghim."
+   },
+   {
+    "t": "Bóp cò hết cỡ",
+    "d": "Ghim tự nhả khi thả cò; không thả cò trước khi chạm khung."
+   },
+   {
+    "t": "Thả cò về hẳn vị trí ban đầu",
+    "d": "Không nhấc kìm khi cò đang chuyển động."
+   },
+   {
+    "t": "Nhấc kìm lên",
+    "d": "Ghim đặt sai thì tháo bằng kìm tháo ghim và bấm lại."
+   }
+  ]
+ },
+ {
+  "id": "chi-cong",
+  "title": "Độ cong kim chỉ nhãn khoa",
+  "prompt": "Xếp mã độ cong từ ít cong đến cong nhiều",
+  "pick": 4,
+  "items": [
+   {
+    "t": "K",
+    "d": "1/4 vòng (90°)"
+   },
+   {
+    "t": "I",
+    "d": "5/16 vòng (113°)"
+   },
+   {
+    "t": "E",
+    "d": "3/8 vòng (135°)"
+   },
+   {
+    "t": "G",
+    "d": "7/16 vòng (158°)"
+   },
+   {
+    "t": "H",
+    "d": "1/2 vòng (180°)"
+   }
+  ]
+ },
+ {
+  "id": "eye-cong",
+  "title": "Độ cong kim Eyeless",
+  "prompt": "Xếp mã độ cong từ ít cong đến cong nhiều",
+  "pick": 4,
+  "items": [
+   {
+    "t": "M",
+    "d": "1/8 vòng (45°)"
+   },
+   {
+    "t": "K",
+    "d": "1/4 vòng (90°)"
+   },
+   {
+    "t": "I",
+    "d": "5/16 vòng (113°)"
+   },
+   {
+    "t": "E",
+    "d": "3/8 vòng (135°)"
+   },
+   {
+    "t": "G",
+    "d": "7/16 vòng (158°)"
+   },
+   {
+    "t": "H",
+    "d": "1/2 vòng (180°)"
+   },
+   {
+    "t": "F",
+    "d": "5/8 vòng (225°)"
+   }
+  ]
+ },
+ {
+  "id": "than",
+  "title": "Độ bền uốn của thân kim",
+  "prompt": "Xếp kiểu thân kim theo độ bền uốn, cao nhất trước",
+  "items": [
+   {
+    "t": "Thân chữ nhật",
+    "d": "Độ bền uốn 15,7"
+   },
+   {
+    "t": "Thân vuông",
+    "d": "Độ bền uốn 14,6"
+   },
+   {
+    "t": "Thân tròn",
+    "d": "Độ bền uốn 12,1"
+   },
+   {
+    "t": "Thân dẹt",
+    "d": "Độ bền uốn 10,8"
+   }
+  ]
+ },
+ {
+  "id": "usp",
+  "title": "Cỡ chỉ USP",
+  "prompt": "Xếp cỡ chỉ từ mảnh nhất đến to nhất",
+  "pick": 4,
+  "items": [
+   {
+    "t": "11-0",
+    "d": "Số đứng trước -0 càng lớn, sợi chỉ càng mảnh."
+   },
+   {
+    "t": "10-0",
+    "d": "Số đứng trước -0 càng lớn, sợi chỉ càng mảnh."
+   },
+   {
+    "t": "9-0",
+    "d": "Số đứng trước -0 càng lớn, sợi chỉ càng mảnh."
+   },
+   {
+    "t": "8-0",
+    "d": "Số đứng trước -0 càng lớn, sợi chỉ càng mảnh."
+   },
+   {
+    "t": "7-0",
+    "d": "Số đứng trước -0 càng lớn, sợi chỉ càng mảnh."
+   },
+   {
+    "t": "6-0",
+    "d": "Số đứng trước -0 càng lớn, sợi chỉ càng mảnh."
+   },
+   {
+    "t": "5-0",
+    "d": "Số đứng trước -0 càng lớn, sợi chỉ càng mảnh."
+   },
+   {
+    "t": "4-0",
+    "d": "Số đứng trước -0 càng lớn, sợi chỉ càng mảnh."
+   }
+  ]
+ }
+];
+window.MANI_EYE = [
+ {
+  "id": "cornea",
+  "en": "Cornea",
+  "vi": "Giác mạc",
+  "d": "Lớp trong suốt ở phía trước của mắt, có chức năng khúc xạ ánh sáng và bảo vệ nhãn cầu."
+ },
+ {
+  "id": "iris",
+  "en": "Iris",
+  "vi": "Mống mắt",
+  "d": "Cấu trúc có màu sắc ở phía trước mắt, điều chỉnh kích thước đồng tử để kiểm soát lượng ánh sáng đi vào mắt."
+ },
+ {
+  "id": "pupil",
+  "en": "Pupil",
+  "vi": "Đồng tử",
+  "d": "Lỗ đen ở trung tâm mống mắt, nơi ánh sáng đi vào bên trong nhãn cầu."
+ },
+ {
+  "id": "lens",
+  "en": "Crystalline Lens",
+  "vi": "Thủy tinh thể",
+  "d": "Cấu trúc trong suốt nằm phía sau mống mắt, có khả năng thay đổi hình dạng để điều chỉnh tiêu điểm ánh sáng lên võng mạc."
+ },
+ {
+  "id": "ac",
+  "en": "Anterior Chamber",
+  "vi": "Tiền phòng",
+  "d": "Khoảng trống chứa thủy dịch nằm giữa giác mạc và mống mắt/thủy tinh thể."
+ },
+ {
+  "id": "pc",
+  "en": "Posterior Chamber",
+  "vi": "Hậu phòng",
+  "d": "Khoảng trống chứa thủy dịch nằm giữa mống mắt và thủy tinh thể."
+ },
+ {
+  "id": "ciliary",
+  "en": "Ciliary Body",
+  "vi": "Thể mi",
+  "d": "Cấu trúc nằm phía sau mống mắt, sản xuất thủy dịch và chứa cơ thể mi giúp điều tiết thủy tinh thể."
+ },
+ {
+  "id": "sclera",
+  "en": "Sclera",
+  "vi": "Củng mạc",
+  "d": "Lớp ngoài cùng, màu trắng, không trong suốt của nhãn cầu, giúp duy trì hình dạng của mắt và bảo vệ các cấu trúc bên trong."
+ },
+ {
+  "id": "conj",
+  "en": "Conjunctiva",
+  "vi": "Kết mạc",
+  "d": "Màng nhầy trong suốt lót mặt trong của mi mắt và bao phủ phần trắng của nhãn cầu (củng mạc)."
+ },
+ {
+  "id": "retina",
+  "en": "Retina",
+  "vi": "Võng mạc",
+  "d": "Lớp mô thần kinh nhạy cảm với ánh sáng nằm ở mặt trong của nhãn cầu, chuyển đổi ánh sáng thành tín hiệu điện gửi đến não."
+ },
+ {
+  "id": "macula",
+  "en": "Macula",
+  "vi": "Hoàng điểm",
+  "d": "Vùng nhỏ ở trung tâm võng mạc, chịu trách nhiệm cho thị lực trung tâm sắc nét và phân biệt màu sắc."
+ },
+ {
+  "id": "optic",
+  "en": "Optic Nerve",
+  "vi": "Dây thần kinh thị giác",
+  "d": "Tập hợp các sợi thần kinh truyền tín hiệu thị giác từ võng mạc đến não."
+ },
+ {
+  "id": "vitreous",
+  "en": "Vitreous",
+  "vi": "Dịch kính",
+  "d": "Chất gel trong suốt lấp đầy khoang sau của nhãn cầu, giữa thủy tinh thể và võng mạc."
+ },
+ {
+  "id": "muscle",
+  "en": "Extraocular Muscles",
+  "vi": "Cơ vận nhãn",
+  "d": "Sáu cơ bám vào củng mạc, điều khiển chuyển động của nhãn cầu."
+ }
+];
+window.MANI_PATH = [
+ {
+  "id": "mat",
+  "title": "Giải phẫu mắt",
+  "sub": "Nền tảng để hiểu mọi ca mổ",
+  "color": "#D2556B",
+  "cover": null,
+  "eye": true,
+  "lessons": [
+   {
+    "id": "mat-1",
+    "title": "Cấu trúc nhãn cầu",
+    "decks": [
+     "mat-cautruc"
+    ],
+    "types": [
+     "diagram",
+     "mcq",
+     "tf"
+    ],
+    "diagram": true
+   },
+   {
+    "id": "mat-2",
+    "title": "Tên Anh – Việt",
+    "decks": [
+     "mat-ta"
+    ],
+    "types": [
+     "diagram",
+     "match",
+     "mcq",
+     "tf"
+    ],
+    "diagram": true
+   },
+   {
+    "id": "mat-3",
+    "title": "Giải phẫu & bệnh lý",
+    "decks": [
+     "gl-giaiphau"
+    ],
+    "types": [
+     "mcq",
+     "match",
+     "tf"
+    ]
+   },
+   {
+    "id": "mat-4",
+    "title": "Tên phẫu thuật",
+    "decks": [
+     "gl-phauthuat"
+    ],
+    "types": [
+     "mcq",
+     "match",
+     "tf"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dao",
+  "title": "Dao nhãn khoa",
+  "sub": "9 nhóm dao, màu cán, biến thể, công nghệ",
+  "color": "#2F78B7",
+  "cover": "img/dao/family.webp",
+  "lessons": [
+   {
+    "id": "dao-1",
+    "title": "Mã nhóm dao",
+    "decks": [
+     "dao-ma"
+    ],
+    "types": [
+     "pic",
+     "mcq",
+     "choosepic",
+     "type",
+     "tf"
+    ]
+   },
+   {
+    "id": "dao-2",
+    "title": "Màu cán & ứng dụng",
+    "decks": [
+     "dao-mau",
+     "dao-ungdung"
+    ],
+    "types": [
+     "mcq",
+     "match",
+     "tf"
+    ]
+   },
+   {
+    "id": "dao-3",
+    "title": "Biến thể dao",
+    "decks": [
+     "dao-bienthe"
+    ],
+    "types": [
+     "mcq",
+     "type",
+     "tf"
+    ]
+   },
+   {
+    "id": "dao-4",
+    "title": "Dao trong ca mổ",
+    "decks": [
+     "dao-buoc"
+    ],
+    "types": [
+     "mcq",
+     "order"
+    ],
+    "seq": [
+     "phaco"
+    ]
+   },
+   {
+    "id": "dao-5",
+    "title": "Công nghệ dao",
+    "decks": [
+     "cn-dao",
+     "cn-kim-nam"
+    ],
+    "types": [
+     "pic",
+     "mcq",
+     "match",
+     "tf"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi",
+  "title": "Chỉ khâu nhãn khoa",
+  "sub": "Loại chỉ, đầu kim, độ cong, mã chỉ",
+  "color": "#23956A",
+  "cover": "img/chi/hero.webp",
+  "lessons": [
+   {
+    "id": "chi-1",
+    "title": "Loại chỉ & nhãn hộp",
+    "decks": [
+     "chi-loai",
+     "chi-nhan"
+    ],
+    "types": [
+     "pic",
+     "choosepic",
+     "mcq",
+     "tf"
+    ]
+   },
+   {
+    "id": "chi-2",
+    "title": "Kiểu đầu kim",
+    "decks": [
+     "kim-dau"
+    ],
+    "types": [
+     "pic",
+     "choosepic",
+     "type",
+     "match",
+     "mcq"
+    ]
+   },
+   {
+    "id": "chi-3",
+    "title": "Độ cong & cỡ chỉ",
+    "decks": [
+     "kim-cong"
+    ],
+    "types": [
+     "mcq",
+     "type",
+     "order",
+     "tf"
+    ],
+    "seq": [
+     "chi-cong",
+     "usp"
+    ]
+   },
+   {
+    "id": "chi-4",
+    "title": "Chọn chỉ theo phẫu thuật",
+    "decks": [
+     "chi-phauthuat"
+    ],
+    "types": [
+     "pic",
+     "mcq",
+     "tf"
+    ]
+   },
+   {
+    "id": "chi-5",
+    "title": "Đọc mã chỉ",
+    "decks": [
+     "chi-ma"
+    ],
+    "types": [
+     "mcq",
+     "type",
+     "tf"
+    ]
+   },
+   {
+    "id": "chi-6",
+    "title": "Công nghệ kim & chỉ",
+    "decks": [
+     "cn-kim"
+    ],
+    "types": [
+     "pic",
+     "choosepic",
+     "mcq",
+     "match",
+     "tf"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eye",
+  "title": "Kim Eyeless",
+  "sub": "27 mũi kim, thân kim, độ cong, đọc mã",
+  "color": "#6A55CF",
+  "cover": "img/eyeless/cover-needle.webp",
+  "lessons": [
+   {
+    "id": "eye-1",
+    "title": "Nhóm mũi kim",
+    "decks": [
+     "eye-nhom",
+     "eye-nhom-dd"
+    ],
+    "types": [
+     "mcq",
+     "tf",
+     "match"
+    ]
+   },
+   {
+    "id": "eye-2",
+    "title": "Mã mũi kim",
+    "decks": [
+     "eye-ma"
+    ],
+    "types": [
+     "pic",
+     "choosepic",
+     "type",
+     "mcq"
+    ]
+   },
+   {
+    "id": "eye-3",
+    "title": "Ứng dụng & chuyên khoa",
+    "decks": [
+     "eye-ungdung",
+     "eye-chuyenkhoa"
+    ],
+    "types": [
+     "mcq",
+     "tf"
+    ]
+   },
+   {
+    "id": "eye-4",
+    "title": "Độ cong & thân kim",
+    "decks": [
+     "eye-cong",
+     "eye-than"
+    ],
+    "types": [
+     "mcq",
+     "type",
+     "order"
+    ],
+    "seq": [
+     "eye-cong",
+     "than"
+    ]
+   },
+   {
+    "id": "eye-5",
+    "title": "Đọc mã kim",
+    "decks": [
+     "eye-docma"
+    ],
+    "types": [
+     "mcq",
+     "match",
+     "tf"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vp",
+  "title": "Dụng cụ vi phẫu",
+  "sub": "Kìm vi phẫu và móc mở vùng bè",
+  "color": "#D9822B",
+  "cover": "img/nhan-khoa/forceps-product.webp",
+  "lessons": [
+   {
+    "id": "vp-1",
+    "title": "Đọc mã kìm & móc",
+    "decks": [
+     "vi-phau"
+    ],
+    "types": [
+     "mcq",
+     "type",
+     "tf"
+    ]
+   },
+   {
+    "id": "vp-2",
+    "title": "Điểm bán hàng",
+    "decks": [
+     "cn-viphau"
+    ],
+    "types": [
+     "pic",
+     "choosepic",
+     "mcq",
+     "tf"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mp",
+  "title": "Kìm đính da Manipler",
+  "sub": "Ngoại khoa: ghim da và kìm tháo ghim",
+  "color": "#1C8C9E",
+  "cover": "img/ngoai-khoa/manipler-az-dsx.webp",
+  "lessons": [
+   {
+    "id": "mp-1",
+    "title": "Danh mục Manipler",
+    "decks": [
+     "mp-sp"
+    ],
+    "types": [
+     "pic",
+     "choosepic",
+     "type",
+     "mcq",
+     "tf"
+    ]
+   },
+   {
+    "id": "mp-2",
+    "title": "Đặc điểm từng dòng",
+    "decks": [
+     "mp-dd"
+    ],
+    "types": [
+     "mcq",
+     "tf"
+    ]
+   },
+   {
+    "id": "mp-3",
+    "title": "Cách bấm ghim",
+    "decks": [
+     "mp-ts"
+    ],
+    "types": [
+     "order",
+     "mcq"
+    ],
+    "seq": [
+     "manipler"
+    ]
+   },
+   {
+    "id": "mp-4",
+    "title": "Thông số & an toàn",
+    "decks": [
+     "mp-ts"
+    ],
+    "types": [
+     "mcq",
+     "tf"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tn",
+  "title": "Thuật ngữ dao & chỉ",
+  "sub": "Anh – Việt cho tài liệu, catalogue",
+  "color": "#55687A",
+  "cover": null,
+  "lessons": [
+   {
+    "id": "tn-1",
+    "title": "Thuật ngữ 1",
+    "decks": [
+     "thuatngu-sp"
+    ],
+    "types": [
+     "mcq",
+     "match",
+     "tf"
+    ],
+    "part": [
+     0,
+     20
+    ]
+   },
+   {
+    "id": "tn-2",
+    "title": "Thuật ngữ 2",
+    "decks": [
+     "thuatngu-sp"
+    ],
+    "types": [
+     "mcq",
+     "match",
+     "tf"
+    ],
+    "part": [
+     20,
+     40
+    ]
+   },
+   {
+    "id": "tn-3",
+    "title": "Thuật ngữ 3",
+    "decks": [
+     "thuatngu-sp"
+    ],
+    "types": [
+     "mcq",
+     "match",
+     "tf"
+    ],
+    "part": [
+     40,
+     99
+    ]
    }
   ]
  }
