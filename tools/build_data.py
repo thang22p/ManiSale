@@ -621,6 +621,62 @@ path = [
                  L("tn-3", "Thuật ngữ 3", ["thuatngu-sp"], ["mcq", "match", "tf"], part=[40, 99])]},
 ]
 
+# ---------- Dữ liệu tra cứu (tab Tra cứu, bản xem trước) ----------
+lk_knives = []
+for f in dao["families"]:
+    lk_knives.append({
+        "id": f["id"], "pre": f["pre"], "vi": f["vi"], "en": f["en"], "color": f["color"], "colorName": f["colorName"],
+        "app": f["app"], "lede": f.get("lede", ""), "img": img("dao", f["img"]),
+        "imgs": [{"src": img("dao", x["src"]), "cap": x["cap"]} for x in f.get("imgs", []) if img("dao", x["src"])],
+        "range": f.get("range"), "specs": [{"k": x["k"], "v": x["v"]} for x in f.get("specs", [])],
+        "variants": [{"k": x["k"], "vi": x["vi"], "range": x.get("range", ""), "text": x.get("text", "")} for x in f.get("variants", [])],
+        "notes": f.get("notes", []), "cols": [DIM.get(k, k) for k in f["cols"]], "colKeys": f["cols"],
+        "codes": f["codes"]})
+dao_proc = {p["id"]: p for p in dao["procedures"]}
+FAM_PRE = {f["id"]: f["pre"] for f in dao["families"]}
+# Ghép ca mổ: bước dùng dao (dao-nhan-khoa.json) + chỉ khâu gợi ý (chi-nhan-khoa.json)
+CASE_MAP = [("phaco", ["cataract"]), ("glaucoma", ["glaucoma"]), ("pterygium", ["pterygium"]),
+            ("vitrectomy", ["vitrectomy"]), ("lri", [])]
+used_chi = set()
+lk_cases = []
+for did, cids in CASE_MAP:
+    dp = dao_proc.get(did)
+    if not dp:
+        continue
+    cp = [c for c in chi["procedures"] if c["id"] in cids]
+    used_chi.update(c["id"] for c in cp)
+    lk_cases.append({"id": did, "vi": dp["vi"], "img": img("dao", dp.get("img")),
+                     "steps": [{"t": st["t"], "fam": [FAM_PRE.get(x, x.upper()) for x in st["f"]], "famIds": st["f"],
+                                "codes": st.get("codes", ""), "why": st.get("why", "")} for st in dp["steps"]],
+                     "sutures": [{"vi": c["vi"], "lede": c["lede"], "points": c["points"], "codes": c["codes"],
+                                  "photo": img("chi", c.get("photo")),
+                                  "imgs": [{"src": img("chi", x[0]), "cap": x[1]} for x in c.get("imgs", []) if img("chi", x[0])]}
+                                 for c in cp]})
+for c in chi["procedures"]:
+    if c["id"] in used_chi:
+        continue
+    lk_cases.append({"id": c["id"], "vi": c["vi"], "part": c.get("part", ""), "img": img("chi", c.get("photo")), "steps": [],
+                     "sutures": [{"vi": c["vi"], "lede": c["lede"], "points": c["points"], "codes": c["codes"],
+                                  "photo": img("chi", c.get("photo")),
+                                  "imgs": [{"src": img("chi", x[0]), "cap": x[1]} for x in c.get("imgs", []) if img("chi", x[0])]}]})
+lk_sutures = [[code, r["Cỡ chỉ (USP)"], r["Loại chỉ"].split(",")[0], r["Chiều dài chỉ"],
+               "1" if r["Một đầu kim (Single-armed)"].strip() == "Có" else "", r["Kiểu đầu kim"], r["Chiều dài kim"],
+               r["Độ cong"], r["Đường kính kim"], r["Mã kim"], r["Ứng dụng chính"]] for code, r in rows.items()]
+lk_needles = [{"k": n["k"], "vi": n["vi"], "en": n["en"], "tissue": n.get("tissue", ""), "desc": n.get("desc", ""),
+               "img": img("chi", "tip-" + n["k"]), "sym": img("chi", "sym-" + n["k"])} for n in chi["needles"]]
+lk_curves = [{"k": c["k"], "frac": c["frac"], "deg": c.get("deg"), "use": c.get("use", "")} for c in chi["curves"]]
+lk_materials = [{"vi": m["vi"], "en": m["en"], "label": m.get("label", ""), "labelHex": m.get("labelHex"),
+                 "img": img("chi", m.get("img")), "struct": m.get("struct", ""), "abs": m.get("abs")} for m in chi["materials"]]
+lk_terms = [{"en": t["en"], "vi": t.get("vi") or t.get("k") or "", "d": t.get("d") or t.get("text") or ""}
+            for t in dao["terms"] + chi["terms"] if t.get("en")]
+for name, items in sections.items():
+    for it in items:
+        lk_terms.append({"en": it["front"], "vi": it["back"], "d": it["detail"], "g": name})
+lookup = {"knives": lk_knives, "cases": lk_cases, "sutures": lk_sutures, "needles": lk_needles, "curves": lk_curves,
+          "materials": lk_materials, "forceps": {"name": vp["forceps"]["name"], "tips": vp["forceps"]["tips"],
+          "lines": vp["forceps"]["lines"], "codes": vp["forceps"]["codes"], "pack": vp["forceps"]["pack"]},
+          "hook": vp["hook"], "terms": lk_terms}
+
 for d in decks:
     assert all(len(c.get("wrong", [])) >= 3 for c in d["cards"]) or len({c["back"] for c in d["cards"]}) >= 4, f"Bộ {d['id']} cần ít nhất 4 thẻ để làm quiz ({len(d['cards'])})"
 
@@ -635,6 +691,9 @@ meta = {"updated": max(dao["meta"]["updated"], chi["meta"]["updated"], vp["updat
     f"window.MANI_SEQ = {json.dumps(sequences, ensure_ascii=False, indent=1)};\n"
     f"window.MANI_EYE = {json.dumps(diagram, ensure_ascii=False, indent=1)};\n"
     f"window.MANI_PATH = {json.dumps(path, ensure_ascii=False, indent=1)};\n", encoding="utf-8")
+(OUT / "data" / "lookup.js").write_text(
+    "// Tệp sinh tự động bởi tools/build_data.py. Không sửa tay.\n"
+    f"window.MANI_LOOKUP = {json.dumps(lookup, ensure_ascii=False)};\n", encoding="utf-8")
 if (OUT / "img").exists():
     shutil.rmtree(OUT / "img")
 for folder, name in sorted(images):
