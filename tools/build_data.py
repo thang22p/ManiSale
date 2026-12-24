@@ -659,14 +659,42 @@ for c in chi["procedures"]:
                      "sutures": [{"vi": c["vi"], "lede": c["lede"], "points": c["points"], "codes": c["codes"],
                                   "photo": img("chi", c.get("photo")),
                                   "imgs": [{"src": img("chi", x[0]), "cap": x[1]} for x in c.get("imgs", []) if img("chi", x[0])]}]})
+def mat_id(en):
+    for m in sorted(chi["materials"], key=lambda m: -len(m["match"])):
+        if en.lower().startswith(m["match"].lower()):
+            return m["id"]
+    return ""
 lk_sutures = [[code, r["Cỡ chỉ (USP)"], r["Loại chỉ"].split(",")[0], r["Chiều dài chỉ"],
                "1" if r["Một đầu kim (Single-armed)"].strip() == "Có" else "", r["Kiểu đầu kim"], r["Chiều dài kim"],
-               r["Độ cong"], r["Đường kính kim"], r["Mã kim"], r["Ứng dụng chính"]] for code, r in rows.items()]
+               r["Độ cong"], r["Đường kính kim"], r["Mã kim"], r["Ứng dụng chính"], mat_id(r["Suture (EN)"])] for code, r in rows.items()]
 lk_needles = [{"k": n["k"], "vi": n["vi"], "en": n["en"], "tissue": n.get("tissue", ""), "desc": n.get("desc", ""),
                "img": img("chi", "tip-" + n["k"]), "sym": img("chi", "sym-" + n["k"])} for n in chi["needles"]]
 lk_curves = [{"k": c["k"], "frac": c["frac"], "deg": c.get("deg"), "use": c.get("use", "")} for c in chi["curves"]]
-lk_materials = [{"vi": m["vi"], "en": m["en"], "label": m.get("label", ""), "labelHex": m.get("labelHex"),
-                 "img": img("chi", m.get("img")), "struct": m.get("struct", ""), "abs": m.get("abs")} for m in chi["materials"]]
+lk_materials = [{"id": m["id"], "vi": m["vi"], "en": m["en"], "label": m.get("label", ""), "labelHex": m.get("labelHex"), "hex": m.get("hex"),
+                 "img": img("chi", m.get("img")), "macro": img("chi", m.get("macro")), "struct": m.get("struct", ""), "abs": m.get("abs"),
+                 "hydro": m.get("hydro", ""), "react": m.get("react", ""), "color": m.get("color", ""), "handling": m.get("handling", ""),
+                 "lede": m.get("lede", ""), "uses": m.get("uses", []), "match": m.get("match", "")} for m in chi["materials"]]
+TECH_IMG = {"nonglare": ["nonglare-front", "nonglare-back"], "color": ["family"]}
+lk_tech = {"dao": [{"id": t["id"], "vi": t["vi"], "en": t["en"], "text": t["text"], "pat": t.get("pat", []),
+                    "imgs": [img("dao", x) for x in TECH_IMG.get(t["id"], [t.get("img")]) if img("dao", x)]} for t in dao["tech"]],
+           "chi": [{"id": f["id"], "vi": f["vi"], "en": f["en"], "kicker": f.get("kicker", ""), "text": f["text"],
+                    "imgs": [img("chi", f.get("img"))] if img("chi", f.get("img")) else []} for f in chi["features"]]}
+NK = lambda n: img("nhan-khoa", n)
+# Điểm nổi bật kìm vi phẫu, móc mở vùng bè (theo trang sản phẩm trên wiki, nguồn catalogue S0038 / S0017 tiếng Việt)
+lk_micro = {
+  "forcepsApp": "Phẫu thuật dịch kính, võng mạc qua hệ thống trocar: kẹp và thao tác mô trong nhãn cầu, bóc màng trước võng mạc, bóc màng giới hạn trong (ILM). Đưa vào và rút ra qua canuyn / cổng cùng gauge khi đầu kìm đóng.",
+  "lineImgs": [{"src": NK("forceps-cat-wide"), "cap": "Tay cầm bản rộng · thân kìm 28 mm"}, {"src": NK("forceps-cat-slim"), "cap": "Tay cầm mảnh · thân kìm 33 mm"}],
+  "forcepsUsp": [
+    {"t": "Chính xác như đầu ngón tay", "d": "Lực bóp được tối ưu giúp thao tác tự nhiên, dễ kiểm soát, giảm run tay: lực bóp ban đầu tránh đầu kìm di chuyển ngoài ý muốn, lực bóp ổn định suốt hành trình, tay cầm bóp được sâu hơn.", "img": NK("forceps-cat-grip")},
+    {"t": "Độ cứng vượt trội", "d": "Ống gia cố giúp dụng cụ 25G/27G đạt độ cứng tương đương mức 23G, tăng khả năng kiểm soát và độ chính xác.", "img": NK("forceps-cat-sleeve")},
+    {"t": "Nút trượt, dạng đầu kìm, định vị chính xác", "d": "Nút trượt điều chỉnh chiều dài phần thân kìm lộ ra. Dạng đầu kìm tròn, vuông, ILM. Đầu kìm đóng mở nhờ chuyển động tịnh tiến của thân kìm nên luôn ổn định trên trục, kẹp màng chính xác tại vị trí mục tiêu.", "img": NK("forceps-cat-tips")}],
+  "hookApp": "Phẫu thuật glôcôm: mở vùng bè (trabeculotomy) từ phía trong tiền phòng. Móc đưa qua đường rạch cổng bên từ 1 mm (tạo bằng dao tạo cổng bên MSP), rồi đẩy dọc vùng bè để rạch mở vào ống Schlemm.",
+  "hookUsp": [
+    {"t": "Đầu móc thiết kế riêng của MANI", "d": "Đầu móc bo cong, giúp nâng đầu móc khỏi thành ngoài ống Schlemm khi di chuyển dọc vùng bè để rạch.", "img": NK("hook-cat-curve")},
+    {"t": "Tạo dải rạch đủ rộng", "d": "Dụng cụ đầu nhọn chỉ cắt được một đường mảnh, còn đầu móc có bề rộng nhất định nên mở ra một dải rạch đủ rộng.", "img": NK("hook-cat-width")},
+    {"t": "Dễ quan sát hơn", "d": "Mặt trong đầu móc được đánh bóng, dễ quan sát. Hai mặt bên được xử lý chống lóa, hạn chế phản xạ ánh sáng.", "img": NK("hook-cat-visibility")},
+    {"t": "Cầm và thao tác dễ dàng", "d": "Cán cầm to, bề mặt có vân chống trơn; có vạch đánh dấu hướng của đầu móc; đưa qua được đường rạch cổng bên từ 1 mm.", "img": NK("hook-cat-dims")}],
+  "hookImg": NK("hook-product")}
 lk_terms = [{"en": t["en"], "vi": t.get("vi") or t.get("k") or "", "d": t.get("d") or t.get("text") or ""}
             for t in dao["terms"] + chi["terms"] if t.get("en")]
 for name, items in sections.items():
@@ -675,7 +703,7 @@ for name, items in sections.items():
 lookup = {"knives": lk_knives, "cases": lk_cases, "sutures": lk_sutures, "needles": lk_needles, "curves": lk_curves,
           "materials": lk_materials, "forceps": {"name": vp["forceps"]["name"], "tips": vp["forceps"]["tips"],
           "lines": vp["forceps"]["lines"], "codes": vp["forceps"]["codes"], "pack": vp["forceps"]["pack"]},
-          "hook": vp["hook"], "terms": lk_terms}
+          "hook": vp["hook"], "terms": lk_terms, "tech": lk_tech, "micro": lk_micro}
 
 for d in decks:
     assert all(len(c.get("wrong", [])) >= 3 for c in d["cards"]) or len({c["back"] for c in d["cards"]}) >= 4, f"Bộ {d['id']} cần ít nhất 4 thẻ để làm quiz ({len(d['cards'])})"

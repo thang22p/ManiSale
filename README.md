@@ -51,3 +51,8 @@ Trang sẽ có ở `https://thang22p.github.io/ManiSale/`.
 - Thêm 4 bộ thẻ còn thiếu so với MMH Wiki: **Mã dao chi tiết** (114 mã, kèm kích thước lưỡi), **Thông số kỹ thuật dao**, **Bảng mã chỉ đầy đủ** (187 mã), **Ứng dụng & cách dùng vi phẫu**. Lộ trình nay có 33 bài.
 - Hướng dẫn chuyển app sang Cloudflare Pages + đăng nhập bằng email (repo private): xem `CLOUDFLARE.md`.
 
+
+## Tra cứu và Hồ sơ cá nhân (12/2026)
+- **Tab Tra cứu** (`tra-cuu.js`, dữ liệu `data/lookup.js`): tìm mọi loại mã, line up dao, sản phẩm theo ca mổ, bảng 187 mã chỉ (lọc cỡ, loại chỉ, đầu kim, ứng dụng), giải mã kim, kìm vi phẫu và móc mở vùng bè, công nghệ MANI, 6 loại chỉ, thuật ngữ.
+- **Hồ sơ cá nhân:** tên, ảnh đại diện, vai trò (đổi thứ tự chặng ưu tiên), khu vực, mục tiêu, giờ nhắc học (có tệp lịch .ics).
+- **Đăng nhập email + đồng bộ** qua Google Apps Script và Google Sheet: xem [DANG-NHAP.md](DANG-NHAP.md). Máy chủ: `apps-script/Code.gs`, cấu hình: `config.js`.
