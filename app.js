@@ -962,7 +962,7 @@
     drawAccount(); bindPersonal();
     document.getElementById('set-sound').addEventListener('change', function (e) { store.sound = e.target.checked; save(); updateTop(); });
     document.getElementById('reset').addEventListener('click', function () {
-      if (confirm('Xoá toàn bộ XP, sao, huy hiệu và lịch sử trên máy này?' + (auth ? ' Bạn sẽ được đăng xuất, tiến độ trên máy chủ vẫn giữ.' : ''))) { var pf = store.profile; store = {}; defaults(); store.profile = pf; setAuth(null); saveLocal(); profile(); }
+      if (confirm('Xoá toàn bộ XP, sao, huy hiệu và lịch sử trên máy này?' + (auth ? ' Bạn sẽ được đăng xuất, tiến độ trên máy chủ vẫn giữ.' : ''))) { var pf = store.profile; store = {}; defaults(); store.profile = pf; setAuth(null); saveLocal(); route(); }
     });
   }
 
@@ -971,7 +971,11 @@
   var AUTH_KEY = 'mani-hoc-auth';
   var auth = (function () { try { return JSON.parse(localStorage.getItem(AUTH_KEY)); } catch (e) { return null; } })();
   var sync = { busy: false, dirty: false, timer: null, err: '', last: +(localStorage.getItem('mani-hoc-sync-t') || 0) };
-  var login = { email: '', sent: false, msg: '', busy: false };
+  var LOGIN_KEY = 'mani-hoc-login';
+  var login = (function () { try { var x = JSON.parse(localStorage.getItem(LOGIN_KEY)) || {}; return { email: x.email || '', sent: false, pending: !!x.pending, msg: '', busy: false }; } catch (e) { return { email: '', sent: false, msg: '', busy: false }; } })();
+  function keepLogin() { try { localStorage.setItem(LOGIN_KEY, JSON.stringify({ email: login.email, pending: login.pending })); } catch (e) { /* bỏ qua */ } }
+  function gated() { return !!CFG.SYNC_URL && !auth; }
+  function redrawLogin() { if (gated()) gate(); else drawAccount(); }
   var ROLES = [
     { id: 'nk', label: 'Sale nhãn khoa', focus: ['mat', 'dao', 'chi', 'vp', 'tn'] },
     { id: 'nkh', label: 'Sale ngoại khoa', focus: ['eye', 'mp', 'chi'] },
@@ -1056,7 +1060,7 @@
     return api('push', { token: auth.token, data: syncPayload(), summary: summary() }).then(function (r) {
       sync.busy = false;
       if (r.ok) { sync.dirty = false; sync.err = ''; sync.last = Date.now(); localStorage.setItem('mani-hoc-sync-t', sync.last); }
-      else if (r.relogin) { setAuth(null); toast(r.error); }
+      else if (r.relogin) { setAuth(null); toast(r.error); if (!L) route(); }
       else sync.err = r.error || 'Lỗi đồng bộ';
       refreshSyncLine();
     }).catch(function () { sync.busy = false; sync.err = 'Chưa có mạng, sẽ tự đồng bộ khi có mạng'; refreshSyncLine(); });
@@ -1086,33 +1090,77 @@
   });
 
   function requestCode(email) {
-    login.busy = true; login.msg = ''; login.email = email; drawAccount();
+    login.busy = true; login.msg = ''; login.email = email; redrawLogin();
     var p = prof();
     api('request_code', { email: email, profile: { name: p.name || '', role: roleOf() ? roleOf().label : '', region: p.region || '' } }).then(function (r) {
       login.busy = false;
-      if (r.ok) { login.sent = true; login.msg = 'Đã gửi mã 6 số tới ' + email + '. Kiểm tra cả mục Thư rác.'; }
+      if (r.ok) { login.sent = true; login.pending = false; login.msg = 'Đã gửi mã 6 số tới ' + email + '. Kiểm tra cả mục Thư rác.'; }
       else { login.msg = r.error; login.pending = !!r.pending; }
-      drawAccount();
-    }).catch(function () { login.busy = false; login.msg = 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'; drawAccount(); });
+      keepLogin(); redrawLogin();
+    }).catch(function () { login.busy = false; login.msg = 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'; redrawLogin(); });
   }
   function verifyCode(code) {
-    login.busy = true; login.msg = ''; drawAccount();
+    login.busy = true; login.msg = ''; redrawLogin();
     api('verify', { email: login.email, code: code }).then(function (r) {
       login.busy = false;
-      if (!r.ok) { login.msg = r.error; drawAccount(); return; }
+      if (!r.ok) { login.msg = r.error; redrawLogin(); return; }
       setAuth({ email: r.email, token: r.token });
       mergeStore(r.data); saveLocal();
-      login = { email: '', sent: false, msg: '', busy: false };
+      login = { email: '', sent: false, pending: false, msg: '', busy: false }; keepLogin();
       sfx.done(); toast('Đã đăng nhập ' + r.email);
-      pushNow(); updateTop(); profile();
-    }).catch(function () { login.busy = false; login.msg = 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'; drawAccount(); });
+      pushNow(); updateTop();
+      if (location.hash === '#/ho-so') profile(); else route();
+    }).catch(function () { login.busy = false; login.msg = 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'; redrawLogin(); });
   }
   function logout() {
     if (!confirm('Đăng xuất khỏi tài khoản ' + auth.email + '? Tiến độ vẫn được lưu trên máy chủ.')) return;
     var tk = auth.token;
     (sync.dirty ? pushNow() : Promise.resolve()).then(function () { return api('logout', { token: tk }); }).catch(function () {});
     setAuth(null); sync.last = 0; localStorage.removeItem('mani-hoc-sync-t');
-    profile();
+    route();
+  }
+
+  /* --- Màn chặn ở cửa: chưa được quản lý duyệt qua Gmail thì chưa vào được app --- */
+  function gate() {
+    document.body.classList.add('gated');
+    document.body.classList.remove('in-lesson');
+    var p = prof(), h = '<div class="gate"><div class="gate-logo"><img src="icons/icon-192.png" alt="" width="72" height="72"></div>' +
+      '<h1>Học sản phẩm MANI</h1><p class="gate-sub">App nội bộ cho đội ngũ MMH. Đăng nhập bằng email; lần đầu cần quản lý duyệt.</p>';
+    if (login.sent) {
+      h += '<div class="gate-card"><span class="gate-step">Bước cuối</span><b>Nhập mã đăng nhập</b><p>Mã 6 số đã gửi tới <b>' + esc(login.email) + '</b>. Kiểm tra cả mục Thư rác.</p>' +
+        '<form id="g-code" class="login-row"><input id="in-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\\d{6}" placeholder="Mã 6 số" required><button class="btn small"' + (login.busy ? ' disabled' : '') + '>' + (login.busy ? 'Đang kiểm tra…' : 'Vào app') + '</button></form>' +
+        '<div class="login-alt"><button class="link" id="g-resend">Gửi lại mã</button> · <button class="link" id="g-chg">Đổi email</button></div>';
+    } else if (login.pending) {
+      h += '<div class="gate-card wait"><span class="gate-step">' + icon('bell', 14) + ' Đang chờ duyệt</span><b>Yêu cầu đã gửi tới quản lý</b>' +
+        '<p>Email <b>' + esc(login.email) + '</b> đang chờ quản lý duyệt qua Gmail. Khi được duyệt, bạn sẽ nhận email báo; quay lại đây bấm nút dưới để nhận mã đăng nhập.</p>' +
+        '<button class="btn" id="g-check"' + (login.busy ? ' disabled' : '') + '>' + (login.busy ? 'Đang kiểm tra…' : 'Tôi đã được duyệt, gửi mã') + '</button>' +
+        '<div class="login-alt"><button class="link" id="g-chg">Đổi email</button></div>';
+    } else {
+      h += '<form id="g-req" class="gate-card"><span class="gate-step">Đăng nhập</span>' +
+        '<label class="fld"><span>Email</span><input id="g-mail" type="email" inputmode="email" autocomplete="email" placeholder="ten@congty.com" required value="' + esc(login.email) + '"></label>' +
+        '<p class="hint">Đã được duyệt rồi: nhập email là nhận mã ngay. Lần đầu: điền thêm thông tin dưới để quản lý nhận ra bạn.</p>' +
+        '<label class="fld"><span>Họ tên</span><input id="g-name" maxlength="40" placeholder="Nguyễn Văn A" value="' + esc(p.name || '') + '"></label>' +
+        '<label class="fld"><span>Vai trò</span><select id="g-role"><option value="">Chọn vai trò</option>' + ROLES.map(function (r) { return '<option value="' + r.id + '"' + (r.id === p.role ? ' selected' : '') + '>' + esc(r.label) + '</option>'; }).join('') + '</select></label>' +
+        '<label class="fld"><span>Khu vực</span><select id="g-region"><option value="">Chọn khu vực</option>' + REGIONS.map(function (r) { return '<option' + (r === p.region ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('') + '</select></label>' +
+        '<button class="btn"' + (login.busy ? ' disabled' : '') + '>' + (login.busy ? 'Đang gửi…' : 'Tiếp tục') + '</button></form>';
+    }
+    if (login.msg && !login.pending && !(login.sent && /^Đã gửi mã/.test(login.msg))) h += '<p class="login-msg">' + esc(login.msg) + '</p>';
+    else if (login.msg && login.recheck && login.pending) h += '<p class="login-msg wait">' + esc(login.msg) + '</p>';
+    h += '</div>';
+    render(h);
+    var f = document.getElementById('g-req');
+    if (f) f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      p.name = document.getElementById('g-name').value.trim(); p.role = document.getElementById('g-role').value; p.region = document.getElementById('g-region').value;
+      saveLocal();
+      requestCode(document.getElementById('g-mail').value.trim().toLowerCase());
+    });
+    var c = document.getElementById('g-code');
+    if (c) { c.addEventListener('submit', function (e) { e.preventDefault(); verifyCode(document.getElementById('in-code').value.trim()); }); document.getElementById('in-code').focus(); }
+    var b;
+    if ((b = document.getElementById('g-resend'))) b.addEventListener('click', function () { requestCode(login.email); });
+    if ((b = document.getElementById('g-check'))) b.addEventListener('click', function () { login.recheck = true; requestCode(login.email); });
+    if ((b = document.getElementById('g-chg'))) b.addEventListener('click', function () { login = { email: login.email, sent: false, pending: false, msg: '', busy: false }; keepLogin(); gate(); });
   }
 
   function accountHTML() {
@@ -1271,6 +1319,8 @@
 
   /* ================= Điều hướng ================= */
   function route() {
+    if (gated()) { L = null; return gate(); }
+    document.body.classList.remove('gated');
     var h = location.hash.replace(/^#\/?/, '');
     var path = h.split('?')[0].split('/');
     L = null;

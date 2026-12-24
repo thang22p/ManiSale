@@ -423,3 +423,21 @@ img.avatar { background: #E3E9EF; }
 .sw.on { box-shadow: 0 0 0 3px #2C4A5E; }
 .hint { margin: 0; font-size: 13px; line-height: 1.5; color: #6B7C8D; font-weight: 500; }
 .login-msg.wait { background: #FFF6D6 !important; color: #6B5200 !important; }
+
+/* ===== Màn chặn ở cửa (chưa được duyệt) ===== */
+body.gated .tabs, body.gated .stats, body.gated .bottom-nav { display: none !important; }
+.gate { max-width: 440px; margin: 0 auto; padding: 18px 4px 40px; text-align: center; }
+.gate-logo img { border-radius: 20px; box-shadow: 0 6px 18px rgba(44,74,94,.18); }
+.gate h1 { font-size: 26px; color: var(--navy); margin: 14px 0 6px; }
+.gate-sub { color: #6B7C8D; font-size: 14.5px; line-height: 1.5; margin: 0 0 18px; }
+.gate-card { display: grid; gap: 12px; text-align: left; background: #fff; border: 2px solid var(--line, #E3E9EF); border-radius: 20px; padding: 18px; box-shadow: 0 4px 0 #E3E9EF; }
+.gate-card > b { font-size: 18px; color: var(--navy); }
+.gate-card p { margin: 0; font-size: 14px; line-height: 1.55; color: #44566A; }
+.gate-card.wait { border-color: #F2C230; background: #FFFBEA; box-shadow: 0 4px 0 #F2DC8A; }
+.gate-step { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #2F78B7; }
+.gate-card.wait .gate-step { color: #B07D00; }
+.gate .btn { width: 100%; justify-content: center; }
+.gate .login-row .btn { width: auto; }
+.gate .login-msg { text-align: left; }
+.gate-card > * { min-width: 0; }
+.gate-card .hint, .gate-card .fld { text-align: left; }
