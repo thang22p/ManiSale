@@ -977,6 +977,771 @@ window.MANI_DECKS = [
   ]
  },
  {
+  "id": "eye-ma",
+  "title": "Mã mũi kim Eyeless",
+  "group": "Kim Eyeless",
+  "desc": "27 kiểu mũi kim: mã chữ đầu tiên của mã kim.",
+  "q": "Mã mũi kim {front} là kim gì?",
+  "rq": "{back} có mã nào?",
+  "cards": [
+   {
+    "front": "T",
+    "back": "Kim tròn thân dẹt (Taper Point (Flat))",
+    "detail": "Mũi nhọn và thon dần về đầu kim; thân kim dẹt. Kim vào mô qua một điểm rất nhỏ rồi mở rộng dần đường xuyên, không cắt mô. Dùng cho: Phúc mạc, tạng ổ bụng, cơ tim, màng cứng, mô dưới da, lớp cơ, ống tiêu hoá, mạch máu, thần kinh…",
+    "img": "img/eyeless/kim/t.webp",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "O",
+    "back": "Kim tròn thân tròn (Taper Point (Round))",
+    "detail": "Mũi nhọn và thon dần về đầu kim; thân kim tròn. Kim vào mô qua một điểm rất nhỏ rồi mở rộng dần đường xuyên, không cắt mô. Dùng cho: Phúc mạc, tạng ổ bụng, cơ tim, màng cứng, mô dưới da, lớp cơ, ống tiêu hoá, thần kinh…",
+    "img": "img/eyeless/kim/o.webp",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "OV",
+    "back": "Kim tròn thân chữ nhật (Taper Point (Rectangular))",
+    "detail": "Mũi nhọn, thon dần như kim tròn; thân kim hình chữ nhật. Thân chữ nhật cho độ bền uốn cao hơn. Dùng cho: Các ca nguy cơ cao, chủ yếu trong phẫu thuật tim mạch.",
+    "img": "img/eyeless/kim/ov.webp",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "A",
+    "back": "Kim tròn đầu lớn, thân dẹt (Thick Taper (Flat))",
+    "detail": "Mũi tròn không cạnh cắt; phần đầu kim dày và thuôn ngắn hơn kim tròn thông thường. Đầu kim dày nên chịu uốn tốt (catalogue chỉ khâu nha khoa MANI, mã A: Large Taper). Dùng cho: Khâu mô cứng (mã A: Large Taper).",
+    "img": "img/eyeless/kim/a.webp",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "AV",
+    "back": "Kim tròn đầu lớn, thân chữ nhật (Thick Taper (Rectangular))",
+    "detail": "Cùng kiểu mũi tròn đầu lớn như kim A; thân chữ nhật cho độ bền uốn cao hơn.",
+    "img": "img/eyeless/kim/av.webp",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "Y",
+    "back": "Kim tròn đầu cắt (Taper Cutting)",
+    "detail": "Kim tròn có ba cạnh cắt rõ ở đầu mũi. Thân thon giúp xuyên mô êm và hạn chế kim đi lệch vào mô xung quanh. Dùng cho: Mô cứng, cấu trúc phức tạp: cân, màng xương, gân, dây chằng, mạch máu vôi hoá, van tim…",
+    "img": null,
+    "color": "#0E8C7E"
+   },
+   {
+    "front": "YV",
+    "back": "Kim tròn đầu cắt, thân chữ nhật (Taper Cutting (Rectangular))",
+    "detail": "Mũi giống kim Y, có ba cạnh cắt ở đầu; thân chữ nhật. Thân chữ nhật tăng độ bền uốn, giảm nguy cơ gãy và cong kim. Dùng cho: Chủ yếu mô dai, khó xuyên: cân, màng xương, gân, dây chằng, mạch máu vôi hoá, van tim…",
+    "img": "img/eyeless/kim/yv.webp",
+    "color": "#0E8C7E"
+   },
+   {
+    "front": "Y5",
+    "back": "Kim tròn đầu cắt cao cấp (Premium Taper Cutting)",
+    "detail": "Phiên bản sắc hơn của kim Y, dáng mũi mảnh hơn. Xuyên êm vào mô nhỏ, mạch máu và mạch máu nhân tạo. Thiết kế để hạn chế rò máu qua đường kim. Dùng cho: Mô nhỏ hơn, mạch máu và mạch máu nhân tạo so với vùng dùng kim Y.",
+    "img": "img/eyeless/kim/y5.webp",
+    "color": "#0E8C7E"
+   },
+   {
+    "front": "Y5V",
+    "back": "Kim tròn đầu cắt cao cấp, thân chữ nhật (Premium Taper Cutting (Rectangular))",
+    "detail": "Mũi Y5 trên thân chữ nhật: giữ độ sắc của Y5, tăng độ bền uốn.",
+    "img": "img/eyeless/kim/y5v.webp",
+    "color": "#0E8C7E"
+   },
+   {
+    "front": "B",
+    "back": "Kim tù (Blunt Point)",
+    "detail": "Đầu tù tròn, đường kính đầu bằng 50% đường kính ngoài của kim. Thiết kế như kim tròn, chỉ khác ở đầu tù: hạn chế cắt mô và an toàn hơn cho nhân viên y tế. Dùng cho: Đóng xương ức, gan, thận…",
+    "img": "img/eyeless/kim/b.webp",
+    "color": "#6A57A8"
+   },
+   {
+    "front": "B1",
+    "back": "Kim tù mảnh (Blunt Fine)",
+    "detail": "Đầu tù nhỏ trên phần mũi thuôn mảnh hơn kim B (theo bản vẽ kỹ thuật).",
+    "img": "img/eyeless/kim/b1.webp",
+    "color": "#6A57A8"
+   },
+   {
+    "front": "B2",
+    "back": "Kim tù thuôn (Blunt Taper)",
+    "detail": "Đầu tù tròn, đường kính đầu bằng 20% đường kính ngoài: xuyên mô tốt hơn kiểu B. Giữ ưu điểm an toàn của kim tù, dùng được cho nhiều loại phẫu thuật hơn. Dùng cho: Đóng xương ức (kể cả cán xương ức), gan, thận…",
+    "img": null,
+    "color": "#6A57A8"
+   },
+   {
+    "front": "R",
+    "back": "Kim tam giác ngược (Reverse Cutting)",
+    "detail": "Thân kim được ép thành hình tam giác, đầu là chóp ba cạnh. Cạnh cắt nằm ở mặt cong lồi phía ngoài của kim; mặt lõm phía trong là cạnh đáy phẳng. Dùng cho: Da, mô cứng, bao gân, niêm mạc miệng và các mô khó xuyên khác.",
+    "img": "img/eyeless/kim/r.webp",
+    "color": "#B5523B"
+   },
+   {
+    "front": "R4",
+    "back": "Kim tam giác ngược cao cấp (Premium Reverse Cutting)",
+    "detail": "Phiên bản của kim R: tăng khả năng xuyên mô, giữ độ bền uốn cao như kim R. Dùng cho: Da, mô cứng, bao gân, niêm mạc miệng và các mô khó xuyên khác.",
+    "img": "img/eyeless/kim/r4.webp",
+    "color": "#B5523B"
+   },
+   {
+    "front": "R5",
+    "back": "Kim tam giác ngược mặt lõm (Ultimate Reverse Cutting)",
+    "detail": "Mũi được tạo bởi các mặt mài lõm để tăng độ sắc. Dùng cho: Phẫu thuật thẩm mỹ, phẫu thuật tạo hình và các ca cần chú trọng thẩm mỹ.",
+    "img": "img/eyeless/kim/r5.webp",
+    "color": "#B5523B"
+   },
+   {
+    "front": "U",
+    "back": "Kim tam giác ngược, thân dẹt (Reverse Cutting (Flat))",
+    "detail": "Mũi tam giác ngược (cạnh cắt ở mặt lồi) đặt trên thân dẹt (theo bản vẽ kỹ thuật).",
+    "img": "img/eyeless/kim/u.webp",
+    "color": "#B5523B"
+   },
+   {
+    "front": "Q",
+    "back": "Kim tam giác (Conventional Cutting)",
+    "detail": "Mũi giống kim R nhưng cạnh cắt nằm ở mặt cong lõm phía trong của kim. Dùng cho: Da và các mô cứng khác.",
+    "img": "img/eyeless/kim/q.webp",
+    "color": "#B7791F"
+   },
+   {
+    "front": "Q4",
+    "back": "Kim tam giác cao cấp (Premium Conventional Cutting)",
+    "detail": "Phiên bản của kim Q: tăng khả năng xuyên mô, giữ độ bền uốn. Dùng cho: Da và các mô cứng khác.",
+    "img": "img/eyeless/kim/q4.webp",
+    "color": "#B7791F"
+   },
+   {
+    "front": "W",
+    "back": "Kim tam giác thân dẹt (Conventional Cutting (Flat))",
+    "detail": "Mũi tam giác có cạnh cắt ở mặt lõm (như kim Q) đặt trên thân dẹt (theo bản vẽ kỹ thuật).",
+    "img": "img/eyeless/kim/w.webp",
+    "color": "#B7791F"
+   },
+   {
+    "front": "C",
+    "back": "Kim cắt thân tròn (Cutting (Round))",
+    "detail": "Đầu kim thẳng được ép và mài thành mũi ba cạnh; thân tròn. Catalogue gọi là Straight Cutting; mã ví dụ dùng độ cong S (kim thẳng). Dùng cho: Khâu da.",
+    "img": "img/eyeless/kim/c.webp",
+    "color": "#B7791F"
+   },
+   {
+    "front": "D",
+    "back": "Kim cắt hình thoi (Diamond Cutting)",
+    "detail": "Mũi được ép dẹt rồi mài thành đầu chữ nhật. Bốn mặt mài ở đầu gần như giống nhau, tạo hình chóp tứ giác. Dùng cho: Khâu da, mô vôi hoá hoặc mô cứng.",
+    "img": "img/eyeless/kim/d.webp",
+    "color": "#8A6D3B"
+   },
+   {
+    "front": "P",
+    "back": "Kim thẩm mỹ (Cosmetic Needle)",
+    "detail": "Mũi được ép dẹt rồi mài thành đầu ba mặt. Mặt thứ nhất được mài sâu hơn hai mặt còn lại, tạo lưỡi mỏng ở đầu kim. Dùng cho: Phẫu thuật tạo hình và thẩm mỹ.",
+    "img": "img/eyeless/kim/p.webp",
+    "color": "#8A6D3B"
+   },
+   {
+    "front": "PV",
+    "back": "Kim thẩm mỹ thân chữ nhật (Cosmetic Needle (Rectangular))",
+    "detail": "Mũi kim thẩm mỹ trên thân chữ nhật (mã ví dụ ghi P1 V2): lưỡi mỏng ở đầu, thân chịu uốn tốt hơn.",
+    "img": "img/eyeless/kim/pv.webp",
+    "color": "#8A6D3B"
+   },
+   {
+    "front": "K",
+    "back": "Kim cạnh cắt kép (Dual Edge)",
+    "detail": "Tên gọi MANI: Dual Edge (cạnh cắt kép). Mũi nhọn có ký hiệu vết rách riêng, đặt trên thân dẹt. Catalogue chưa có trang mô tả riêng; thông tin theo bản vẽ kỹ thuật MANI.",
+    "img": "img/eyeless/kim/k.webp",
+    "color": "#8A6D3B"
+   },
+   {
+    "front": "Z",
+    "back": "Kim hình thang (Trape Spatula)",
+    "detail": "Lưỡi spatula hình thang thiết kế riêng: xuyên mô êm và ổn định. Đủ độ cứng và sắc để dùng trên củng mạc và cơ. Dùng cho: Chủ yếu phẫu thuật mắt.",
+    "img": "img/eyeless/kim/z.webp",
+    "color": "#2C7FA0"
+   },
+   {
+    "front": "X",
+    "back": "Kim lục giác (Dia Spatula)",
+    "detail": "Thân được ép dẹt như kim Z; đầu được mài thành bề mặt tứ giác, mặt cắt lục giác dẹt. Dùng cho: Chủ yếu phẫu thuật mắt: bong võng mạc, lác, bệnh dịch kính…",
+    "img": "img/eyeless/kim/x.webp",
+    "color": "#2C7FA0"
+   },
+   {
+    "front": "V",
+    "back": "Kim hình thang cạnh cắt (Spatula Side Cut)",
+    "detail": "Kim spatula có cạnh cắt bên (theo bản vẽ kỹ thuật). Rất nhỏ: đường kính kim 0,14 đến 0,24 mm, lỗ kim 0,05 đến 0,15 mm. Dùng cho: Cố định kính nội nhãn (IOL) và phục hồi mống mắt.",
+    "img": "img/eyeless/kim/v.webp",
+    "color": "#2C7FA0"
+   }
+  ]
+ },
+ {
+  "id": "eye-nhom",
+  "title": "Nhóm mũi kim",
+  "group": "Kim Eyeless",
+  "desc": "Xếp 27 kiểu mũi kim vào 7 nhóm: kim tròn, tròn đầu cắt, tù, tam giác ngược, tam giác, spatula, lưỡi dẹt.",
+  "q": "{front} thuộc nhóm nào?",
+  "rq": null,
+  "cards": [
+   {
+    "front": "Kim tròn thân dẹt (T)",
+    "back": "Kim tròn",
+    "detail": "Mũi tròn, nhọn dần, không có cạnh cắt: kim tách mô thay vì cắt mô. Hợp với mô mềm, dễ xuyên như phúc mạc, ống tiêu hoá, cơ tim, mạch máu.",
+    "img": "img/eyeless/kim/t.webp",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "Kim tròn thân tròn (O)",
+    "back": "Kim tròn",
+    "detail": "Mũi tròn, nhọn dần, không có cạnh cắt: kim tách mô thay vì cắt mô. Hợp với mô mềm, dễ xuyên như phúc mạc, ống tiêu hoá, cơ tim, mạch máu.",
+    "img": "img/eyeless/kim/o.webp",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "Kim tròn thân chữ nhật (OV)",
+    "back": "Kim tròn",
+    "detail": "Mũi tròn, nhọn dần, không có cạnh cắt: kim tách mô thay vì cắt mô. Hợp với mô mềm, dễ xuyên như phúc mạc, ống tiêu hoá, cơ tim, mạch máu.",
+    "img": "img/eyeless/kim/ov.webp",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "Kim tròn đầu lớn, thân dẹt (A)",
+    "back": "Kim tròn",
+    "detail": "Mũi tròn, nhọn dần, không có cạnh cắt: kim tách mô thay vì cắt mô. Hợp với mô mềm, dễ xuyên như phúc mạc, ống tiêu hoá, cơ tim, mạch máu.",
+    "img": "img/eyeless/kim/a.webp",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "Kim tròn đầu lớn, thân chữ nhật (AV)",
+    "back": "Kim tròn",
+    "detail": "Mũi tròn, nhọn dần, không có cạnh cắt: kim tách mô thay vì cắt mô. Hợp với mô mềm, dễ xuyên như phúc mạc, ống tiêu hoá, cơ tim, mạch máu.",
+    "img": "img/eyeless/kim/av.webp",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "Kim tròn đầu cắt (Y)",
+    "back": "Kim tròn đầu cắt",
+    "detail": "Thân thon như kim tròn, riêng đầu mũi có ba cạnh cắt nhỏ: xuyên được mô dai như cân, gân, mạch máu vôi hoá mà thân kim vẫn đi êm.",
+    "img": null,
+    "color": "#0E8C7E"
+   },
+   {
+    "front": "Kim tròn đầu cắt, thân chữ nhật (YV)",
+    "back": "Kim tròn đầu cắt",
+    "detail": "Thân thon như kim tròn, riêng đầu mũi có ba cạnh cắt nhỏ: xuyên được mô dai như cân, gân, mạch máu vôi hoá mà thân kim vẫn đi êm.",
+    "img": "img/eyeless/kim/yv.webp",
+    "color": "#0E8C7E"
+   },
+   {
+    "front": "Kim tròn đầu cắt cao cấp (Y5)",
+    "back": "Kim tròn đầu cắt",
+    "detail": "Thân thon như kim tròn, riêng đầu mũi có ba cạnh cắt nhỏ: xuyên được mô dai như cân, gân, mạch máu vôi hoá mà thân kim vẫn đi êm.",
+    "img": "img/eyeless/kim/y5.webp",
+    "color": "#0E8C7E"
+   },
+   {
+    "front": "Kim tròn đầu cắt cao cấp, thân chữ nhật (Y5V)",
+    "back": "Kim tròn đầu cắt",
+    "detail": "Thân thon như kim tròn, riêng đầu mũi có ba cạnh cắt nhỏ: xuyên được mô dai như cân, gân, mạch máu vôi hoá mà thân kim vẫn đi êm.",
+    "img": "img/eyeless/kim/y5v.webp",
+    "color": "#0E8C7E"
+   },
+   {
+    "front": "Kim tù (B)",
+    "back": "Kim tù",
+    "detail": "Đầu tù tròn: đẩy tách mô mủn (gan, thận) thay vì cắt, đồng thời giảm nguy cơ đâm kim cho nhân viên y tế.",
+    "img": "img/eyeless/kim/b.webp",
+    "color": "#6A57A8"
+   },
+   {
+    "front": "Kim tù mảnh (B1)",
+    "back": "Kim tù",
+    "detail": "Đầu tù tròn: đẩy tách mô mủn (gan, thận) thay vì cắt, đồng thời giảm nguy cơ đâm kim cho nhân viên y tế.",
+    "img": "img/eyeless/kim/b1.webp",
+    "color": "#6A57A8"
+   },
+   {
+    "front": "Kim tù thuôn (B2)",
+    "back": "Kim tù",
+    "detail": "Đầu tù tròn: đẩy tách mô mủn (gan, thận) thay vì cắt, đồng thời giảm nguy cơ đâm kim cho nhân viên y tế.",
+    "img": null,
+    "color": "#6A57A8"
+   },
+   {
+    "front": "Kim tam giác ngược (R)",
+    "back": "Kim tam giác ngược",
+    "detail": "Mặt cắt tam giác, cạnh cắt nằm ở mặt cong lồi phía ngoài; mặt lõm phía trong là cạnh đáy phẳng. Dùng cho da và mô cứng, khó xuyên.",
+    "img": "img/eyeless/kim/r.webp",
+    "color": "#B5523B"
+   },
+   {
+    "front": "Kim tam giác ngược cao cấp (R4)",
+    "back": "Kim tam giác ngược",
+    "detail": "Mặt cắt tam giác, cạnh cắt nằm ở mặt cong lồi phía ngoài; mặt lõm phía trong là cạnh đáy phẳng. Dùng cho da và mô cứng, khó xuyên.",
+    "img": "img/eyeless/kim/r4.webp",
+    "color": "#B5523B"
+   },
+   {
+    "front": "Kim tam giác ngược mặt lõm (R5)",
+    "back": "Kim tam giác ngược",
+    "detail": "Mặt cắt tam giác, cạnh cắt nằm ở mặt cong lồi phía ngoài; mặt lõm phía trong là cạnh đáy phẳng. Dùng cho da và mô cứng, khó xuyên.",
+    "img": "img/eyeless/kim/r5.webp",
+    "color": "#B5523B"
+   },
+   {
+    "front": "Kim tam giác ngược, thân dẹt (U)",
+    "back": "Kim tam giác ngược",
+    "detail": "Mặt cắt tam giác, cạnh cắt nằm ở mặt cong lồi phía ngoài; mặt lõm phía trong là cạnh đáy phẳng. Dùng cho da và mô cứng, khó xuyên.",
+    "img": "img/eyeless/kim/u.webp",
+    "color": "#B5523B"
+   },
+   {
+    "front": "Kim tam giác (Q)",
+    "back": "Kim tam giác",
+    "detail": "Mặt cắt tam giác, cạnh cắt nằm ở mặt cong lõm phía trong của kim. Dùng cho da và các mô cứng khác.",
+    "img": "img/eyeless/kim/q.webp",
+    "color": "#B7791F"
+   },
+   {
+    "front": "Kim tam giác cao cấp (Q4)",
+    "back": "Kim tam giác",
+    "detail": "Mặt cắt tam giác, cạnh cắt nằm ở mặt cong lõm phía trong của kim. Dùng cho da và các mô cứng khác.",
+    "img": "img/eyeless/kim/q4.webp",
+    "color": "#B7791F"
+   },
+   {
+    "front": "Kim tam giác thân dẹt (W)",
+    "back": "Kim tam giác",
+    "detail": "Mặt cắt tam giác, cạnh cắt nằm ở mặt cong lõm phía trong của kim. Dùng cho da và các mô cứng khác.",
+    "img": "img/eyeless/kim/w.webp",
+    "color": "#B7791F"
+   },
+   {
+    "front": "Kim cắt thân tròn (C)",
+    "back": "Kim tam giác",
+    "detail": "Mặt cắt tam giác, cạnh cắt nằm ở mặt cong lõm phía trong của kim. Dùng cho da và các mô cứng khác.",
+    "img": "img/eyeless/kim/c.webp",
+    "color": "#B7791F"
+   },
+   {
+    "front": "Kim cắt hình thoi (D)",
+    "back": "Kim lưỡi dẹt đặc biệt",
+    "detail": "Mũi được ép dẹt rồi mài thành lưỡi: hình thoi bốn mặt (D), lưỡi mỏng cho phẫu thuật thẩm mỹ (P, PV), cạnh cắt kép (K).",
+    "img": "img/eyeless/kim/d.webp",
+    "color": "#8A6D3B"
+   },
+   {
+    "front": "Kim thẩm mỹ (P)",
+    "back": "Kim lưỡi dẹt đặc biệt",
+    "detail": "Mũi được ép dẹt rồi mài thành lưỡi: hình thoi bốn mặt (D), lưỡi mỏng cho phẫu thuật thẩm mỹ (P, PV), cạnh cắt kép (K).",
+    "img": "img/eyeless/kim/p.webp",
+    "color": "#8A6D3B"
+   },
+   {
+    "front": "Kim thẩm mỹ thân chữ nhật (PV)",
+    "back": "Kim lưỡi dẹt đặc biệt",
+    "detail": "Mũi được ép dẹt rồi mài thành lưỡi: hình thoi bốn mặt (D), lưỡi mỏng cho phẫu thuật thẩm mỹ (P, PV), cạnh cắt kép (K).",
+    "img": "img/eyeless/kim/pv.webp",
+    "color": "#8A6D3B"
+   },
+   {
+    "front": "Kim cạnh cắt kép (K)",
+    "back": "Kim lưỡi dẹt đặc biệt",
+    "detail": "Mũi được ép dẹt rồi mài thành lưỡi: hình thoi bốn mặt (D), lưỡi mỏng cho phẫu thuật thẩm mỹ (P, PV), cạnh cắt kép (K).",
+    "img": "img/eyeless/kim/k.webp",
+    "color": "#8A6D3B"
+   },
+   {
+    "front": "Kim hình thang (Z)",
+    "back": "Kim spatula",
+    "detail": "Đầu kim dẹt như lưỡi thìa, cắt ở hai bên: kim đi song song trong các lớp mô mỏng như củng mạc, giác mạc. Chủ yếu dùng trong phẫu thuật mắt.",
+    "img": "img/eyeless/kim/z.webp",
+    "color": "#2C7FA0"
+   },
+   {
+    "front": "Kim lục giác (X)",
+    "back": "Kim spatula",
+    "detail": "Đầu kim dẹt như lưỡi thìa, cắt ở hai bên: kim đi song song trong các lớp mô mỏng như củng mạc, giác mạc. Chủ yếu dùng trong phẫu thuật mắt.",
+    "img": "img/eyeless/kim/x.webp",
+    "color": "#2C7FA0"
+   },
+   {
+    "front": "Kim hình thang cạnh cắt (V)",
+    "back": "Kim spatula",
+    "detail": "Đầu kim dẹt như lưỡi thìa, cắt ở hai bên: kim đi song song trong các lớp mô mỏng như củng mạc, giác mạc. Chủ yếu dùng trong phẫu thuật mắt.",
+    "img": "img/eyeless/kim/v.webp",
+    "color": "#2C7FA0"
+   }
+  ]
+ },
+ {
+  "id": "eye-nhom-dd",
+  "title": "Đặc điểm nhóm kim",
+  "group": "Kim Eyeless",
+  "desc": "Mỗi nhóm mũi kim xuyên mô thế nào, hợp với mô nào.",
+  "q": "{front} có đặc điểm gì?",
+  "rq": "Nhóm kim nào: {back}?",
+  "cards": [
+   {
+    "front": "Kim tròn",
+    "back": "Mũi tròn, nhọn dần, không có cạnh cắt",
+    "detail": "Mũi tròn, nhọn dần, không có cạnh cắt: kim tách mô thay vì cắt mô. Hợp với mô mềm, dễ xuyên như phúc mạc, ống tiêu hoá, cơ tim, mạch máu.",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "Kim tròn đầu cắt",
+    "back": "Thân thon như kim tròn, riêng đầu mũi có ba cạnh cắt nhỏ",
+    "detail": "Thân thon như kim tròn, riêng đầu mũi có ba cạnh cắt nhỏ: xuyên được mô dai như cân, gân, mạch máu vôi hoá mà thân kim vẫn đi êm.",
+    "color": "#0E8C7E"
+   },
+   {
+    "front": "Kim tù",
+    "back": "Đầu tù tròn",
+    "detail": "Đầu tù tròn: đẩy tách mô mủn (gan, thận) thay vì cắt, đồng thời giảm nguy cơ đâm kim cho nhân viên y tế.",
+    "color": "#6A57A8"
+   },
+   {
+    "front": "Kim tam giác ngược",
+    "back": "Mặt cắt tam giác, cạnh cắt nằm ở mặt cong lồi phía ngoài; mặt lõm phía trong là cạnh đáy phẳng",
+    "detail": "Mặt cắt tam giác, cạnh cắt nằm ở mặt cong lồi phía ngoài; mặt lõm phía trong là cạnh đáy phẳng. Dùng cho da và mô cứng, khó xuyên.",
+    "color": "#B5523B"
+   },
+   {
+    "front": "Kim tam giác",
+    "back": "Mặt cắt tam giác, cạnh cắt nằm ở mặt cong lõm phía trong của kim",
+    "detail": "Mặt cắt tam giác, cạnh cắt nằm ở mặt cong lõm phía trong của kim. Dùng cho da và các mô cứng khác.",
+    "color": "#B7791F"
+   },
+   {
+    "front": "Kim spatula",
+    "back": "Đầu kim dẹt như lưỡi thìa, cắt ở hai bên",
+    "detail": "Đầu kim dẹt như lưỡi thìa, cắt ở hai bên: kim đi song song trong các lớp mô mỏng như củng mạc, giác mạc. Chủ yếu dùng trong phẫu thuật mắt.",
+    "color": "#2C7FA0"
+   },
+   {
+    "front": "Kim lưỡi dẹt đặc biệt",
+    "back": "Mũi được ép dẹt rồi mài thành lưỡi",
+    "detail": "Mũi được ép dẹt rồi mài thành lưỡi: hình thoi bốn mặt (D), lưỡi mỏng cho phẫu thuật thẩm mỹ (P, PV), cạnh cắt kép (K).",
+    "color": "#8A6D3B"
+   }
+  ]
+ },
+ {
+  "id": "eye-ungdung",
+  "title": "Ứng dụng mũi kim",
+  "group": "Kim Eyeless",
+  "desc": "Kiểu mũi kim nào dùng cho mô, chuyên khoa nào.",
+  "q": "{front} dùng cho mô nào?",
+  "rq": null,
+  "cards": [
+   {
+    "front": "Kim tròn thân dẹt (T) / Kim tròn thân tròn (O)",
+    "back": "Phúc mạc, tạng ổ bụng, cơ tim, màng cứng, mô dưới da, lớp cơ, ống tiêu hoá, mạch máu, thần kinh…",
+    "detail": "Mũi nhọn và thon dần về đầu kim; thân kim dẹt. Kim vào mô qua một điểm rất nhỏ rồi mở rộng dần đường xuyên, không cắt mô.",
+    "img": "img/eyeless/kim/t.webp",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "Kim tròn thân chữ nhật (OV)",
+    "back": "Các ca nguy cơ cao, chủ yếu trong phẫu thuật tim mạch.",
+    "detail": "Mũi nhọn, thon dần như kim tròn; thân kim hình chữ nhật. Thân chữ nhật cho độ bền uốn cao hơn.",
+    "img": "img/eyeless/kim/ov.webp",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "Kim tròn đầu lớn, thân dẹt (A)",
+    "back": "Khâu mô cứng (mã A: Large Taper).",
+    "detail": "Mũi tròn không cạnh cắt; phần đầu kim dày và thuôn ngắn hơn kim tròn thông thường. Đầu kim dày nên chịu uốn tốt (catalogue chỉ khâu nha khoa MANI, mã A: Large Taper).",
+    "img": "img/eyeless/kim/a.webp",
+    "color": "#3A5CAA"
+   },
+   {
+    "front": "Kim tròn đầu cắt (Y) / Kim tròn đầu cắt, thân chữ nhật (YV)",
+    "back": "Mô cứng, cấu trúc phức tạp: cân, màng xương, gân, dây chằng, mạch máu vôi hoá, van tim…",
+    "detail": "Kim tròn có ba cạnh cắt rõ ở đầu mũi. Thân thon giúp xuyên mô êm và hạn chế kim đi lệch vào mô xung quanh.",
+    "img": null,
+    "color": "#0E8C7E"
+   },
+   {
+    "front": "Kim tròn đầu cắt cao cấp (Y5)",
+    "back": "Mô nhỏ hơn, mạch máu và mạch máu nhân tạo so với vùng dùng kim Y.",
+    "detail": "Phiên bản sắc hơn của kim Y, dáng mũi mảnh hơn. Xuyên êm vào mô nhỏ, mạch máu và mạch máu nhân tạo. Thiết kế để hạn chế rò máu qua đường kim.",
+    "img": "img/eyeless/kim/y5.webp",
+    "color": "#0E8C7E"
+   },
+   {
+    "front": "Kim tù (B) / Kim tù thuôn (B2)",
+    "back": "Đóng xương ức, gan, thận…",
+    "detail": "Đầu tù tròn, đường kính đầu bằng 50% đường kính ngoài của kim. Thiết kế như kim tròn, chỉ khác ở đầu tù: hạn chế cắt mô và an toàn hơn cho nhân viên y tế.",
+    "img": "img/eyeless/kim/b.webp",
+    "color": "#6A57A8"
+   },
+   {
+    "front": "Kim tam giác ngược (R) / Kim tam giác ngược cao cấp (R4)",
+    "back": "Da, mô cứng, bao gân, niêm mạc miệng và các mô khó xuyên khác.",
+    "detail": "Thân kim được ép thành hình tam giác, đầu là chóp ba cạnh. Cạnh cắt nằm ở mặt cong lồi phía ngoài của kim; mặt lõm phía trong là cạnh đáy phẳng.",
+    "img": "img/eyeless/kim/r.webp",
+    "color": "#B5523B"
+   },
+   {
+    "front": "Kim tam giác ngược mặt lõm (R5)",
+    "back": "Phẫu thuật thẩm mỹ, phẫu thuật tạo hình và các ca cần chú trọng thẩm mỹ.",
+    "detail": "Mũi được tạo bởi các mặt mài lõm để tăng độ sắc.",
+    "img": "img/eyeless/kim/r5.webp",
+    "color": "#B5523B"
+   },
+   {
+    "front": "Kim tam giác (Q) / Kim tam giác cao cấp (Q4)",
+    "back": "Da và các mô cứng khác.",
+    "detail": "Mũi giống kim R nhưng cạnh cắt nằm ở mặt cong lõm phía trong của kim.",
+    "img": "img/eyeless/kim/q.webp",
+    "color": "#B7791F"
+   },
+   {
+    "front": "Kim cắt thân tròn (C)",
+    "back": "Khâu da.",
+    "detail": "Đầu kim thẳng được ép và mài thành mũi ba cạnh; thân tròn. Catalogue gọi là Straight Cutting; mã ví dụ dùng độ cong S (kim thẳng).",
+    "img": "img/eyeless/kim/c.webp",
+    "color": "#B7791F"
+   },
+   {
+    "front": "Kim cắt hình thoi (D)",
+    "back": "Khâu da, mô vôi hoá hoặc mô cứng.",
+    "detail": "Mũi được ép dẹt rồi mài thành đầu chữ nhật. Bốn mặt mài ở đầu gần như giống nhau, tạo hình chóp tứ giác.",
+    "img": "img/eyeless/kim/d.webp",
+    "color": "#8A6D3B"
+   },
+   {
+    "front": "Kim thẩm mỹ (P)",
+    "back": "Phẫu thuật tạo hình và thẩm mỹ.",
+    "detail": "Mũi được ép dẹt rồi mài thành đầu ba mặt. Mặt thứ nhất được mài sâu hơn hai mặt còn lại, tạo lưỡi mỏng ở đầu kim.",
+    "img": "img/eyeless/kim/p.webp",
+    "color": "#8A6D3B"
+   },
+   {
+    "front": "Kim hình thang (Z)",
+    "back": "Chủ yếu phẫu thuật mắt.",
+    "detail": "Lưỡi spatula hình thang thiết kế riêng: xuyên mô êm và ổn định. Đủ độ cứng và sắc để dùng trên củng mạc và cơ.",
+    "img": "img/eyeless/kim/z.webp",
+    "color": "#2C7FA0"
+   },
+   {
+    "front": "Kim lục giác (X)",
+    "back": "Chủ yếu phẫu thuật mắt: bong võng mạc, lác, bệnh dịch kính…",
+    "detail": "Thân được ép dẹt như kim Z; đầu được mài thành bề mặt tứ giác, mặt cắt lục giác dẹt.",
+    "img": "img/eyeless/kim/x.webp",
+    "color": "#2C7FA0"
+   },
+   {
+    "front": "Kim hình thang cạnh cắt (V)",
+    "back": "Cố định kính nội nhãn (IOL) và phục hồi mống mắt.",
+    "detail": "Kim spatula có cạnh cắt bên (theo bản vẽ kỹ thuật). Rất nhỏ: đường kính kim 0,14 đến 0,24 mm, lỗ kim 0,05 đến 0,15 mm.",
+    "img": "img/eyeless/kim/v.webp",
+    "color": "#2C7FA0"
+   }
+  ]
+ },
+ {
+  "id": "eye-cong",
+  "title": "Độ cong kim Eyeless",
+  "group": "Kim Eyeless",
+  "desc": "Mã chữ độ cong S, M, K, I, E, G, H, F, L, B.",
+  "q": "Mã độ cong {front} là gì?",
+  "rq": "{back} có mã chữ nào?",
+  "cards": [
+   {
+    "front": "S",
+    "back": "Kim thẳng",
+    "detail": "Dùng cho: Ống tiêu hoá, gân, khoang mũi, da, thần kinh, khoang miệng…"
+   },
+   {
+    "front": "M",
+    "back": "1/8 vòng (45°)",
+    "detail": ""
+   },
+   {
+    "front": "K",
+    "back": "1/4 vòng (90°)",
+    "detail": "Dùng cho: Phẫu thuật mắt, vi phẫu…"
+   },
+   {
+    "front": "I",
+    "back": "5/16 vòng (113°)",
+    "detail": ""
+   },
+   {
+    "front": "E",
+    "back": "3/8 vòng (135°)",
+    "detail": "Dùng cho: Da, mạch máu, gân, thần kinh, ống tiêu hoá, đường mật, màng cứng, phúc mạc, cân, cơ tim, mắt, cơ quan tiết niệu và sinh sản, vùng chậu…"
+   },
+   {
+    "front": "G",
+    "back": "7/16 vòng (158°)",
+    "detail": ""
+   },
+   {
+    "front": "H",
+    "back": "1/2 vòng (180°)",
+    "detail": "Dùng cho: Da, mạch máu, cơ, gân, thần kinh, ống tiêu hoá, đường hô hấp, khoang mũi, hầu họng, đường mật, màng cứng, phúc mạc, cân, cơ tim, khoang ngực, mắt, cơ quan tiết niệu và sinh sản, vùng chậu…"
+   },
+   {
+    "front": "F",
+    "back": "5/8 vòng (225°)",
+    "detail": "Dùng cho: Hậu môn, mô khoang chậu, cơ quan tiết niệu và sinh sản, khoang mũi, khoang miệng…"
+   },
+   {
+    "front": "L",
+    "back": "Kim nửa cong",
+    "detail": "Dùng cho: Phẫu thuật nội soi…"
+   },
+   {
+    "front": "B",
+    "back": "Kim cong kép",
+    "detail": "Dùng cho: Phẫu thuật nội soi…"
+   }
+  ]
+ },
+ {
+  "id": "eye-than",
+  "title": "Thân kim và độ bền uốn",
+  "group": "Kim Eyeless",
+  "desc": "5 kiểu mặt cắt thân kim, xếp theo độ bền uốn.",
+  "q": "{front} có độ bền uốn xếp hạng mấy?",
+  "rq": null,
+  "cards": [
+   {
+    "front": "Thân chữ nhật (mã V)",
+    "back": "Độ bền uốn hạng 1/4",
+    "detail": "Độ bền uốn cao nhất trong các kiểu thân. MANI khuyên dùng cho phẫu thuật tim mạch và các ca cần mức an toàn cao nhất; giúp cả kim cỡ nhỏ vẫn giữ độ bền uốn cao. Thử uốn ở giữa kim, dây Φ 0,30 mm. Giá trị gần đúng.",
+    "img": "img/eyeless/body-rect.webp"
+   },
+   {
+    "front": "Thân vuông",
+    "back": "Độ bền uốn hạng 2/4",
+    "detail": "Độ bền uốn gần với thân chữ nhật (khoảng 14,5 mN·m trên biểu đồ catalogue). Thử uốn ở giữa kim, dây Φ 0,30 mm. Giá trị gần đúng.",
+    "img": "img/eyeless/body-square.webp"
+   },
+   {
+    "front": "Thân tam giác",
+    "back": "Độ bền uốn hạng 2/4",
+    "detail": "Thân của kim R, kim Q và các kim tam giác khác. Thử uốn ở giữa kim, dây Φ 0,30 mm. Giá trị gần đúng.",
+    "img": "img/eyeless/body-triangle.webp"
+   },
+   {
+    "front": "Thân tròn",
+    "back": "Độ bền uốn hạng 3/4",
+    "detail": "Ít được dùng; catalogue đưa vào để tham khảo số liệu. Thử uốn ở giữa kim, dây Φ 0,30 mm. Giá trị gần đúng.",
+    "img": "img/eyeless/body-round.webp"
+   },
+   {
+    "front": "Thân dẹt",
+    "back": "Độ bền uốn hạng 4/4",
+    "detail": "Kiểu thân phổ biến nhất. Hai mặt dẹt giúp kìm kẹp kim giữ chắc, kim ít xoay. Thử uốn ở giữa kim, dây Φ 0,30 mm. Giá trị gần đúng.",
+    "img": "img/eyeless/body-flat.webp"
+   }
+  ]
+ },
+ {
+  "id": "eye-docma",
+  "title": "Đọc mã kim Eyeless",
+  "group": "Kim Eyeless",
+  "desc": "8 phần của mã kim, ví dụ O(V)E/09-13×24(S2)X4.",
+  "q": "{front} cho biết gì?",
+  "rq": "{back} là phần thứ mấy của mã kim?",
+  "cards": [
+   {
+    "front": "Phần 1 của mã kim",
+    "back": "Mũi kim (Needle point)",
+    "detail": "Hình dạng đầu kim. Ký hiệu vết rách cho biết hình dạng vết đâm kim để lại trên mô. Ví dụ mã: O(V)E/09-13×24(S2)X4."
+   },
+   {
+    "front": "Phần 2 của mã kim",
+    "back": "Thân kim (Body)",
+    "detail": "Mặt cắt thân kim. Không ghi trong mã thông thường (để trống ( )); thân chữ nhật ghi V. Ví dụ mã: O(V)E/09-13×24(S2)X4."
+   },
+   {
+    "front": "Phần 3 của mã kim",
+    "back": "Độ cong (Curvature)",
+    "detail": "Phần vòng tròn của thân kim: S, M, K, I, E, G, H, F, L, B. Ví dụ mã: O(V)E/09-13×24(S2)X4."
+   },
+   {
+    "front": "Phần 4 của mã kim",
+    "back": "Chiều dài (Length)",
+    "detail": "Khoảng cách từ mũi tới đuôi kim, đo dọc theo cung kim, đơn vị mm. Ví dụ mã: O(V)E/09-13×24(S2)X4."
+   },
+   {
+    "front": "Phần 5 của mã kim",
+    "back": "Đường kính lỗ kim (Hole diameter)",
+    "detail": "Đường kính lỗ kim ở đuôi kim, nơi gắn sợi chỉ; đơn vị 1/100 mm: 33 nghĩa là 0,33 mm. Ví dụ mã: O(V)E/09-13×24(S2)X4."
+   },
+   {
+    "front": "Phần 6 của mã kim",
+    "back": "Đường kính kim (Wire diameter)",
+    "detail": "Đường kính ngoài của thân kim (sợi thép làm kim), đơn vị 1/100 mm: 78 nghĩa là 0,78 mm. Ví dụ mã: O(V)E/09-13×24(S2)X4."
+   },
+   {
+    "front": "Phần 7 của mã kim",
+    "back": "Xử lý bề mặt (Surface treatment)",
+    "detail": "Kiểu xử lý bề mặt và phủ silicone; không ghi khi không cần xử lý. Ví dụ mã: O(V)E/09-13×24(S2)X4."
+   },
+   {
+    "front": "Phần 8 của mã kim",
+    "back": "Vật liệu (Material)",
+    "detail": "Chỉ ghi khi dùng hợp kim mới, ví dụ X4 = SUS304; X0 = SUS302 ghi trong ngoặc. Ví dụ mã: O(V)E/09-13×24(S2)X4."
+   }
+  ]
+ },
+ {
+  "id": "eye-chuyenkhoa",
+  "title": "Kim theo chuyên khoa",
+  "group": "Kim Eyeless",
+  "desc": "Kiểu mũi kim và độ cong hay dùng ở từng chuyên khoa.",
+  "q": "Chuyên khoa {front} hay dùng mũi kim và độ cong nào?",
+  "rq": "{back}: chuyên khoa nào?",
+  "cards": [
+   {
+    "front": "Nhãn khoa",
+    "back": "T · O · OV · Y · YV · R | cong K · E · H",
+    "detail": "Mắt: kết mạc, giác mạc, củng mạc, cơ vận nhãn, mi mắt. Catalogue chỉ nhãn khoa MMH còn dùng I (5/16), G (7/16), B (cong kép), S (thẳng)."
+   },
+   {
+    "front": "Phẫu thuật thần kinh",
+    "back": "T · O · OV · Y · YV · Y5 | cong S · E · H",
+    "detail": "Màng cứng, thần kinh."
+   },
+   {
+    "front": "Nha khoa",
+    "back": "T · Y · Y5 · R · R4 | cong S · F",
+    "detail": "Khoang miệng, niêm mạc miệng. Chỉ khâu nha khoa MANI dùng hệ mã riêng với độ cong H, E, S, J."
+   },
+   {
+    "front": "Phẫu thuật tim mạch",
+    "back": "T · O · OV · Y · YV · Y5 | cong E · H",
+    "detail": "Mạch máu, cơ tim, van tim, mạch máu vôi hoá, mạch máu nhân tạo, khoang ngực."
+   },
+   {
+    "front": "Phẫu thuật tổng quát",
+    "back": "T · O · Y · R · R4 · Q | cong S · E · H · F",
+    "detail": "Da, mô dưới da, lớp cơ, cân, phúc mạc, tạng ổ bụng, ống tiêu hoá, đường mật, hậu môn."
+   },
+   {
+    "front": "Phẫu thuật nội soi",
+    "back": "T · O · A · Y · Y5 · R | cong L · B",
+    "detail": "Tạng ổ bụng và vùng chậu, phẫu thuật qua nội soi."
+   },
+   {
+    "front": "Sản phụ khoa",
+    "back": "T · O · B · B1 | cong E · H · F",
+    "detail": "Cơ quan sinh sản, cơ quan tiết niệu, vùng chậu, mô khoang chậu."
+   },
+   {
+    "front": "Chấn thương chỉnh hình",
+    "back": "R · R4 · R5 · P · PV | cong S · E · H",
+    "detail": "Gân, dây chằng, bao gân, màng xương, cơ, da."
+   }
+  ]
+ },
+ {
   "id": "thuatngu-sp",
   "title": "Thuật ngữ dao & chỉ",
   "group": "Thuật ngữ",

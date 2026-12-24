@@ -76,7 +76,7 @@
     var total = totalCards(), known = totalKnown();
     var last = store.history[0];
     var html = '<h1>Học sản phẩm nhãn khoa MANI</h1>' +
-      '<p class="lead">Dao phẫu thuật nhãn khoa, chỉ khâu, kìm vi phẫu và thuật ngữ. Lật thẻ để học, làm quiz để kiểm tra. Tiến độ lưu trên máy này.</p>' +
+      '<p class="lead">Dao phẫu thuật nhãn khoa, chỉ khâu, kìm vi phẫu, kim phẫu thuật Eyeless và thuật ngữ. Lật thẻ để học, làm quiz để kiểm tra. Tiến độ lưu trên máy này.</p>' +
       '<div class="summary">' +
       '<div class="stat"><b>' + known + '/' + total + '</b><span>Thẻ đã thuộc</span></div>' +
       '<div class="stat"><b>' + DECKS.length + '</b><span>Bộ thẻ</span></div>' +

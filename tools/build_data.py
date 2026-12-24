@@ -2,9 +2,9 @@
 """Sinh data/decks.js và img/ cho app học sản phẩm nhãn khoa MANI.
 
 Chỉ đọc phần dữ liệu ĐÃ CÔNG KHAI trên MMH Wiki trong kho mmh-library:
-  wiki/nguon/dao-nhan-khoa.json, chi-nhan-khoa.json, vi-phau-nhan-khoa.json,
+  wiki/nguon/dao-nhan-khoa.json, chi-nhan-khoa.json, vi-phau-nhan-khoa.json, eyeless.json,
   wiki/nguon/glossary-nhan-khoa.md, bảng mã chỉ khâu (CSV catalogue VN),
-  ảnh wiki/public/img/dao, wiki/public/img/chi.
+  ảnh wiki/public/img/dao, wiki/public/img/chi, wiki/public/img/eyeless.
 Không đọc bảng giá, tài liệu Confidential, nhãn bao bì hay số liệu nội bộ.
 
 Chạy:  python3 -I tools/build_data.py /đường/dẫn/mmh-library
@@ -23,6 +23,7 @@ CSV = LIB / "Ophthalmic product" / "Ophthalmic Sutures document" / "Bảng mã c
 dao = json.loads((NG / "dao-nhan-khoa.json").read_text(encoding="utf-8"))
 chi = json.loads((NG / "chi-nhan-khoa.json").read_text(encoding="utf-8"))
 vp = json.loads((NG / "vi-phau-nhan-khoa.json").read_text(encoding="utf-8"))
+eye = json.loads((NG / "eyeless.json").read_text(encoding="utf-8"))
 
 images = set()
 
@@ -170,6 +171,83 @@ deck("vi-phau", "Kìm vi phẫu & móc mở vùng bè", "Dụng cụ vi phẫu",
      "Đọc mã: M + dạng đầu kìm (SQ vuông, RD tròn, IL ILM) + gauge (25, 27) + A28 (Wide Grip 28 mm); không hậu tố là Slim Grip 33 mm.",
      cards, "Mã {front} là dụng cụ gì?", "Mã nào là {back}?")
 
+# ---------- Kim phẫu thuật Eyeless ----------
+efam = {f["id"]: f for f in eye["families"]}
+G = "Kim Eyeless"
+
+def kim_img(n):
+    return img("eyeless/kim", n.get("img"))
+
+deck("eye-ma", "Mã mũi kim Eyeless", G,
+     f"{len(eye['needles'])} kiểu mũi kim: mã chữ đầu tiên của mã kim.",
+     [{"front": n["code"], "back": f"{n['vi']} ({n['en']})",
+       "detail": " ".join(n.get("feat", [])) + (f" Dùng cho: {n['use']}" if n.get("use") else ""),
+       "img": kim_img(n), "color": efam[n["fam"]]["color"]} for n in eye["needles"]],
+     "Mã mũi kim {front} là kim gì?", "{back} có mã nào?")
+
+deck("eye-nhom", "Nhóm mũi kim", G,
+     "Xếp 27 kiểu mũi kim vào 7 nhóm: kim tròn, tròn đầu cắt, tù, tam giác ngược, tam giác, spatula, lưỡi dẹt.",
+     [{"front": f"{n['vi']} ({n['code']})", "back": efam[n["fam"]]["vi"],
+       "detail": efam[n["fam"]]["desc"], "img": kim_img(n), "color": efam[n["fam"]]["color"]}
+      for n in eye["needles"]],
+     "{front} thuộc nhóm nào?", None)
+
+deck("eye-nhom-dd", "Đặc điểm nhóm kim", G,
+     "Mỗi nhóm mũi kim xuyên mô thế nào, hợp với mô nào.",
+     [{"front": f["vi"], "back": f["desc"].split(":")[0].split(".")[0], "detail": f["desc"], "color": f["color"]}
+      for f in eye["families"]],
+     "{front} có đặc điểm gì?", "Nhóm kim nào: {back}?")
+
+# Các mã có ứng dụng ghi khác chữ nhưng cùng ý: gộp chung một thẻ
+SAME_USE = {"Y": "y", "YV": "y", "B": "b", "B2": "b"}
+
+def use_cards():
+    """Gộp các kiểu kim có ứng dụng gần như trùng nhau (T/O, R/R4, Q/Q4) để quiz chỉ có 1 đáp án đúng."""
+    merged = {}
+    for n in eye["needles"]:
+        if not n.get("use"):
+            continue
+        key = ",".join(n["use"].split(",")[:3]).strip().rstrip("….").lower()
+        key = SAME_USE.get(n["code"], key)
+        m = merged.setdefault(key, {"names": [], "use": n["use"], "feat": n.get("feat", []), "n": n})
+        m["names"].append(f"{n['vi']} ({n['code']})")
+    return [{"front": " / ".join(m["names"]), "back": m["use"], "detail": " ".join(m["feat"]),
+             "img": kim_img(m["n"]), "color": efam[m["n"]["fam"]]["color"]} for m in merged.values()]
+
+deck("eye-ungdung", "Ứng dụng mũi kim", G,
+     "Kiểu mũi kim nào dùng cho mô, chuyên khoa nào.",
+     use_cards(), "{front} dùng cho mô nào?", None)
+
+deck("eye-cong", "Độ cong kim Eyeless", G,
+     "Mã chữ độ cong S, M, K, I, E, G, H, F, L, B.",
+     [{"front": c["code"],
+       "back": f"{c['vi']} ({c['deg']}°)" if c["deg"] else c["vi"],
+       "detail": f"Dùng cho: {c['use']}" if c.get("use") else ""} for c in eye["curves"]],
+     "Mã độ cong {front} là gì?", "{back} có mã chữ nào?")
+
+order = sorted({b["bend"] for b in eye["bodies"]}, reverse=True)
+deck("eye-than", "Thân kim và độ bền uốn", G,
+     "5 kiểu mặt cắt thân kim, xếp theo độ bền uốn.",
+     [{"front": f"Thân {b['vi'].lower()}" + (f" (mã {b['code']})" if b["code"] else ""),
+       "back": f"Độ bền uốn hạng {order.index(b['bend']) + 1}/{len(order)}",
+       "detail": b["desc"] + " " + eye["bending"]["note"], "img": img("eyeless", b.get("img"))}
+      for b in eye["bodies"]],
+     "{front} có độ bền uốn xếp hạng mấy?", None)
+
+ex = eye["codeExample"]
+deck("eye-docma", "Đọc mã kim Eyeless", G,
+     f"8 phần của mã kim, ví dụ {ex}.",
+     [{"front": f"Phần {p['n']} của mã kim", "back": f"{p['vi']} ({p['en']})",
+       "detail": f"{p['desc']} Ví dụ mã: {ex}."} for p in eye["codeParts"]],
+     "{front} cho biết gì?", "{back} là phần thứ mấy của mã kim?")
+
+deck("eye-chuyenkhoa", "Kim theo chuyên khoa", G,
+     "Kiểu mũi kim và độ cong hay dùng ở từng chuyên khoa.",
+     [{"front": sp["vi"], "back": " · ".join(sp["needles"][:6]) + " | cong " + " · ".join(sp["curves"]),
+       "detail": sp.get("tissues", "") + (" " + sp["curvesNote"] if sp.get("curvesNote") else "")}
+      for sp in eye["specialties"]],
+     "Chuyên khoa {front} hay dùng mũi kim và độ cong nào?", "{back}: chuyên khoa nào?")
+
 # 13. Thuật ngữ dao & chỉ
 cards = [{"front": t["en"], "back": t["vi"], "detail": t.get("d", ""), "tag": t.get("c")}
          for t in dao["terms"] + chi["terms"] if t.get("en")]
@@ -208,7 +286,7 @@ for d in decks:
 
 # Ghi dữ liệu + chép ảnh
 (OUT / "data").mkdir(exist_ok=True)
-meta = {"updated": max(dao["meta"]["updated"], chi["meta"]["updated"], vp["updated"]),
+meta = {"updated": max(dao["meta"]["updated"], chi["meta"]["updated"], vp["updated"], eye["meta"]["updated"]),
         "source": "MMH Wiki (phần dữ liệu công khai của MMH Library)"}
 (OUT / "data" / "decks.js").write_text(
     "// Tệp sinh tự động bởi tools/build_data.py. Không sửa tay.\n"
