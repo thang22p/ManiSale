@@ -299,6 +299,10 @@ for folder, name in sorted(images):
     dst.mkdir(parents=True, exist_ok=True)
     shutil.copy2(IMG_SRC / folder / f"{name}.webp", dst / f"{name}.webp")
 
+# Danh sách ảnh để service worker lưu sẵn (học offline)
+(OUT / "data" / "assets.json").write_text(
+    json.dumps([f"img/{f}/{n}.webp" for f, n in sorted(images)], ensure_ascii=False, indent=0), encoding="utf-8")
+
 total = sum(len(d["cards"]) for d in decks)
 print(f"{len(decks)} bộ thẻ, {total} thẻ, {len(images)} ảnh")
 for d in decks:

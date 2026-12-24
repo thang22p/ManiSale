@@ -8,6 +8,16 @@ dao phẫu thuật nhãn khoa, chỉ khâu (kiểu đầu kim, độ cong, mã c
 - Tiến độ và lịch sử quiz lưu trên trình duyệt của từng máy (localStorage), không cần đăng nhập.
 - Phím tắt: phím cách lật thẻ, ← → chuyển thẻ, 1 / 2 chưa thuộc / đã thuộc; quiz chọn A–D, Enter sang câu tiếp.
 
+## Tải app (PWA)
+
+Nút **Tải app** ở đầu trang và trên trang chủ cài web thành app trên màn hình chính:
+- Android, máy tính (Chrome, Edge): bấm là hiện hộp cài đặt của trình duyệt.
+- iPhone, iPad (Safari): hiện hướng dẫn Chia sẻ ▸ Thêm vào MH chính.
+- Mở từ Zalo / Facebook: hướng dẫn mở bằng trình duyệt trước.
+
+`sw.js` lưu sẵn trang, dữ liệu và ảnh nên app học được khi không có mạng; có mạng thì luôn lấy bản mới nhất.
+Biểu tượng app sinh bằng `python3 -I tools/make_icons.py`.
+
 ## Nguồn dữ liệu
 
 Chỉ dùng phần dữ liệu **đã công khai** trên MMH Wiki trong kho `ManiMedicalHanoi/mmh-library`
@@ -24,7 +34,7 @@ git clone https://github.com/ManiMedicalHanoi/mmh-library ../mmh-library
 python3 -I tools/build_data.py ../mmh-library
 ```
 
-Script sinh lại `data/decks.js` và `img/`. Không sửa tay hai thư mục này. Sau đó tăng `?v=` trong `index.html` rồi commit.
+Script sinh lại `data/decks.js`, `data/assets.json` và `img/`. Không sửa tay hai thư mục này. Sau đó tăng `?v=` trong `index.html` rồi commit.
 
 ## Xuất bản
 

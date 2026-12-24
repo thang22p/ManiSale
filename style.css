@@ -166,3 +166,38 @@ table.hist { width: 100%; border-collapse: collapse; background: var(--card); bo
 }
 
 @media (max-width: 430px) { .brand-text { display: none; } }
+
+/* Nút và hộp hướng dẫn tải app */
+.install-btn {
+  border: 1px solid var(--navy); background: var(--navy); color: #fff; border-radius: 6px;
+  padding: 7px 12px; font-size: 14px; font-weight: 600; white-space: nowrap; margin-left: 4px;
+}
+.install-btn:hover { background: #233c4d; }
+.install-btn[hidden] { display: none; }
+.install-card {
+  display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px; margin: 12px 0 4px;
+}
+.install-card img { flex: none; border-radius: 10px; }
+.install-card div { flex: 1; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.install-card b { display: block; color: var(--navy); font-size: 15px; }
+.modal {
+  position: fixed; inset: 0; z-index: 50; background: rgba(20, 35, 46, .5);
+  display: flex; align-items: flex-end; justify-content: center; padding: 16px;
+}
+.modal[hidden] { display: none; }
+.modal-box {
+  background: #fff; border-radius: 14px; width: 100%; max-width: 460px; padding: 20px;
+  max-height: 90vh; overflow: auto;
+}
+.modal-head { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.modal-head img { border-radius: 10px; }
+.modal-head h3 { margin: 0 0 2px; color: var(--navy); font-size: 18px; }
+.modal-head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.steps { margin: 12px 0 0; padding-left: 22px; line-height: 1.6; font-size: 15px; }
+.steps li { margin-bottom: 6px; }
+.steps b { color: var(--navy); }
+.steps-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
+.modal-actions { margin-top: 16px; display: flex; justify-content: flex-end; }
+@media (min-width: 600px) { .modal { align-items: center; } }
+@media (max-width: 560px) { .install-btn { padding: 6px 10px; font-size: 13px; } }

@@ -85,7 +85,11 @@
       '<div class="quick">' +
       '<a class="btn" href="#/quiz">Làm quiz</a>' +
       '<a class="btn ghost" href="#/hoc/tat-ca?chua=1">Ôn thẻ chưa thuộc</a>' +
-      '</div>';
+      '</div>' +
+      (Install.installed() ? '' :
+        '<div class="install-card"><img src="icons/icon-192.png" alt="" width="48" height="48">' +
+        '<div><b>Tải app về điện thoại</b>Mở nhanh từ màn hình chính, học được cả khi không có mạng.</div>' +
+        '<button class="btn small" data-install>Tải app</button></div>');
     groups().forEach(function (g) {
       html += '<h2>' + esc(g.name) + '</h2><div class="decks">';
       g.decks.forEach(function (d) {
@@ -103,6 +107,7 @@
       html += '</div>';
     });
     render(html);
+    Install.bind(app);
   }
 
   /* ---------- Flashcard ---------- */
@@ -420,6 +425,85 @@
       else if (q.picked !== null && e.key === 'Enter') { e.preventDefault(); quizNext(); }
     }
   });
+
+
+  /* ---------- Tải app (PWA) ---------- */
+  var Install = (function () {
+    var deferred = null;
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/i.test(ua);
+    var inApp = /Zalo|FBAN|FBAV|Instagram|Line\//i.test(ua);
+    var modal = document.getElementById('install-modal');
+
+    function installed() {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    }
+    function steps() {
+      if (inApp) {
+        return '<ol class="steps"><li>Bấm nút <b>⋯</b> ở góc trên của Zalo / Facebook.</li>' +
+          '<li>Chọn <b>Mở bằng trình duyệt</b> (Chrome hoặc Safari).</li>' +
+          '<li>Trên trình duyệt, bấm lại nút <b>Tải app</b>.</li></ol>' +
+          '<p class="steps-note">Trình duyệt bên trong Zalo, Facebook không cho cài app.</p>';
+      }
+      if (isIOS) {
+        return '<ol class="steps"><li>Mở trang này bằng <b>Safari</b>.</li>' +
+          '<li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới.</li>' +
+          '<li>Kéo xuống, chọn <b>Thêm vào MH chính</b> (Add to Home Screen).</li>' +
+          '<li>Bấm <b>Thêm</b>. Biểu tượng <b>Học MANI</b> xuất hiện trên màn hình chính.</li></ol>';
+      }
+      if (isAndroid) {
+        return '<ol class="steps"><li>Mở trang này bằng <b>Chrome</b>.</li>' +
+          '<li>Bấm nút <b>⋮</b> ở góc trên bên phải.</li>' +
+          '<li>Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</li>' +
+          '<li>Bấm <b>Cài đặt</b>.</li></ol>';
+      }
+      return '<ol class="steps"><li>Mở trang này bằng <b>Chrome</b> hoặc <b>Edge</b> trên máy tính.</li>' +
+        '<li>Bấm biểu tượng <b>cài đặt</b> (màn hình có mũi tên xuống) ở cuối thanh địa chỉ, ' +
+        'hoặc menu <b>⋮</b> ▸ <b>Truyền, lưu và chia sẻ</b> ▸ <b>Cài đặt trang dưới dạng ứng dụng</b>.</li>' +
+        '<li>Bấm <b>Cài đặt</b>. App mở trong cửa sổ riêng và có biểu tượng trên máy.</li></ol>';
+    }
+    function showSteps() {
+      document.getElementById('install-steps').innerHTML = steps();
+      modal.hidden = false;
+      modal.querySelector('[data-close]').focus();
+    }
+    function hideSteps() { modal.hidden = true; }
+    function click() {
+      if (deferred) {
+        var p = deferred; deferred = null;
+        p.prompt();
+        p.userChoice.then(function () { refresh(); });
+      } else {
+        showSteps();
+      }
+    }
+    function refresh() {
+      var hide = installed();
+      document.querySelectorAll('[data-install]').forEach(function (b) {
+        b.hidden = hide;
+        if (b.closest('.install-card')) b.closest('.install-card').hidden = hide;
+      });
+    }
+    function bind(root) {
+      root.querySelectorAll('[data-install]').forEach(function (b) {
+        if (b._bound) return;
+        b._bound = true;
+        b.addEventListener('click', click);
+      });
+      refresh();
+    }
+
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; refresh(); });
+    window.addEventListener('appinstalled', function () { deferred = null; hideSteps(); refresh(); });
+    modal.addEventListener('click', function (e) { if (e.target === modal || e.target.hasAttribute('data-close')) hideSteps(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) hideSteps(); });
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+    }
+    return { installed: installed, bind: bind };
+  })();
+  Install.bind(document.querySelector('.top'));
 
   document.getElementById('foot').textContent =
     'Nội dung từ ' + (META.source || 'MMH Wiki') + ', cập nhật ' + (META.updated || '') + '. Tài liệu đào tạo nhân viên kinh doanh MMH.';

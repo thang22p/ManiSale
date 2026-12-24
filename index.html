@@ -6,7 +6,14 @@
 <title>Học sản phẩm nhãn khoa MANI</title>
 <meta name="description" content="Flashcard và quiz về dao, chỉ khâu, kìm vi phẫu nhãn khoa và kim Eyeless MANI cho nhân viên kinh doanh mới.">
 <meta name="theme-color" content="#2C4A5E">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Học MANI">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -17,11 +24,27 @@
   <nav class="top-nav">
     <a href="#/" data-nav="home">Bộ thẻ</a>
     <a href="#/ket-qua" data-nav="ket-qua">Kết quả</a>
+    <button class="install-btn" data-install hidden>Tải app</button>
   </nav>
 </header>
 <main id="app" tabindex="-1"></main>
 <footer class="foot" id="foot"></footer>
-<script src="data/decks.js?v=2"></script>
-<script src="app.js?v=3"></script>
+
+<div class="modal" id="install-modal" hidden role="dialog" aria-modal="true" aria-labelledby="install-title">
+  <div class="modal-box">
+    <div class="modal-head">
+      <img src="icons/icon-192.png" alt="" width="48" height="48">
+      <div>
+        <h3 id="install-title">Tải app Học MANI</h3>
+        <p>Cài lên màn hình chính, mở như ứng dụng, học được cả khi không có mạng.</p>
+      </div>
+    </div>
+    <div id="install-steps"></div>
+    <div class="modal-actions"><button class="btn" data-close>Đã hiểu</button></div>
+  </div>
+</div>
+
+<script src="data/decks.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
