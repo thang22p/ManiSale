@@ -227,6 +227,137 @@ window.MANI_DECKS = [
   "tf": "{front}: {back}"
  },
  {
+  "id": "dao-nho",
+  "title": "Nhớ dao: hình, tên, màu, chức năng",
+  "group": "Dao nhãn khoa",
+  "desc": "Nhìn lưỡi dao, nhớ màu cán, tên dao và chức năng chính.",
+  "q": "{front} dùng để làm gì?",
+  "rq": "Dao nào dùng cho: {back}?",
+  "cards": [
+   {
+    "front": "Dao rạch MSL",
+    "back": "Đường rạch chính Phaco",
+    "detail": "Cán màu đỏ. Rạch giác mạc, rạch củng mạc.",
+    "img": "img/dao/msl-blade.webp",
+    "img2": "img/dao/msl-knife.webp",
+    "recall": {
+     "nh": "Dao",
+     "nm": "rạch MSL",
+     "fh": "Đường rạch",
+     "fn": "chính Phaco",
+     "color": "Đỏ",
+     "hex": "#E2353C"
+    }
+   },
+   {
+    "front": "Dao thẳng MST",
+    "back": "Rãnh củng mạc, cổng bên",
+    "detail": "Cán màu hồng. Rạch rãnh củng mạc, rạch đường mổ phụ (cổng bên).",
+    "img": "img/dao/mst-blade.webp",
+    "img2": "img/dao/mst-knife.webp",
+    "recall": {
+     "nh": "Dao",
+     "nm": "thẳng MST",
+     "fh": "Rãnh",
+     "fn": "củng mạc, cổng bên",
+     "color": "Hồng",
+     "hex": "#EE93C3"
+    }
+   },
+   {
+    "front": "Dao tạo cổng bên MSP",
+    "back": "Cổng 1,0 mm",
+    "detail": "Cán màu xanh dương nhạt. Tạo cổng bên.",
+    "img": "img/dao/msp-blade.webp",
+    "img2": "img/dao/msp-knife.webp",
+    "recall": {
+     "nh": "Dao",
+     "nm": "tạo cổng bên MSP",
+     "fh": "Cổng",
+     "fn": "1,0 mm",
+     "color": "Xanh dương nhạt",
+     "hex": "#7CC3E8"
+    }
+   },
+   {
+    "front": "Dao lưỡi liềm MCU",
+    "back": "Đường hầm củng mạc",
+    "detail": "Cán màu vàng. Tạo đường hầm củng mạc, vạt củng mạc.",
+    "img": "img/dao/mcu-blade.webp",
+    "img2": "img/dao/mcu-knife.webp",
+    "recall": {
+     "nh": "Dao",
+     "nm": "lưỡi liềm MCU",
+     "fh": "Đường hầm",
+     "fn": "củng mạc",
+     "color": "Vàng",
+     "hex": "#F1C21B"
+    }
+   },
+   {
+    "front": "Dao rạch R MRS",
+    "back": "Mở rộng đặt IOL",
+    "detail": "Cán màu xanh dương. Mở rộng vết mổ để đặt thủy tinh thể nhân tạo.",
+    "img": "img/dao/mrs-blade.webp",
+    "img2": "img/dao/mrs-knife.webp",
+    "recall": {
+     "nh": "Dao",
+     "nm": "rạch R MRS",
+     "fh": "Mở rộng",
+     "fn": "đặt IOL",
+     "color": "Xanh dương",
+     "hex": "#2F7BC8"
+    }
+   },
+   {
+    "front": "Dao MVR, MPK",
+    "back": "Cổng củng mạc",
+    "detail": "Cán màu xanh lá. Tạo cổng bên, cổng củng mạc.",
+    "img": "img/dao/mvr-blade.webp",
+    "img2": "img/dao/mvr-knife.webp",
+    "recall": {
+     "nh": "Dao",
+     "nm": "MVR, MPK",
+     "fh": "Cổng",
+     "fn": "củng mạc",
+     "color": "Xanh lá",
+     "hex": "#27B06E"
+    }
+   },
+   {
+    "front": "Dao golf MGL",
+    "back": "Vạt củng mạc, mộng thịt",
+    "detail": "Cán màu nâu. Tạo vạt củng mạc, cắt mộng thịt.",
+    "img": "img/dao/mgl-blade.webp",
+    "img2": "img/dao/mgl-knife.webp",
+    "recall": {
+     "nh": "Dao",
+     "nm": "golf MGL",
+     "fh": "Vạt",
+     "fn": "củng mạc, mộng thịt",
+     "color": "Nâu",
+     "hex": "#A86A3D"
+    }
+   },
+   {
+    "front": "Dao LRI, tạo rãnh",
+    "back": "Độ sâu cố định",
+    "detail": "Cán màu trắng. Rạch thư giãn vùng rìa giác mạc (LRI).",
+    "img": "img/dao/mlr-blade.webp",
+    "img2": "img/dao/mlr-knife.webp",
+    "recall": {
+     "nh": "Dao",
+     "nm": "LRI, tạo rãnh",
+     "fh": "Độ sâu",
+     "fn": "cố định",
+     "color": "Trắng",
+     "hex": "#E8ECF0"
+    }
+   }
+  ],
+  "tf": "{front}: {back}"
+ },
+ {
   "id": "dao-bienthe",
   "title": "Biến thể dao",
   "group": "Dao nhãn khoa",
@@ -5313,6 +5444,17 @@ window.MANI_PATH = [
      "match",
      "tf"
     ]
+   },
+   {
+    "id": "dao-nho",
+    "title": "Nhớ dao: hình, tên, màu, chức năng",
+    "decks": [
+     "dao-nho"
+    ],
+    "types": [
+     "recall"
+    ],
+    "n": 8
    },
    {
     "id": "dao-3",

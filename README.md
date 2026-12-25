@@ -56,3 +56,8 @@ Trang sẽ có ở `https://thang22p.github.io/ManiSale/`.
 - **Tab Tra cứu** (`tra-cuu.js`, dữ liệu `data/lookup.js`): tìm mọi loại mã, line up dao, sản phẩm theo ca mổ, bảng 187 mã chỉ (lọc cỡ, loại chỉ, đầu kim, ứng dụng), giải mã kim, kìm vi phẫu và móc mở vùng bè, công nghệ MANI, 6 loại chỉ, thuật ngữ.
 - **Hồ sơ cá nhân:** tên, ảnh đại diện, vai trò (đổi thứ tự chặng ưu tiên), khu vực, mục tiêu, giờ nhắc học (có tệp lịch .ics).
 - **Đăng nhập email + đồng bộ** qua Google Apps Script và Google Sheet: xem [DANG-NHAP.md](DANG-NHAP.md). Máy chủ: `apps-script/Code.gs`, cấu hình: `config.js`.
+
+## Bài "Nhớ dao" (12/2026)
+- Theo slide "Dao phẫu thuật nhãn khoa": 8 dòng dao. Hiện ảnh lưỡi dao (không lộ màu cán) → chọn màu cán, gõ tên dao ("Dao" gợi ý sẵn), gõ chức năng chính (phần đầu gợi ý sẵn, ví dụ "Đường rạch" → "chính Phaco").
+- Chấm: bỏ dấu, bỏ dấu câu, sai 1 chữ vẫn đúng; mã dao phải đúng. Bài nằm sau "Màu cán & ứng dụng" trong chặng Dao, và ở Ôn tập ▸ Nhớ 8 dòng dao.
+- Dữ liệu: bảng `RECALL` trong `tools/build_data.py`.

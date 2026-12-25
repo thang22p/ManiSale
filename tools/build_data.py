@@ -82,6 +82,28 @@ deck("dao-mau", "Màu cán dao", "Dao nhãn khoa",
       for f in dao["families"]],
      "{front} có màu cán gì?", None, tf="{front}: {back}")
 
+# 3b. Nhớ dao (theo slide "Dao phẫu thuật nhãn khoa: chín dòng dao, nhận biết bằng màu cán"):
+#     nhìn lưỡi dao → chọn màu cán, gõ tên dao, gõ chức năng chính; phần đầu mỗi ô đã gợi ý sẵn
+FAM = {f["id"]: f for f in dao["families"]}
+RECALL = [  # (nhóm, ảnh lưỡi, ảnh dao, gợi ý tên, phần cần gõ, gợi ý chức năng, phần cần gõ)
+    ("msl", "msl-blade", "msl-knife", "Dao", "rạch MSL", "Đường rạch", "chính Phaco"),
+    ("mst", "mst-blade", "mst-knife", "Dao", "thẳng MST", "Rãnh", "củng mạc, cổng bên"),
+    ("msp", "msp-blade", "msp-knife", "Dao", "tạo cổng bên MSP", "Cổng", "1,0 mm"),
+    ("mcu", "mcu-blade", "mcu-knife", "Dao", "lưỡi liềm MCU", "Đường hầm", "củng mạc"),
+    ("mrs", "mrs-blade", "mrs-knife", "Dao", "rạch R MRS", "Mở rộng", "đặt IOL"),
+    ("mvr", "mvr-blade", "mvr-knife", "Dao", "MVR, MPK", "Cổng", "củng mạc"),
+    ("mgl", "mgl-blade", "mgl-knife", "Dao", "golf MGL", "Vạt", "củng mạc, mộng thịt"),
+    ("mlr", "mlr-blade", "mlr-knife", "Dao", "LRI, tạo rãnh", "Độ sâu", "cố định"),
+]
+deck("dao-nho", "Nhớ dao: hình, tên, màu, chức năng", "Dao nhãn khoa",
+     "Nhìn lưỡi dao, nhớ màu cán, tên dao và chức năng chính.",
+     [{"front": f"{nh} {nm}", "back": f"{fh} {fn}",
+       "detail": f"Cán màu {FAM[fid]['colorName'].lower()}. {FAM[fid]['app']}.",
+       "img": img("dao", bl) or img("dao", FAM[fid]["img"]), "img2": img("dao", kn) or img("dao", FAM[fid]["img"]),
+       "recall": {"nh": nh, "nm": nm, "fh": fh, "fn": fn, "color": FAM[fid]["colorName"], "hex": FAM[fid]["color"]}}
+      for fid, bl, kn, nh, nm, fh, fn in RECALL],
+     "{front} dùng để làm gì?", "Dao nào dùng cho: {back}?", tf="{front}: {back}")
+
 # 4. Biến thể dao (SH, SK, AB...)
 cards = []
 for f in dao["families"]:
@@ -583,6 +605,7 @@ path = [
      "cover": img("dao", "family"),
      "lessons": [L("dao-1", "Mã nhóm dao", ["dao-ma"], ["pic", "mcq", "choosepic", "type", "tf"]),
                  L("dao-2", "Màu cán & ứng dụng", ["dao-mau", "dao-ungdung"], ["mcq", "match", "tf"]),
+                 dict(L("dao-nho", "Nhớ dao: hình, tên, màu, chức năng", ["dao-nho"], ["recall"]), n=8),
                  L("dao-3", "Biến thể dao", ["dao-bienthe"], ["mcq", "type", "tf"]),
                  L("dao-4", "Dao trong ca mổ", ["dao-buoc"], ["mcq", "order"], seq=["phaco"]),
                  L("dao-5", "Công nghệ dao", ["cn-dao", "cn-kim-nam"], ["pic", "mcq", "match", "tf"]),

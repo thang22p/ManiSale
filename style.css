@@ -441,3 +441,24 @@ body.gated .tabs, body.gated .stats, body.gated .bottom-nav { display: none !imp
 .gate .login-msg { text-align: left; }
 .gate-card > * { min-width: 0; }
 .gate-card .hint, .gate-card .fld { text-align: left; }
+
+/* ===== Bài Nhớ dao ===== */
+.rc-img { background: #fff; border: 2px solid var(--line, #E3E9EF); border-radius: 18px; padding: 14px; display: flex; align-items: center; justify-content: center; min-height: 96px; margin-bottom: 10px; }
+.rc-img img { max-width: 100%; max-height: 100px; object-fit: contain; }
+.rc-part { margin-bottom: 12px; }
+.rc-lab { display: block; font-size: 13px; font-weight: 800; color: #6B7C8D; margin-bottom: 6px; }
+.rc-colors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.rc-sw { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; border: 2px solid #E3E9EF; border-radius: 12px; padding: 7px 2px; font: inherit; font-size: 11.5px; font-weight: 700; color: #44566A; cursor: pointer; line-height: 1.2; }
+.rc-sw i { width: 26px; height: 26px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.rc-sw.sel { border-color: #2F78B7; background: #EEF5FB; }
+.rc-sw.right { border-color: #2E9E5B; background: #E8F7EE; }
+.rc-sw.wrong { border-color: #D9534F; background: #FDECEC; }
+.fill { display: flex; align-items: center; background: #fff; border: 2px solid #D5DEE7; border-radius: 14px; overflow: hidden; }
+.fill:focus-within { border-color: #2F78B7; }
+.fill-pre { flex: none; padding: 0 4px 0 12px; font-weight: 800; color: #2C4A5E; font-size: 16.5px; white-space: nowrap; }
+.fill input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 16.5px; padding: 12px 12px 12px 2px; background: transparent; color: #2F78B7; font-weight: 700; }
+.fill.right { border-color: #2E9E5B; background: #E8F7EE; }
+.fill.wrong { border-color: #D9534F; background: #FDECEC; }
+.rc-ans { display: flex; gap: 10px; align-items: center; }
+.rc-ans img { width: 120px; max-height: 60px; object-fit: contain; background: #fff; border-radius: 8px; flex: none; }
+.rc-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 6px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }

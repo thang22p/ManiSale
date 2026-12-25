@@ -281,7 +281,7 @@
   /* ================= Tạo bài tập ================= */
   var TYPE_NAME = {
     mcq: ['Chọn đáp án', 'book'], pic: ['Nhìn hình đoán', 'image'], choosepic: ['Chọn hình đúng', 'grid'],
-    match: ['Ghép cặp', 'link'], tf: ['Đúng hay sai?', 'tf'], type: ['Gõ mã', 'key'], order: ['Sắp xếp', 'order'], diagram: ['Chạm vào hình', 'target']
+    match: ['Ghép cặp', 'link'], tf: ['Đúng hay sai?', 'tf'], type: ['Gõ mã', 'key'], recall: ['Nhớ dao', 'key'], order: ['Sắp xếp', 'order'], diagram: ['Chạm vào hình', 'target']
   };
   function cardsOf(lesson, deck) {
     var c = deck.cards;
@@ -317,6 +317,13 @@
     var ex = { type: type, deck: deck, card: card, lesson: lesson };
     var pool = lesson ? cardsOf(lesson, deck) : deck.cards;
     if (pool.length < 4) pool = deck.cards;
+    if (type === 'recall') {
+      var seenC = {};
+      ex.text = 'Đây là dao gì? Màu cán, tên và chức năng chính?';
+      ex.colors = shuffle(deck.cards.filter(function (c) { if (!c.recall || seenC[c.recall.color]) return false; seenC[c.recall.color] = 1; return true; })
+        .map(function (c) { return { name: c.recall.color, hex: c.recall.hex }; }));
+      return ex;
+    }
     if (type === 'mcq') {
       var backs = {}, fronts = {};
       deck.cards.forEach(function (c) { backs[c.back] = (backs[c.back] || 0) + 1; fronts[c.front] = (fronts[c.front] || 0) + 1; });
@@ -381,6 +388,7 @@
     if (type === 'mcq' || type === 'tf') return true;
     if (type === 'pic' || type === 'choosepic') return !!(deck.pic && card.img);
     if (type === 'type') return !!deck.code;
+    if (type === 'recall') return !!card.recall;
     if (type === 'diagram') return !!(lesson && lesson.diagram && card.part);
     if (type === 'match') return !!matchable(cardsOf(lesson, deck)) && card.front.length <= 48 && card.back.length <= 48 && !card.wrong;
     return false;
@@ -388,7 +396,7 @@
 
   function buildLesson(lesson, opts) {
     opts = opts || {};
-    var n = opts.n || 9;
+    var n = opts.n || lesson.n || 9;
     var q = [], entries = [], used = {};
     lesson.decks.forEach(function (id) {
       var d = BY_ID[id];
@@ -429,7 +437,7 @@
     }
     return null;
   }
-  function unlocked(l) { return l.index === 0 || (store.stars[l.chapter.lessons[l.index - 1].id] || 0) > 0; }
+  function unlocked(l) { return l.index === 0 || !!store.stars[l.id] || (store.stars[l.chapter.lessons[l.index - 1].id] || 0) > 0; }
   function starsHTML(n, size) {
     var s = '';
     for (var i = 1; i <= 3; i++) s += '<span class="st' + (i <= n ? ' on' : '') + '">' + icon('star', size || 14) + '</span>';
@@ -586,6 +594,27 @@
       inp.addEventListener('input', function () { sel = inp.value; setCheckable(inp.value.trim().length > 0); });
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && inp.value.trim()) { e.preventDefault(); check(); } });
       setTimeout(function () { inp.focus(); }, 60);
+    } else if (ex.type === 'recall') {
+      var R = ex.card.recall, ans = { color: null };
+      h += '<div class="rc-img"><img src="' + esc(ex.card.img) + '" alt="Lưỡi dao"></div>' +
+        '<div class="rc-part"><span class="rc-lab">1. Màu cán</span><div class="rc-colors">' +
+        ex.colors.map(function (c, i) { return '<button class="rc-sw" data-c="' + i + '" style="--sw:' + c.hex + '"><i></i><span>' + esc(c.name) + '</span></button>'; }).join('') + '</div></div>' +
+        '<div class="rc-part"><span class="rc-lab">2. Tên dao</span><label class="fill"><span class="fill-pre">' + esc(R.nh) + '</span><input id="rc-name" autocomplete="off" spellcheck="false" placeholder="…"></label></div>' +
+        '<div class="rc-part"><span class="rc-lab">3. Chức năng chính</span><label class="fill"><span class="fill-pre">' + esc(R.fh) + '</span><input id="rc-fn" autocomplete="off" spellcheck="false" placeholder="…"></label></div>' +
+        '<p class="hint">Gõ không dấu cũng được; mã dao (MSL, MST…) phải đúng.</p>';
+      render(lessonFrame(h, ex));
+      var nIn = document.getElementById('rc-name'), fIn = document.getElementById('rc-fn');
+      var upd = function () { sel = { color: ans.color, name: nIn.value, fn: fIn.value }; setCheckable(!!ans.color && nIn.value.trim() && fIn.value.trim()); };
+      app.querySelectorAll('.rc-sw').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.disabled) return;
+          app.querySelectorAll('.rc-sw').forEach(function (x) { x.classList.remove('sel'); });
+          b.classList.add('sel'); ans.color = ex.colors[+b.getAttribute('data-c')].name; sfx.tap(); upd();
+        });
+      });
+      [nIn, fIn].forEach(function (x) { x.addEventListener('input', upd); });
+      nIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); fIn.focus(); } });
+      fIn.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !document.getElementById('check').disabled) { e.preventDefault(); check(); } });
     } else if (ex.type === 'match') {
       h += '<div class="match"><div class="col">';
       ex.left.forEach(function (x) { h += '<button class="mt" data-side="l" data-i="' + x.i + '">' + esc(x.t) + '</button>'; });
@@ -650,8 +679,42 @@
     bindFrame();
   }
 
+  /* Chấm bài Nhớ dao: bỏ dấu, bỏ dấu câu; sai 1 chữ vẫn tính đúng, nhưng mã dao phải đúng */
+  function rcFold(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/(\d)[,.]0\b/g, '$1').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function lev(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) d[i] = [i];
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[m][n];
+  }
+  function rcMatch(input, hint, expect, minRatio) {
+    var a = rcFold(input), h = rcFold(hint), e = rcFold(expect);
+    if (a.indexOf(h + ' ') === 0) a = a.slice(h.length + 1);       // gõ lại cả phần gợi ý cũng được
+    var codes = (expect.match(/\b[A-Z]{2,}\b/g) || []).map(function (c) { return c.toLowerCase(); });
+    var toks = a.split(' ');
+    if (codes.some(function (c) { return toks.indexOf(c) < 0; })) return false;
+    var A = toks.slice().sort().join(''), E = e.split(' ').sort().join('');
+    var x = a.replace(/ /g, ''), y = e.replace(/ /g, '');
+    if (!x) return false;
+    var r1 = 1 - lev(x, y) / Math.max(x.length, y.length), r2 = 1 - lev(A, E) / Math.max(A.length, E.length);
+    return Math.max(r1, r2) >= minRatio;
+  }
   function check() {
     var ex = L.queue[L.i], ok = false, extra = '';
+    if (ex.type === 'recall') {
+      var R = ex.card.recall;
+      var okC = sel.color === R.color, okN = rcMatch(sel.name, R.nh, R.nm, 0.8), okF = rcMatch(sel.fn, R.fh, R.fn, 0.75);
+      ok = okC && okN && okF;
+      app.querySelectorAll('.rc-sw').forEach(function (b, k) {
+        b.disabled = true;
+        if (ex.colors[k].name === R.color) b.classList.add('right'); else if (ex.colors[k].name === sel.color) b.classList.add('wrong');
+      });
+      [['rc-name', okN], ['rc-fn', okF]].forEach(function (x) { var el = document.getElementById(x[0]); el.disabled = true; el.parentNode.classList.add(x[1] ? 'right' : 'wrong'); });
+      ex.parts = [okC, okN, okF];
+      if (!ok) extra = 'Sai: ' + [okC ? '' : 'màu cán', okN ? '' : 'tên dao', okF ? '' : 'chức năng'].filter(Boolean).join(', ') + '.';
+      return finishEx(ok, extra);
+    }
     if (ex.type === 'type') {
       ok = ex.accept.indexOf(norm(sel || '')) >= 0;
     } else if (ex.type === 'order') {
@@ -716,12 +779,14 @@
     if (ex.type === 'order') detail = ex.items.map(function (x, k) { return '<b>' + (k + 1) + '.</b> ' + esc(x.t) + (x.d ? ' <span class="muted">(' + esc(x.d) + ')</span>' : ''); }).join('<br>');
     else if (ex.type === 'diagram') { var p = EYE_BY[ex.part]; detail = p ? '<b>' + esc(p.vi) + '</b> (' + esc(p.en) + '): ' + esc(p.d) : ''; }
     else if (ex.type === 'match') detail = ex.pairs.map(function (c) { return '<b>' + esc(c.front) + '</b>: ' + esc(c.back); }).join('<br>');
+    else if (ex.type === 'recall') detail = '<span class="rc-ans"><img src="' + esc(ex.card.img2 || ex.card.img) + '" alt=""><span><b>' + esc(ex.card.front) + '</b> · cán ' + esc(ex.card.recall.color.toLowerCase()) +
+      '<i class="rc-dot" style="background:' + ex.card.recall.hex + '"></i><br>' + esc(ex.card.back) + '</span></span>';
     else if (ex.card) detail = '<b>' + esc(ex.card.front) + '</b>: ' + esc(ex.card.back) + (ex.card.detail ? '. ' + esc(short(ex.card.detail, 260)) : '');
     var foot = document.getElementById('foot-bar');
     foot.className = 'ls-foot ' + (ok ? 'good' : 'bad');
     foot.innerHTML = '<div class="ls-foot-in"><div class="fb"><div class="fb-head">' + icon(ok ? 'check' : 'x', 22) + '<b>' + (ok ? rnd(PRAISE) : 'Chưa đúng') + '</b>' +
       (ok && L.combo >= 3 ? '<span class="fb-combo">' + icon('flame', 14) + ' ' + L.combo + ' câu liên tiếp</span>' : '') + '</div>' +
-      (!ok && ['match', 'order', 'diagram'].indexOf(ex.type) < 0 ? '<div class="fb-ans">Đáp án: ' + esc(answerText(ex)) + '</div>' : '') +
+      (!ok && ['match', 'order', 'diagram', 'recall'].indexOf(ex.type) < 0 ? '<div class="fb-ans">Đáp án: ' + esc(answerText(ex)) + '</div>' : '') +
       (extra ? '<div class="fb-ans">' + esc(extra) + '</div>' : '') +
       (detail ? '<div class="fb-detail">' + detail + '</div>' : '') +
       '</div><button class="btn big" id="next">Tiếp tục</button></div>';
@@ -812,6 +877,7 @@
       '<button class="rv-card" id="rv-weak"' + (weak.length ? '' : ' disabled') + ' style="--c:#D2556B">' + icon('retry', 30) +
       '<b>Ôn câu sai</b><span>' + (weak.length ? weak.length + ' thẻ cần ôn lại' : 'Chưa có câu sai nào') + '</span></button>' +
       '<button class="rv-card" id="rv-quick" style="--c:#2F78B7">' + icon('bolt', 30) + '<b>Luyện nhanh 10 câu</b><span>Trộn ngẫu nhiên mọi chủ đề</span></button>' +
+      '<a class="rv-card" href="#/nho-dao" style="--c:#E2353C">' + icon('key', 30) + '<b>Nhớ 8 dòng dao</b><span>Nhìn lưỡi dao: chọn màu cán, gõ tên và chức năng</span></a>' +
       '<a class="rv-card" href="#/so-do-mat" style="--c:#6A55CF">' + icon('eye', 30) + '<b>Sơ đồ nhãn cầu</b><span>Chạm từng cấu trúc để xem tên và chức năng</span></a>' +
       '</div><h2 class="sec">Thư viện flashcard</h2>';
     var groups = [];
@@ -1364,6 +1430,11 @@
     if (path[0] === 'on-tap') return review();
     if (path[0] === 'the' && path[1]) return studyStart(path[1]);
     if (path[0] === 'so-do-mat') return eyeExplorer();
+    if (path[0] === 'nho-dao' && BY_ID['dao-nho']) {
+      var chD = PATH.filter(function (c) { return c.id === 'dao'; })[0];
+      var nd = { id: null, title: 'Nhớ 8 dòng dao', chapter: chD, decks: ['dao-nho'], types: ['recall'], n: 8 };
+      return startLesson(nd, buildLesson(nd), { practice: true });
+    }
     if (path[0] === 'ho-so') return profile();
     if (path[0] === 'tra-cuu' && window.TraCuu) { setNav('tra-cuu'); return window.TraCuu.route(h.replace(/^tra-cuu\/?/, '')); }
     home();
