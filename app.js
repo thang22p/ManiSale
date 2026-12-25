@@ -604,7 +604,11 @@
         '<p class="hint">Gõ không dấu cũng được; mã dao (MSL, MST…) phải đúng.</p>';
       render(lessonFrame(h, ex));
       var nIn = document.getElementById('rc-name'), fIn = document.getElementById('rc-fn');
-      var upd = function () { sel = { color: ans.color, name: nIn.value, fn: fIn.value }; setCheckable(!!ans.color && nIn.value.trim() && fIn.value.trim()); };
+      var upd = function () {
+        sel = { color: ans.color, name: nIn.value, fn: fIn.value };
+        app.querySelectorAll('.rc-part.miss').forEach(function (x) { if ((x.querySelector('.rc-colors') && ans.color) || (x.querySelector('input') && x.querySelector('input').value.trim())) x.classList.remove('miss'); });
+        setCheckable(true);   // luôn bấm được; thiếu phần nào thì nhắc phần đó
+      };
       app.querySelectorAll('.rc-sw').forEach(function (b) {
         b.addEventListener('click', function () {
           if (b.disabled) return;
@@ -612,9 +616,10 @@
           b.classList.add('sel'); ans.color = ex.colors[+b.getAttribute('data-c')].name; sfx.tap(); upd();
         });
       });
-      [nIn, fIn].forEach(function (x) { x.addEventListener('input', upd); });
+      [nIn, fIn].forEach(function (x) { x.addEventListener('input', upd); x.addEventListener('compositionend', upd); x.addEventListener('keyup', upd); });
+      upd();
       nIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); fIn.focus(); } });
-      fIn.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !document.getElementById('check').disabled) { e.preventDefault(); check(); } });
+      fIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); check(); } });
     } else if (ex.type === 'match') {
       h += '<div class="match"><div class="col">';
       ex.left.forEach(function (x) { h += '<button class="mt" data-side="l" data-i="' + x.i + '">' + esc(x.t) + '</button>'; });
@@ -703,7 +708,16 @@
   function check() {
     var ex = L.queue[L.i], ok = false, extra = '';
     if (ex.type === 'recall') {
-      var R = ex.card.recall;
+      var R = ex.card.recall, miss = [];
+      if (!sel.color) miss.push(['.rc-colors', 'chọn màu cán']);
+      if (!String(sel.name || '').trim()) miss.push(['#rc-name', 'gõ tên dao']);
+      if (!String(sel.fn || '').trim()) miss.push(['#rc-fn', 'gõ chức năng chính']);
+      if (miss.length) {
+        miss.forEach(function (m) { var el = app.querySelector(m[0]); if (el) el.closest('.rc-part').classList.add('miss'); });
+        toast('Còn thiếu: ' + miss.map(function (m) { return m[1]; }).join(', '));
+        var first = app.querySelector(miss[0][0]); if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (first.focus && first.tagName === 'INPUT') first.focus(); }
+        sfx.tap(); return;
+      }
       var okC = sel.color === R.color, okN = rcMatch(sel.name, R.nh, R.nm, 0.8), okF = rcMatch(sel.fn, R.fh, R.fn, 0.75);
       ok = okC && okN && okF;
       app.querySelectorAll('.rc-sw').forEach(function (b, k) {
