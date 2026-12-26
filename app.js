@@ -1125,7 +1125,10 @@
     if (!store.goal && d.goal) store.goal = d.goal;
   }
   window.ManiApp = { api: function (action, body) { return api(action, body); }, auth: function () { return auth; },
-    logout: function (msg) { setAuth(null); if (msg) toast(msg); route(); } };
+    logout: function (msg) { setAuth(null); if (msg) toast(msg); route(); },
+    /* Cho tab Bán hàng dùng chung XP, chuỗi ngày, huy hiệu, âm thanh và pháo giấy */
+    xp: function (n) { if (!(n > 0)) return; addXP(n); checkBadges().forEach(function (b) { toast('Huy hiệu mới: ' + b.name); }); updateTop(); },
+    fx: { ok: function () { sfx.ok(); }, bad: function () { sfx.bad(); }, tap: function () { sfx.tap(); }, done: function () { sfx.done(); }, confetti: function () { confetti(); } } };
   function setAuth(a) {
     auth = a;
     try { if (a) localStorage.setItem(AUTH_KEY, JSON.stringify(a)); else localStorage.removeItem(AUTH_KEY); } catch (e) { /* bỏ qua */ }
