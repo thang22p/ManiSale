@@ -61,6 +61,102 @@
     return '<div class="kv bh-kv">' + P.map(function (x) { return x.k ? '<div><span>' + esc(x.k) + '</span>' + esc(cap(x.v)) + '</div>' : '<div class="full">' + esc(x.v) + '</div>'; }).join('') + '</div>';
   }
   function card(x, col) { return '<div class="bh-card" style="--c:' + (col || '#1F3864') + '"><div class="bh-card-h"><b>' + esc(x.t) + '</b></div>' + kv(x.c) + '</div>'; }
+
+  /* ---------- Kiểu dễ đọc: mỗi mục 1 dòng ý chính, chạm để mở ---------- */
+  function gist(x) {
+    var f = parse(x.c)[0]; if (!f) return '';
+    var v = f.v.replace(/^[•\-–]\s*/, '').replace(/^\d+\.\s*/, '');
+    return v.length > 92 ? v.slice(0, 90).replace(/[\s,;:]+\S*$/, '') + '…' : v;
+  }
+  function headLi(t) { var h = t.match(/^(.{2,48}?):\s+(.+)$/); return h ? '<b>' + esc(cap(h[1])) + ':</b> ' + esc(h[2]) : esc(cap(t)); }
+  function body3(c) {
+    var out = '', list = '', tag = '';
+    function flush() { if (list) { out += '<' + tag + ' class="ls-l">' + list + '</' + tag + '>'; list = ''; tag = ''; } }
+    parse(c).forEach(function (x) {
+      var b = !x.k && x.v.match(/^[•\-–]\s*(.+)$/), n = !x.k && x.v.match(/^\d+\.\s*(.+)$/);
+      if (b || n) { var t = b ? 'ul' : 'ol'; if (tag !== t) flush(); tag = t; list += '<li>' + headLi((b || n)[1]) + '</li>'; return; }
+      flush();
+      var v = x.k ? x.v : x.v, flow = v.split(/\s*▸\s*/);
+      var val = flow.length > 2 ? '<ol class="ls-flow">' + flow.map(function (st) { return '<li>' + esc(cap(st)) + '</li>'; }).join('') + '</ol>' : esc(cap(v));
+      out += x.k ? '<div class="ls-f"><small>' + esc(x.k) + '</small>' + val + '</div>' : '<p>' + val + '</p>';
+    });
+    flush(); return out;
+  }
+  function item3(x, col, i) {
+    return '<details class="ls" style="--c:' + col + '"><summary><span class="ls-bd">' + (i + 1) + '</span><span class="ls-t"><b>' + esc(x.t) + '</b><span>' + esc(gist(x)) + '</span></span><em aria-hidden="true"></em></summary><div class="ls-d">' + body3(x.c) + '</div></details>';
+  }
+  function list3(rows, col) {
+    var nn = /^Nhớ nhanh/i;
+    return rows.filter(function (x) { return nn.test(x.t); }).map(function (x) { return '<div class="ls-sum"><b>Nhớ nhanh</b>' + body3(x.c) + '</div>'; }).join('') +
+      rows.filter(function (x) { return !nn.test(x.t); }).map(function (x, i) { return item3(x, col, i); }).join('');
+  }
+
+  /* ---------- Bảng 4 ô: phân loại khách hàng A B C D (đọc từ dòng "Nhóm X · Tên", ô "Đặc điểm") ---------- */
+  var QCOL = { hl: '#FF7A1A', hh: '#23956A', ll: '#8796A5', lh: '#2F78B7' }, MX = null, RL = null;
+  function abcdOf(rows) {
+    var C = [];
+    rows.forEach(function (x) {
+      var m = String(x.t).match(/^Nhóm\s+([A-D])\s*·\s*(.+)$/); if (!m) return;
+      var d = field(x.c, 'Đặc điểm').toLowerCase(), p = d.match(/tiềm năng\s+(cao|thấp)/), q = d.match(/thị phần(?:\s+mani)?\s+(cao|thấp)/);
+      if (!p || !q) return;
+      var note = (m[2].match(/\(([^)]*)\)\s*$/) || [])[1] || '';
+      C.push({ x: x, k: m[1], name: m[2].replace(/\s*\([^)]*\)\s*$/, ''), note: note, key: (p[1] === 'cao' ? 'h' : 'l') + (q[1] === 'cao' ? 'h' : 'l') });
+    });
+    return C.length === 4 && 'hl hh ll lh'.split(' ').every(function (k) { return C.some(function (c) { return c.key === k; }); }) ? C : null;
+  }
+  function short(v, n) { v = cap(v || ''); if (v.length <= n) return v; var t = v.slice(0, n), i = Math.max(t.lastIndexOf(','), t.lastIndexOf(':')); return (i > 20 ? t.slice(0, i) : t.replace(/\s+\S*$/, '')) + '…'; }
+  function abcdHTML(C) {
+    MX = C;
+    var cell = function (key) {
+      var c = C.filter(function (z) { return z.key === key; })[0];
+      return '<button class="mx-c" data-q="' + key + '" style="--c:' + QCOL[key] + '"><b>' + c.k + '</b><i>' + esc(c.name) + '</i><span>' + esc(short(field(c.x.c, 'Cách làm'), 64)) + '</span>' +
+        (c.note ? '<em>' + esc(/cao nhất/i.test(c.note) ? 'Ưu tiên 1' : c.note) + '</em>' : '') + '</button>';
+    };
+    return '<p class="mx-lead">Hai câu hỏi: bệnh viện mổ nhiều không (tiềm năng)? MANI đang có bao nhiêu phần (thị phần)? Chạm một ô để xem cách làm.</p>' +
+      '<div class="mx"><div class="ax ay">Tiềm năng cao</div>' + cell('hl') + cell('hh') + '<div class="ax ay">Tiềm năng thấp</div>' + cell('ll') + cell('lh') +
+      '<div></div><div class="ax">Thị phần MANI thấp</div><div class="ax">Thị phần MANI cao</div></div><div class="mx-q"></div>';
+  }
+  function abcdSheet(c) {
+    openSheet('<div class="bh-stop-h"><span class="bh-nd flat mx-lt" style="--c:' + QCOL[c.key] + '">' + c.k + '</span><div><small>Nhóm ' + c.k + (c.note ? ' · ' + esc(c.note) : '') + '</small><b>' + esc(c.name) + '</b></div></div>' +
+      '<div class="ls-d ls-in">' + body3(c.x.c.replace(/^Đặc điểm:/m, 'Nhận ra:').replace(/^Cách làm:/m, 'Làm gì:')) + '</div>', QCOL[c.key]);
+  }
+  function abcdQuiz(el) {
+    if (!MX || !el) return;
+    var c = MX[Math.floor(Math.random() * 4)], P = { h: 'mổ nhiều', l: 'mổ ít' }, S = { h: 'MANI đã có phần lớn', l: 'MANI mới có phần nhỏ' };
+    el.innerHTML = '<p><b>Thử ngay:</b> bệnh viện ' + P[c.key[0]] + ', ' + S[c.key[1]] + '. Thuộc nhóm nào?</p><div class="bs">' +
+      ['A', 'B', 'C', 'D'].map(function (k) { return '<button data-a="' + k + '">' + k + '</button>'; }).join('') + '</div><div class="mx-r"></div>';
+    el.querySelectorAll('[data-a]').forEach(function (b) {
+      b.onclick = function () {
+        var ok = b.getAttribute('data-a') === c.k;
+        el.querySelectorAll('[data-a]').forEach(function (z) { z.disabled = true; if (z.getAttribute('data-a') === c.k) z.classList.add('ok'); });
+        if (!ok) b.classList.add('bad');
+        var f = window.ManiApp && window.ManiApp.fx; if (f) (ok ? f.ok : f.bad) && (ok ? f.ok() : f.bad());
+        el.querySelector('.mx-r').innerHTML = '<p class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Đúng. ' : 'Chưa đúng. ') + 'Nhóm ' + c.k + ' · ' + esc(c.name) + ': ' + esc(field(c.x.c, 'Cách làm')) + '</p><button class="btn ghost mx-n">Câu khác</button>';
+        el.querySelector('.mx-n').onclick = function () { abcdQuiz(el); };
+      };
+    });
+  }
+
+  /* ---------- Nhóm ra quyết định: 4 vai trò dạng ô (dòng "Người ... (English)") ---------- */
+  var RCOL = ['#E0483E', '#2F78B7', '#D9822B', '#23956A'];
+  function rolesOf(rows) { return rows.filter(function (x) { return /^Người\s.+\([A-Za-z ]+\)\s*$/.test(x.t); }); }
+  function rolesHTML(R) {
+    RL = R;
+    return '<div class="rl">' + R.map(function (x, i) {
+      var m = x.t.match(/^(.+?)\s*\(([^)]+)\)\s*$/), q = field(x.c, 'Câu họ hỏi');
+      return '<button class="rl-c" data-r="' + i + '" style="--c:' + RCOL[i % 4] + '"><small>' + esc(m[2]) + '</small><b>' + esc(m[1]) + '</b>' + (q ? '<span>' + esc(q) + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+  function bind3() {
+    app.querySelectorAll('.mx-c').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-q'); abcdSheet(MX.filter(function (c) { return c.key === k; })[0]); }; });
+    app.querySelectorAll('.mx-q').forEach(abcdQuiz);
+    app.querySelectorAll('.rl-c').forEach(function (b) {
+      b.onclick = function () {
+        var i = +b.getAttribute('data-r'), x = RL[i], m = x.t.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+        openSheet('<div class="bh-stop-h"><span class="bh-nd flat" style="--c:' + RCOL[i % 4] + '">' + ic('ppl') + '</span><div><small>' + esc(m[2]) + '</small><b>' + esc(m[1]) + '</b></div></div><div class="ls-d ls-in">' + body3(x.c) + '</div>', RCOL[i % 4]);
+      };
+    });
+  }
   function groupsOf(rows, strip) {
     var g = {}, order = [];
     rows.forEach(function (x) { var k = x.g || 'Khác'; if (!g[k]) { g[k] = []; order.push(k); } g[k].push(x); });
@@ -68,7 +164,8 @@
   }
   function details(groups, col) {
     return groups.map(function (G) {
-      return '<details class="bh-grp"><summary><b>' + esc(G.name) + '</b><em>' + G.rows.length + ' mục</em></summary>' + G.rows.map(function (x) { return card(x, col); }).join('') + '</details>';
+      var M = abcdOf(G.rows), rows = M ? G.rows.filter(function (x) { return !M.some(function (c) { return c.x === x; }); }) : G.rows;
+      return '<details class="bh-grp"><summary><b>' + esc(G.name) + '</b><em>' + G.rows.length + ' mục</em></summary><div class="ls-wrap">' + (M ? abcdHTML(M) : '') + list3(rows, col) + '</div></details>';
     }).join('');
   }
   function stepNum(g) { var m = String(g).match(/Bước (\d)/); return m ? +m[1] : 0; }
@@ -528,19 +625,22 @@
   function skillPage() {
     intPage('Kỹ năng bán', '#/ban-hang', function (r) {
       var R = rowsOf(r, /^Kỹ năng/);
-      return '<p class="lead">Dùng trong mọi bước: chuẩn bị, mở đầu, đặt câu hỏi, đọc tính cách, xử lý phản đối, chốt và sau bán.</p>' + (R.length ? details(groupsOf(R, /^Kỹ năng\s*·\s*/), '#6A55CF') : EMPTY);
-    });
+      return '<p class="lead">Dùng trong mọi bước: chuẩn bị, mở đầu, đặt câu hỏi, đọc tính cách, xử lý phản đối, chốt và sau bán. Chạm một mục để mở.</p>' + (R.length ? details(groupsOf(R, /^Kỹ năng\s*·\s*/), '#6A55CF') : EMPTY);
+    }, bind3);
   }
   function peoplePage() {
     intPage('Nhóm ra quyết định', '#/ban-hang', function (r) {
       var R = rowsOf(r, /^Nhóm ra quyết định/);
-      return '<p class="lead">Mỗi bệnh viện có nhiều người cùng quyết định. Một người có thể giữ nhiều vai. Ghi đủ trên CRM và chấm niềm tin, ảnh hưởng.</p>' + (R.map(function (x) { return card(x, '#23956A'); }).join('') || EMPTY);
-    });
+      var V = rolesOf(R), rest = R.filter(function (x) { return V.indexOf(x) < 0; });
+      if (!R.length) return EMPTY;
+      return '<p class="lead">Mỗi bệnh viện có nhiều người cùng quyết định. Một người có thể giữ nhiều vai. Chạm một vai trò để xem họ quan tâm gì và nên nói gì.</p>' +
+        (V.length ? rolesHTML(V) : '') + '<div class="ls-wrap">' + list3(rest, '#23956A') + '</div>';
+    }, bind3);
   }
   function planPage() {
     intPage('Hướng bán', '#/ban-hang', function (r) {
       var R = rowsOf(r, /^Hướng bán/);
-      return '<p class="lead">Chọn 2 hướng hợp địa bàn, lên danh sách khách hàng và cập nhật trên CRM.</p>' + (R.map(function (x) { return card(x, '#D9822B'); }).join('') || EMPTY);
+      return '<p class="lead">Chọn 2 hướng hợp địa bàn, lên danh sách khách hàng và cập nhật trên CRM. Chạm một hướng để xem cách làm.</p>' + (R.length ? '<div class="ls-wrap">' + list3(R, '#D9822B') + '</div>' : EMPTY);
     });
   }
 
@@ -684,7 +784,7 @@
       if (!G.length) return EMPTY;
       return '<p class="lead">' + esc(lead) + '</p>' + (extra ? extra(r) : '') + G.map(function (X, k) {
         return '<details class="bh-grp" id="bh-g' + k + '"' + (String(k) === g ? ' open' : '') + '><summary><b>' + esc(strip(X.name)) + '</b><em>' + X.rows.length + ' mục</em></summary>' +
-          X.rows.map(function (x) { return card(x, '#2C4A5E'); }).join('') + '</details>';
+          '<div class="ls-wrap">' + list3(X.rows, '#2C4A5E') + '</div></details>';
       }).join('');
     }, function () { var el = g !== '' && document.getElementById('bh-g' + g); if (el) el.scrollIntoView({ block: 'start' }); });
   }
