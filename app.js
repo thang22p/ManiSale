@@ -1450,6 +1450,7 @@
       return startLesson(nd, buildLesson(nd), { practice: true });
     }
     if (path[0] === 'ho-so') return profile();
+    if (path[0] === 'ban-hang' && window.BanHang) { setNav('ban-hang'); return window.BanHang.route(h.replace(/^ban-hang\/?/, '')); }
     if (path[0] === 'tra-cuu' && window.TraCuu) { setNav('tra-cuu'); return window.TraCuu.route(h.replace(/^tra-cuu\/?/, '')); }
     home();
   }

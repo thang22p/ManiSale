@@ -1,0 +1,50 @@
+/* Tab Bán hàng (bản xem trước) — dùng chung style.css và tra-cuu.css */
+.bh-hero { background: linear-gradient(135deg, #2C4A5E, #4C6E8A); }
+.bh-rule { display: flex; flex-direction: column; gap: 6px; background: rgba(255,255,255,.12); border-radius: 14px; padding: 10px 12px; font-size: 14px; }
+.bh-rule b { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; opacity: .85; }
+.bh-rule span::before { content: '✓'; font-weight: 900; color: var(--gold); margin-right: 8px; }
+
+.bh-lock { border-style: dashed; box-shadow: none; opacity: .8; }
+.bh-lock .t-img { background: #EEF2F6; color: #8796A5; }
+
+.bh-card { background: #fff; border: 2px solid var(--line); border-top: 6px solid var(--c); border-radius: 18px; padding: 14px; margin-bottom: 14px; }
+.bh-card-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.bh-card-h b { font-size: 17px; color: var(--navy); }
+.bh-line { background: var(--c); color: #fff; border-radius: 999px; padding: 4px 10px; font-size: 12.5px; font-weight: 800; }
+.bh-k { margin: 2px 0 6px; font-size: 13px; color: var(--muted); }
+.bh-say { font-size: 15.5px; line-height: 1.55; margin: 0 0 10px; }
+.bh-card .kick { margin-top: 12px; color: var(--steel); }
+.bh-ask { margin: 2px 0 0; font-style: italic; line-height: 1.5; background: #F5F8FB; border-radius: 12px; padding: 8px 10px; }
+.bh-note { margin: 10px 0 0; font-size: 13px; color: #9A5B12; background: #FFF4E5; border-radius: 10px; padding: 7px 10px; }
+.bh-k1 { display: inline-flex; width: 26px; height: 26px; border-radius: 8px; background: var(--c); color: #fff; align-items: center; justify-content: center; font-size: 15px; margin-right: 4px; }
+
+.bh-mx td, .bh-mx th { text-align: center; }
+.bh-mx td:first-child, .bh-mx th:first-child { text-align: left; }
+.bh-mx th, .bh-mx td { padding-left: 6px; padding-right: 6px; }
+.bh-mx { width: 100%; }
+.bh-mx td:first-child a { color: var(--navy); font-weight: 700; text-decoration: none; }
+.bh-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #D2556B; }
+.bh-steps { margin: 6px 0 8px; padding-left: 20px; line-height: 1.7; font-size: 14.5px; }
+
+.bh-filter { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
+.bh-filter button { flex: none; border: 2px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 13px; color: var(--muted); }
+.bh-filter button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.bh-who { display: inline-block; align-self: flex-start; font-size: 11.5px; font-weight: 800; color: var(--c); background: color-mix(in srgb, var(--c) 12%, #fff); border-radius: 999px; padding: 3px 9px; }
+.bh-sit { display: flex; flex-direction: column; gap: 4px; text-decoration: none; background: #fff; border: 2px solid var(--line); border-left: 7px solid var(--c); border-radius: 16px; padding: 11px 13px; margin-bottom: 10px; box-shadow: 0 3px 0 var(--line); }
+.bh-sit b { font-size: 15.5px; color: var(--navy); }
+.bh-sit span:last-child { font-size: 13.5px; color: var(--muted); font-style: italic; }
+
+.bh-detail h2 { margin: 8px 0 14px; font-size: 21px; color: var(--navy); }
+.bh-detail small, .bh-box small { display: block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; opacity: .75; font-style: normal; }
+.bh-bubble { border-radius: 18px; padding: 11px 14px; margin-bottom: 10px; line-height: 1.55; font-size: 15px; max-width: 92%; }
+.bh-bubble.them { background: #EEF2F6; border-bottom-left-radius: 4px; font-style: italic; }
+.bh-bubble.me { background: var(--navy); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
+.bh-box { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; line-height: 1.5; font-size: 14.5px; }
+.bh-box.bad { background: var(--bad-bg); border-color: #F6C9C4; }
+.bh-box.ok { background: var(--ok-bg); border-color: #BDE5CC; }
+
+.bh-prog { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 4px 0 16px; }
+.bh-prog i { display: block; height: 100%; background: var(--ok); border-radius: 999px; }
+.bh-q { font-size: 19px; line-height: 1.4; color: var(--navy); margin: 0 0 14px; }
+.bh-opts { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.bh-opts .opt { text-align: left; }
