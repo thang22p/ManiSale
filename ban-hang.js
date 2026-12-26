@@ -40,7 +40,7 @@
 
   /* ---------- Nội dung nội bộ: tải từ máy chủ theo quyền, chỉ giữ trong bộ nhớ (không lưu xuống máy) ---------- */
   var STEP_COL = ['#23956A', '#0E9AA7', '#2F78B7', '#6A55CF', '#D9822B', '#C2410C', '#E0483E'];
-  var TRAIN = /^(Quy trình 7 bước|Nhóm ra quyết định|Kỹ năng|Tình huống|Cơ hội|Hướng bán|Luyện tập)/;
+  var TRAIN = /^(Quy trình 7 bước|Nhóm ra quyết định|Kỹ năng|Tình huống|Cơ hội|Hướng bán|Luyện tập|Nhập vai|Nói như thật)/;
   var cache = null;
   function loadInt(me) {
     if (cache && cache.email === me.email && Date.now() - cache.at < 600000) return Promise.resolve(cache.r);
@@ -78,6 +78,73 @@
     });
   }
   function sits(r) { return rowsOf(r, /^Tình huống/).map(function (x, i) { x.i = i; x.n = stepNum(x.g); return x; }); }
+  function norm(s) { return String(s || '').toLowerCase().replace(/[“”"'.?!,:;()]/g, '').replace(/\s+/g, ' ').trim(); }
+  function tags(s) { return String(s || '').split(';').map(function (t) { return t.trim(); }).filter(Boolean); }
+
+  /* Tình huống theo sản phẩm: dòng "Sản phẩm: Dao" trong nội dung (nhiều nhóm cách nhau bằng dấu ;) */
+  var PROD = [['Dao', '#2F78B7'], ['Chỉ', '#23956A'], ['Kìm, móc, trocar', '#D9822B'], ['Chung', '#6A55CF']];
+  function prodOf(c) { return tags(field(c, 'Sản phẩm')); }
+  function prodSits(r, p) { return sits(r).filter(function (x) { var t = prodOf(x.c); return t.length && (!p || t.indexOf(p) >= 0); }); }
+
+  /* Nói như thật: nhóm "Nói như thật · …", tiêu đề trùng câu hỏi bác sĩ hoặc tên nhóm thông điệp */
+  function scripts(r) { var o = {}; rowsOf(r, /^Nói như thật/).forEach(function (x) { o[norm(x.t)] = x; }); return o; }
+  function sayHTML(x) {
+    var P = parse(x.c), g = function (k) { var f = P.filter(function (y) { return y.k === k; })[0]; return f ? f.v : ''; };
+    var ideas = P.filter(function (f) { return /^Ý\s*\d/.test(f.k); }), back = P.filter(function (f) { return f.k === 'Hỏi lại'; });
+    return '<div class="bh-script">' + (g('Khách nói') ? '<div class="bh-bubble them"><small>Bác sĩ</small>“' + esc(g('Khách nói')) + '”</div>' : '') +
+      (g('Mở lời') ? '<div class="bh-bubble me"><small>Bạn</small>' + esc(g('Mở lời')) + '</div>' : '') +
+      (ideas.length ? '<ol class="bh-ideas">' + ideas.map(function (f) { return '<li><b>' + esc(f.k.replace(/^Ý\s*\d+\s*·?\s*/, '') || f.k) + '</b>' + esc(f.v) + '</li>'; }).join('') + '</ol>' : '') +
+      (g('Chốt') ? '<div class="bh-bubble me"><small>Bạn chốt</small>' + esc(g('Chốt')) + '</div>' : '') +
+      (back.length ? '<p class="bh-sub">Bác sĩ có thể hỏi lại</p>' + back.map(function (b) {
+        var q = b.v.split('→');
+        return '<button class="bh-back"><span class="q">“' + esc(q[0].trim()) + '”</span><span class="a">' + esc((q[1] || '').trim()) + '</span><em>' + ic('eye', 14) + ' Tự nghĩ trước, chạm để xem cách đáp</em></button>';
+      }).join('') : '') + (g('Lưu ý') ? '<p class="bh-note">' + esc(g('Lưu ý')) + '</p>' : '') + '</div>';
+  }
+  function bindScript() {
+    Array.prototype.forEach.call(app.querySelectorAll('.bh-back, .bh-reveal'), function (b) { b.onclick = function (e) { e.preventDefault(); (b.classList.contains('bh-reveal') ? b.parentNode : b).classList.toggle('open'); fx('tap'); }; });
+  }
+  /* Trang công khai có thêm phần nội bộ khi đã được cấp quyền: vẽ ngay, tải nội bộ rồi vẽ lại một lần */
+  var intTried = '';
+  function intNow() { var A = window.ManiApp, me = A && A.auth(); return me && cache && cache.email === me.email && cache.r.ok ? cache.r : null; }
+  function withInt(redraw) {
+    var A = window.ManiApp, me = A && A.auth(), here = location.hash;
+    if (!me || intNow() || intTried === here) return;
+    intTried = here;
+    loadInt(me).then(function (r) { if (r.ok && location.hash === here) redraw(); }).catch(function () { /* không có mạng: giữ bản công khai */ });
+  }
+
+  /* Nhập vai: nhóm "Nhập vai · Tên". Dòng "Bối cảnh", "Lượt n", "Kết thúc". */
+  function fields(c) { var o = {}; parse(c).forEach(function (f) { if (f.k && !(f.k in o)) o[f.k] = f.v; }); return o; }
+  function roleplays(r) {
+    return groupsOf(rowsOf(r, /^Nhập vai/), /^Nhập vai\s*·\s*/).map(function (G, k) {
+      var ctx = {}, end = {}, turns = {}, order = [];
+      G.rows.forEach(function (x) {
+        var t = String(x.t).trim(), m = t.match(/^Lượt\s*(\d+)/);
+        if (/^Bối cảnh/.test(t)) ctx = fields(x.c);
+        else if (/^Kết thúc/.test(t)) end = fields(x.c);
+        else if (m) {
+          var F = fields(x.c), opts = [];
+          'ABCDE'.split('').forEach(function (L) {
+            if (!F['Chọn ' + L]) return;
+            opts.push({ L: L, say: F['Chọn ' + L], doc: F['Bác sĩ ' + L] || F['Khách ' + L] || '', why: F['Vì sao ' + L] || '', next: F['Tiếp ' + L] || '',
+              pt: parseInt(String(F['Điểm ' + L] || '0').replace(/[−–]/g, '-').replace(/[^\d-]/g, ''), 10) || 0 });
+          });
+          turns[+m[1]] = { n: +m[1], lab: t.replace(/^Lượt\s*\d+\s*·?\s*/, ''), nar: F['Tình huống'] || '', say: F['Khách nói'] || F['Bác sĩ nói'] || '', opts: opts };
+          order.push(+m[1]);
+        }
+      });
+      order = order.filter(function (n) { return turns[n].opts.length; }).sort(function (a, b) { return a - b; });
+      var max = order.reduce(function (sum, n) { return sum + Math.max(0, Math.max.apply(null, turns[n].opts.map(function (o) { return o.pt; }))); }, 0);
+      return { k: k, name: G.name, ctx: ctx, end: end, turns: turns, order: order, max: max, who: ctx['Gọi là'] || 'Bác sĩ',
+        step: +((String(ctx['Bước'] || '').match(/\d/) || [0])[0]), prods: tags(ctx['Sản phẩm']), sit: norm(ctx['Tình huống']) };
+    });
+  }
+  function rpLink(m) {
+    var best = (pstore().m || {})[hid('m|' + m.name)] || 0;
+    return '<a class="bh-rp" href="#/ban-hang/nhap-vai/' + m.k + '"><span class="bh-rp-i">' + ic('chat', 24) + '</span><span class="bh-rp-t"><b>' + esc(m.name) + '</b><small>' +
+      esc([m.ctx['Người gặp'] ? cap(m.ctx['Người gặp']) : '', m.order.length + ' lượt'].filter(Boolean).join(' · ')) + '</small></span><em class="bh-stars">' + stars(best) + '</em></a>';
+  }
+  function stars(n) { var h = ''; for (var i = 1; i <= 3; i++) h += '<i class="' + (i <= n ? 'on' : '') + '">★</i>'; return h; }
 
   /* Khung chung cho mọi trang nội bộ: kiểm tra đăng nhập, quyền, mạng; vẽ hình mờ email. */
   function intPage(title, href, body, after) {
@@ -228,10 +295,11 @@
     }).filter(function (q) { return q.o.length > 1; });
   }
   /* Câu hỏi dựng từ tình huống: đáp án đúng là "Nên nói" (hoặc Ghi nhận + Hỏi), sai là "Đừng" và câu của một tình huống khác. */
-  function sitQuestions(r, step) {
+  function sitQuestions(r, step, sp) {
     var SI = sits(r).filter(function (x) { return answerOf(x); }), out = [];
     SI.forEach(function (x, j) {
       if (step && x.n !== step) return;
+      if (sp && !prodOf(x.c).length) return;
       var right = answerOf(x), dont = field(x.c, 'Đừng'), why = field(x.c, 'Vì sao');
       var others = SI.filter(function (y) { return y.n !== x.n; }), y = others.length ? others[(j * 7 + 3) % others.length] : null;
       var o = [[right, true, why]];
@@ -242,7 +310,7 @@
     });
     return out;
   }
-  function practicePool(r, step) { return (step ? [] : quizRows(r)).concat(sitQuestions(r, step)); }
+  function practicePool(r, step, sp) { return (step || sp ? [] : quizRows(r)).concat(sitQuestions(r, step, sp)); }
 
   /* ---------- Trang chủ Bán hàng: thẻ luyện tập + con đường 5 chặng ---------- */
   var HS = { state: 'load' };
@@ -251,7 +319,8 @@
     var NB = noiboRows(r), TD = tenderRows(r);
     return { noibo: NB.length, nbG: grp(NB), thau: TD.length, tdG: grp(TD), steps: steps(r).length, sits: sits(r).length,
       s6: sits(r).filter(function (x) { return x.n === 6; }).length, skills: rowsOf(r, /^Kỹ năng/).length, people: rowsOf(r, /^Nhóm ra quyết định/).length,
-      plans: rowsOf(r, /^Hướng bán/).length, pool: practicePool(r).length };
+      plans: rowsOf(r, /^Hướng bán/).length, pool: practicePool(r).length, sp: prodSits(r).length, spq: sitQuestions(r, 0, true).length, rp: roleplays(r).length,
+      rpSp: roleplays(r).filter(function (m) { return m.prods.length; }).length };
   }
   function homeNodes() {
     var c = HS.c || {}, ok = HS.state === 'ok';
@@ -259,7 +328,7 @@
     var lock = HS.state === 'deny' || HS.state === 'out';
     return [
       { num: 1, title: 'Công ty và nội bộ', col: '#5A84A6', icon: 'build', lock: lock, sub: ok ? c.noibo + ' mục' : wait },
-      { num: 2, title: 'Sản phẩm', col: '#2F78B7', icon: 'box', sub: '3 phần' },
+      { num: 2, title: 'Sản phẩm', col: '#2F78B7', icon: 'box', sub: (ok && [c.sp && c.sp + ' tình huống', c.rpSp && c.rpSp + ' nhập vai'].filter(Boolean).join(' · ')) || FAQ.length + ' câu bác sĩ hỏi' },
       { num: 3, title: 'Cách bán', col: '#6A55CF', icon: 'flow', lock: lock, sub: ok ? c.steps + ' bước · ' + c.sits + ' tình huống' : wait },
       { num: 4, title: 'Thầu', col: '#C2410C', icon: 'doc', lock: lock, sub: ok ? c.thau + ' mục' : wait },
       { num: 5, title: 'Luyện tập', col: '#FF7A1A', icon: 'bolt', lock: lock, sub: ok ? c.pool + ' câu' : wait }
@@ -284,11 +353,14 @@
       desc = 'Quy định công ty, CRM, lộ trình thử việc, tình huống nội bộ.';
       items = ok ? c.nbG.map(function (g) { return { t: g.t, n: g.n + ' mục', href: '#/ban-hang/noi-bo?g=' + g.k }; }) : [{ t: 'Quy định và quy trình nội bộ' }];
     } else if (k === 1) {
-      desc = 'Bác sĩ hay hỏi gì, nói gì trong 30 giây, dùng sản phẩm nào cho ca mổ nào.';
-      items = [{ t: 'Bác sĩ hỏi gì', n: FAQ.length + ' câu', href: '#/ban-hang/bac-si-hoi' }, { t: 'Thông điệp 30 giây', n: '3 nhóm', href: '#/ban-hang/thong-diep' }, { t: 'Bán theo ca mổ', n: '7 ca mổ', href: '#/ban-hang/ca-mo' }];
+      desc = 'Học sản phẩm qua câu bác sĩ nói: nhập vai buổi gặp, tình huống theo sản phẩm, lời nói mẫu. Phần tra cứu ở cuối.';
+      items = [{ t: 'Nhập vai buổi gặp', n: (c.rpSp || 0) + ' bài', href: on('#/ban-hang/nhap-vai?sp=1'), h0: 1 }, { t: 'Tình huống theo sản phẩm', n: (c.sp || 0) + ' tình huống', href: on('#/ban-hang/san-pham'), h0: 1 },
+        { t: 'Luyện sản phẩm 10 câu', n: (c.spq || 0) + ' câu', href: on('#/ban-hang/luyen?sp=1'), h0: 1 },
+        { t: 'Bác sĩ hỏi gì', n: FAQ.length + ' câu', href: '#/ban-hang/bac-si-hoi' }, { t: 'Thông điệp 30 giây', n: '3 nhóm', href: '#/ban-hang/thong-diep' }, { t: 'Bán theo ca mổ', n: '7 ca mổ', href: '#/ban-hang/ca-mo' }];
+      if (!ok && HS.state !== 'load') note = '<div class="bh-box bad"><small>' + esc(homeNodes()[0].sub) + '</small>Phần nhập vai và tình huống cần quyền nội bộ. Phần Bác sĩ hỏi gì, Thông điệp, Ca mổ vẫn xem được.</div>';
     } else if (k === 2) {
       desc = 'Đi theo 7 bước bán hàng của MANI. Mỗi bước có cơ hội cần nhận ra và tình huống cần xử lý.';
-      items = [{ t: '7 bước bán hàng', n: (c.sits || 0) + ' tình huống', href: on('#/ban-hang/buoc') }, { t: 'Tất cả tình huống', n: '', href: on('#/ban-hang/tinh-huong') },
+      items = [{ t: '7 bước bán hàng', n: (c.sits || 0) + ' tình huống', href: on('#/ban-hang/buoc') }, { t: 'Nhập vai theo tình huống', n: (c.rp || 0) + ' bài', href: on('#/ban-hang/nhap-vai'), h0: 1 }, { t: 'Tất cả tình huống', n: '', href: on('#/ban-hang/tinh-huong') },
         { t: 'Kỹ năng bán', n: (c.skills || 0) + ' phần', href: on('#/ban-hang/ky-nang') }, { t: 'Nhóm ra quyết định', n: (c.people || 0) + ' phần', href: on('#/ban-hang/nguoi') },
         { t: 'Hướng bán', n: (c.plans || 0) + ' hướng', href: on('#/ban-hang/huong') }];
       note += '<div class="bh-rule2"><b>3 nguyên tắc</b><span>Hỏi ca mổ trước, giới thiệu sau</span><span>Xác minh trước khi trả lời, đúng thẩm quyền mới cam kết</span><span>Không chê đối thủ, cho dùng thử</span></div>';
@@ -298,10 +370,11 @@
         .concat([{ t: 'Tình huống thầu (bước 6)', n: c.s6 + ' tình huống', href: '#/ban-hang/buoc/6?x=th' }, { t: 'Luyện câu về thầu', n: '', href: '#/ban-hang/luyen?b=6' }]) : [{ t: 'Thầu và Tender Result' }, { t: 'Tra cứu thầu trên muasamcong' }];
     } else {
       var s = pstore();
-      desc = 'Chọn câu trả lời tốt nhất, lật thẻ nhớ, ôn lại câu đã sai. Mỗi lượt 10 câu, có điểm và XP.';
-      items = [{ t: 'Trắc nghiệm 10 câu', n: (c.pool || 0) + ' câu', href: on('#/ban-hang/luyen') }, { t: 'Thẻ nhớ tình huống', n: (c.sits || 0) + ' thẻ', href: on('#/ban-hang/the-nho') },
+      desc = 'Nhập vai buổi gặp, chọn câu trả lời tốt nhất, lật thẻ nhớ, ôn lại câu đã sai. Có điểm và XP.';
+      items = [{ t: 'Nhập vai buổi gặp', n: (c.rp || 0) + ' bài', href: on('#/ban-hang/nhap-vai'), h0: 1 }, { t: 'Trắc nghiệm 10 câu', n: (c.pool || 0) + ' câu', href: on('#/ban-hang/luyen') }, { t: 'Thẻ nhớ tình huống', n: (c.sits || 0) + ' thẻ', href: on('#/ban-hang/the-nho') },
         { t: 'Ôn câu sai', n: Object.keys(s.w).length + ' câu', href: on('#/ban-hang/on-sai') }];
     }
+    if (ok) items = items.filter(function (it) { return !(it.h0 && /^0 /.test(it.n)); }); /* mục mới chưa có nội dung trong Sheet thì ẩn */
     openSheet(sheetTop(N.lock ? 'lock' : N.icon, N.col, 'Chặng ' + N.num + ' / 5', N.title) + '<p class="bh-desc">' + esc(desc) + '</p>' + note + linkList(items), N.col);
   }
   function home() {
@@ -333,24 +406,32 @@
   function faqPage() {
     var G = D.FAQ_GROUPS || [];
     var col = {}; G.forEach(function (g) { col[g[0]] = g[2]; });
-    render(back('#/ban-hang', 'Bác sĩ hỏi gì') + '<p class="lead">Bấm vào câu hỏi để xem gợi ý trả lời. Trả lời ngắn, đúng tài liệu; chưa chắc thì hẹn xác nhận.</p>' +
+    var IR = intNow(), SC = IR ? scripts(IR) : null, nS = SC ? FAQ.filter(function (f) { return SC[norm(f.q)]; }).length : 0;
+    render(back('#/ban-hang', 'Bác sĩ hỏi gì') + '<p class="lead">Đọc câu hỏi, tự trả lời trong đầu, rồi mở để so. Chưa chắc thì hẹn xác nhận.' +
+      (nS ? ' Có ' + nS + ' câu kèm lời nói mẫu và câu bác sĩ hay hỏi lại (nhãn “Nói như thật”).' : '') + '</p>' +
       '<div class="bh-filter"><button data-g="" class="' + (fg ? '' : 'on') + '">Tất cả</button>' +
       G.map(function (g) { return '<button data-g="' + g[0] + '" class="' + (fg === g[0] ? 'on' : '') + '">' + esc(g[1]) + '</button>'; }).join('') + '</div>' +
       FAQ.filter(function (f) { return !fg || f.g === fg; }).map(function (f) {
-        return '<details class="bh-faq" style="--c:' + col[f.g] + '"><summary>' + esc(f.q) + '</summary><div class="bh-faq-a"><p>' + esc(f.a) + '</p>' +
-          (f.code ? '<p class="bh-code">' + esc(f.code) + '</p>' : '') + (f.tip ? '<p class="bh-note">' + esc(f.tip) + '</p>' : '') + '</div></details>';
+        var x = SC && SC[norm(f.q)], fact = '<p>' + esc(f.a) + '</p>' + (f.code ? '<p class="bh-code">' + esc(f.code) + '</p>' : '') + (f.tip ? '<p class="bh-note">' + esc(f.tip) + '</p>' : '');
+        return '<details class="bh-faq" style="--c:' + col[f.g] + '"><summary>' + esc(f.q) + (x ? '<i class="bh-tag">Nói như thật</i>' : '') + '</summary><div class="bh-faq-a">' +
+          (x ? sayHTML(x) + '<details class="bh-fact"><summary>Thông tin gốc từ tài liệu</summary>' + fact + '</details>'
+            : '<div class="bh-cover"><button class="bh-reveal">' + ic('eye', 16) + ' Tự trả lời trong đầu, rồi chạm để xem gợi ý</button><div class="bh-cv">' + fact + '</div></div>') + '</div></details>';
       }).join(''));
     app.querySelectorAll('[data-g]').forEach(function (b) { b.addEventListener('click', function () { fg = b.getAttribute('data-g'); faqPage(); }); });
+    bindScript(); withInt(faqPage);
   }
 
 
   function msgPage() {
+    var IR = intNow(), SC = IR ? scripts(IR) : null;
     render(back('#/ban-hang', 'Thông điệp sản phẩm') + MSG.map(function (m) {
       return '<div class="bh-card" style="--c:' + m.color + '"><div class="bh-card-h"><b>' + esc(m.name) + '</b><span class="bh-line">' + esc(m.line) + '</span></div>' +
         '<p class="bh-k">Nói với: <b>' + esc(m.who) + '</b></p><p class="bh-say">' + esc(m.say) + '</p>' +
         '<small class="kick">Bằng chứng</small><div class="pills">' + m.proof.map(function (p) { return '<span class="pill">' + esc(p) + '</span>'; }).join('') + '</div>' +
-        '<small class="kick">Câu hỏi mở đầu</small><p class="bh-ask">' + esc(m.ask) + '</p>' + (m.note ? '<p class="bh-note">' + esc(m.note) + '</p>' : '') + '</div>';
+        '<small class="kick">Câu hỏi mở đầu</small><p class="bh-ask">' + esc(m.ask) + '</p>' + (m.note ? '<p class="bh-note">' + esc(m.note) + '</p>' : '') +
+        (SC && SC[norm(m.name)] ? '<details class="bh-say30"><summary>' + ic('chat', 18) + ' Nói như thật trong 30 giây</summary>' + sayHTML(SC[norm(m.name)]) + '</details>' : '') + '</div>';
     }).join(''));
+    bindScript(); withInt(msgPage);
   }
 
   function casePage() {
@@ -413,12 +494,13 @@
       if (!s) return EMPTY;
       var col = STEP_COL[n - 1], CO = rowsOf(r, /^Cơ hội/).filter(function (y) { return stepNum(y.g) === n; }), SI = sits(r).filter(function (y) { return y.n === n; });
       var tab = function (k, t) { return '<a class="' + (x === k ? 'on' : '') + '" href="#/ban-hang/buoc/' + n + '?x=' + k + '">' + t + '</a>'; };
-      var P = parse(s.row.c), body;
-      if (x === 'co') body = CO.length ? CO.map(function (y) { return card(y, col); }).join('') : '<div class="empty-s">Chưa có.</div>';
+      var P = parse(s.row.c), body, RPS = roleplays(r).filter(function (m) { return m.step === n; });
+      if (x === 'nv') body = RPS.length ? '<p class="lead">Đóng vai một buổi gặp ở bước này: chọn câu nói, bác sĩ phản hồi theo lựa chọn của bạn.</p>' + RPS.map(rpLink).join('') : '<div class="empty-s">Chưa có bài nhập vai cho bước này.</div>';
+      else if (x === 'co') body = CO.length ? CO.map(function (y) { return card(y, col); }).join('') : '<div class="empty-s">Chưa có.</div>';
       else if (x === 'tq') body = '<div class="kv bh-kv">' + P.map(function (y) { return y.k ? '<div><span>' + esc(y.k) + '</span>' + esc(cap(y.v)) + '</div>' : '<div class="full">' + esc(y.v) + '</div>'; }).join('') + '</div>';
       else body = SI.map(sitLink).join('') || EMPTY;
       return '<div class="bh-detail" style="--c:' + col + '"><span class="bh-who" style="--c:' + col + '">Bước ' + n + ' / 7</span><h2>' + esc(s.name) + '</h2></div>' +
-        '<div class="bh-tabs" style="--c:' + col + '">' + tab('th', 'Tình huống (' + SI.length + ')') + tab('co', 'Cơ hội (' + CO.length + ')') + tab('tq', 'Tổng quan') + '</div>' + body +
+        '<div class="bh-tabs" style="--c:' + col + '">' + tab('th', 'Tình huống (' + SI.length + ')') + (RPS.length ? tab('nv', 'Nhập vai (' + RPS.length + ')') : '') + tab('co', 'Cơ hội (' + CO.length + ')') + tab('tq', 'Tổng quan') + '</div>' + body +
         '<div class="bh-nav">' + (n > 1 ? '<a class="btn ghost" href="#/ban-hang/buoc/' + (n - 1) + '?x=' + x + '">‹ Bước ' + (n - 1) + '</a>' : '<span></span>') +
         '<a class="btn" href="#/ban-hang/luyen?b=' + n + '">' + ic('bolt', 18) + ' Luyện bước ' + n + '</a>' +
         (n < S.length ? '<a class="btn ghost" href="#/ban-hang/buoc/' + (n + 1) + '?x=' + x + '">Bước ' + (n + 1) + ' ›</a>' : '<span></span>') + '</div>';
@@ -470,9 +552,10 @@
       var x = sits(r)[i]; if (!x) return EMPTY;
       var S = steps(r), s = S.filter(function (y) { return y.n === x.n; })[0], col = STEP_COL[(x.n || 1) - 1], P = parse(x.c);
       var say = P.filter(function (f) { return f.k === 'Khách nói' || f.k === 'Bối cảnh'; })[0];
-      var meta = P.filter(function (f) { return f.k === 'Người gặp' || f.k === 'Loại'; });
+      var meta = P.filter(function (f) { return f.k === 'Người gặp' || f.k === 'Loại' || f.k === 'Sản phẩm'; });
       var chain = P.filter(function (f) { return f !== say && meta.indexOf(f) < 0; });
       var same = sits(r).filter(function (y) { return y.n === x.n; }), nx = same[same.indexOf(x) + 1];
+      var rp = roleplays(r).filter(function (m) { return m.sit && m.sit === norm(x.t); })[0];
       return '<div class="bh-detail" style="--c:' + col + '"><a class="bh-who" style="--c:' + col + '" href="#/ban-hang/buoc/' + x.n + '">Bước ' + x.n + (s ? ' · ' + esc(s.name) : '') + '</a><h2>' + esc(x.t) + '</h2></div>' +
         (say ? '<div class="bh-bubble them"><small>' + esc(say.k) + '</small>' + (say.k === 'Khách nói' ? '“' + esc(say.v) + '”' : esc(say.v)) + '</div>' : '') +
         (meta.length ? '<div class="bh-meta">' + meta.map(function (m) { return '<span><small>' + esc(m.k) + '</small>' + esc(cap(m.v)) + '</span>'; }).join('') + '</div>' : '') +
@@ -483,6 +566,7 @@
             '<span class="bh-face front"><b>' + esc(f.k || 'Ghi chú') + '</b><span>' + ic('eye', 16) + ' Chạm để xem</span></span>' +
             '<span class="bh-face back"><b>' + esc(f.k || 'Ghi chú') + '</b><span class="t">' + esc(f.v) + '</span></span></span></button></div>';
         }).join('') + '</div>' +
+        (rp ? '<a class="bh-rp-cta" href="#/ban-hang/nhap-vai/' + rp.k + '">' + ic('chat', 22) + '<span><b>Nhập vai tình huống này</b><small>' + rp.order.length + ' lượt · bác sĩ phản hồi theo câu bạn chọn</small></span><em>›</em></a>' : '') +
         '<div class="bh-nav"><button class="btn ghost" id="bh-all">Xem hết</button>' +
         (nx ? '<a class="btn" href="#/ban-hang/tinh-huong/' + nx.i + '">Tình huống tiếp ›</a>' : '<a class="btn" href="#/ban-hang/luyen?b=' + x.n + '">' + ic('bolt', 18) + ' Luyện bước ' + x.n + '</a>') + '</div>';
     }, function () {
@@ -495,16 +579,16 @@
   /* ---------- Luyện tập: trắc nghiệm 10 câu, ôn câu sai ---------- */
   var PS = null;
   function box() { return document.getElementById('bh-pr'); }
-  function practice(mode, step) {
-    var title = mode === 'wrong' ? 'Ôn câu sai' : step ? 'Luyện bước ' + step : 'Luyện 10 câu';
-    intPage(title, '#/ban-hang', function () { return '<div id="bh-pr"></div>'; }, function (r) {
-      var st = pstore(), all = practicePool(r, step);
+  function practice(mode, step, sp) {
+    var title = mode === 'wrong' ? 'Ôn câu sai' : sp ? 'Luyện sản phẩm' : step ? 'Luyện bước ' + step : 'Luyện 10 câu';
+    intPage(title, sp ? '#/ban-hang/san-pham' : '#/ban-hang', function () { return '<div id="bh-pr"></div>'; }, function (r) {
+      var st = pstore(), all = practicePool(r, step, sp);
       var list = mode === 'wrong' ? all.filter(function (q) { return st.w[q.id]; }) : all;
       if (!list.length) {
         box().innerHTML = mode === 'wrong' ? '<div class="bh-box ok"><small>Tuyệt vời</small>Không còn câu nào cần ôn.</div><div class="quick"><a class="btn" href="#/ban-hang/luyen">Luyện 10 câu mới</a></div>' : EMPTY;
         return;
       }
-      PS = { mode: mode, step: step, i: 0, right: 0, list: shuffle(list.slice()).slice(0, 10).map(function (q) { return { id: q.id, chip: q.chip, col: q.col, q: q.q, say: q.say, o: shuffle(q.o.slice()) }; }) };
+      PS = { mode: mode, step: step, sp: sp, i: 0, right: 0, list: shuffle(list.slice()).slice(0, 10).map(function (q) { return { id: q.id, chip: q.chip, col: q.col, q: q.q, say: q.say, o: shuffle(q.o.slice()) }; }) };
       drawQ();
     });
   }
@@ -542,19 +626,19 @@
       '<div class="bh-resbtn"><button class="btn big" id="bh-again">' + ic('redo', 18) + ' Luyện 10 câu nữa</button>' +
       (nw ? '<a class="btn big ghost" href="#/ban-hang/on-sai">Ôn ' + nw + ' câu sai</a>' : '') +
       '<a class="btn big ghost" href="#/ban-hang">Về Bán hàng</a></div>';
-    var m = PS.mode, s = PS.step;
-    document.getElementById('bh-again').onclick = function () { practice(m === 'wrong' ? 'mix' : m, s); };
+    var m = PS.mode, s = PS.step, sp = PS.sp;
+    document.getElementById('bh-again').onclick = function () { practice(m === 'wrong' ? 'mix' : m, s, sp); };
     window.scrollTo(0, 0);
   }
 
   /* ---------- Thẻ nhớ tình huống: lật thẻ, tự chấm Nhớ / Chưa nhớ ---------- */
   var FS = null;
-  function flashcards(step) {
-    intPage('Thẻ nhớ tình huống', '#/ban-hang', function () { return '<div id="bh-pr"></div>'; }, function (r) {
-      var st = pstore(), SI = sits(r).filter(function (x) { return answerOf(x) && (!step || x.n === step); });
+  function flashcards(step, sp) {
+    intPage(sp ? 'Thẻ nhớ sản phẩm' : 'Thẻ nhớ tình huống', sp ? '#/ban-hang/san-pham' : '#/ban-hang', function () { return '<div id="bh-pr"></div>'; }, function (r) {
+      var st = pstore(), SI = sits(r).filter(function (x) { return answerOf(x) && (!step || x.n === step) && (!sp || prodOf(x.c).length); });
       if (!SI.length) { box().innerHTML = EMPTY; return; }
       SI = shuffle(SI.slice()).sort(function (a, b) { return (st.b[hid('s|' + a.t)] || 0) - (st.b[hid('s|' + b.t)] || 0); }).slice(0, 10);
-      FS = { list: SI, i: 0, ok: 0 };
+      FS = { list: SI, i: 0, ok: 0, step: step, sp: sp };
       drawCard();
     });
   }
@@ -588,7 +672,7 @@
     box().innerHTML = '<div class="bh-res"><div class="bh-score" style="--p:' + Math.round(100 * FS.ok / T) + '"><b>' + FS.ok + '/' + T + '</b><span>thẻ đã nhớ</span></div>' +
       '<h2>' + (FS.ok === T ? 'Nhớ hết rồi!' : 'Thẻ chưa nhớ sẽ quay lại sớm hơn') + '</h2><p class="bh-xp">+' + xp + ' XP</p></div>' +
       '<div class="bh-resbtn"><button class="btn big" id="bh-again">' + ic('redo', 18) + ' 10 thẻ nữa</button><a class="btn big ghost" href="#/ban-hang/luyen">Trắc nghiệm</a><a class="btn big ghost" href="#/ban-hang">Về Bán hàng</a></div>';
-    document.getElementById('bh-again').onclick = function () { flashcards(0); };
+    document.getElementById('bh-again').onclick = function () { flashcards(FS.step, FS.sp); };
     window.scrollTo(0, 0);
   }
 
@@ -613,8 +697,114 @@
     });
   }
 
+  /* ---------- Tình huống theo sản phẩm ---------- */
+  function prodPage() {
+    var p = qp('p');
+    intPage('Tình huống theo sản phẩm', '#/ban-hang', function (r) {
+      var all = prodSits(r), L = prodSits(r, p), nRp = roleplays(r).filter(function (m) { return m.prods.length; }).length;
+      return '<p class="lead">Câu bác sĩ hay nói về dao, chỉ, kìm, móc. Đọc lời khách, tự nghĩ cách đáp, rồi mở tình huống để so từng ô.</p>' +
+        '<div class="bh-btns three"><a class="bh-btn" style="--c:#6A55CF" href="#/ban-hang/nhap-vai?sp=1"><b>' + nRp + '</b><span>Nhập vai buổi gặp</span></a>' +
+        '<a class="bh-btn" style="--c:#FF7A1A" href="#/ban-hang/luyen?sp=1"><b>' + ic('bolt', 22) + '</b><span>Luyện 10 câu</span></a>' +
+        '<a class="bh-btn" style="--c:#0E9AA7" href="#/ban-hang/the-nho?sp=1"><b>' + ic('cards', 22) + '</b><span>Thẻ nhớ</span></a></div>' +
+        '<div class="bh-filter"><a href="#/ban-hang/san-pham" class="' + (p ? '' : 'on') + '">Tất cả · ' + all.length + '</a>' +
+        PROD.map(function (P) { var n = prodSits(r, P[0]).length; return n ? '<a href="#/ban-hang/san-pham?p=' + encodeURIComponent(P[0]) + '" class="' + (p === P[0] ? 'on' : '') + '">' + esc(P[0]) + ' · ' + n + '</a>' : ''; }).join('') + '</div>' +
+        (L.map(sitLink).join('') || '<div class="empty-s">Chưa có tình huống nào gắn sản phẩm. Quản lý thêm dòng “Sản phẩm: Dao” (hoặc Chỉ; Kìm, móc, trocar; Chung) vào tình huống trong sheet NoiBo.</div>');
+    });
+  }
+
+  /* ---------- Nhập vai: một buổi gặp xuyên suốt, bác sĩ phản hồi theo câu bạn chọn ---------- */
+  function rpList() {
+    var b = +qp('b') || 0, sp = qp('sp');
+    intPage('Nhập vai buổi gặp', sp ? '#/ban-hang/san-pham' : '#/ban-hang', function (r) {
+      var L = roleplays(r).filter(function (m) { return m.order.length && (!b || m.step === b) && (!sp || m.prods.length); });
+      return '<p class="lead">Bạn đóng vai sale trong một buổi gặp thật. Mỗi lượt chọn một câu nói, bác sĩ phản hồi theo câu bạn chọn. Giữ niềm tin của bác sĩ đến cuối buổi.</p>' +
+        (L.map(rpLink).join('') || EMPTY);
+    });
+  }
+  var RP = null;
+  function rpPlay(k) {
+    intPage('Nhập vai', '#/ban-hang/nhap-vai', function () { return '<div id="bh-pr"></div>'; }, function (r) {
+      var m = roleplays(r)[k];
+      if (!m || !m.order.length) { box().innerHTML = EMPTY; return; }
+      RP = { m: m, cur: 0, score: 0, log: [], picks: [], early: false };
+      rpIntro();
+    });
+  }
+  function rpIntro() {
+    var m = RP.m, c = m.ctx, keys = Object.keys(c).filter(function (k) { return ['Mục tiêu', 'Bước', 'Sản phẩm', 'Tình huống', 'Gọi là'].indexOf(k) < 0; });
+    box().innerHTML = '<div class="bh-rp-hero"><small>Nhập vai · ' + m.order.length + ' lượt</small><h2>' + esc(m.name) + '</h2>' +
+      '<div class="bh-rp-ctx">' + keys.map(function (k) { return '<div><small>' + esc(k) + '</small>' + esc(cap(c[k])) + '</div>'; }).join('') + '</div>' +
+      (c['Mục tiêu'] ? '<div class="bh-rp-goal"><small>Mục tiêu của bạn</small>' + esc(cap(c['Mục tiêu'])) + '</div>' : '') + '</div>' +
+      '<div class="bh-rp-how"><span>' + ic('chat', 18) + ' Mỗi lượt chọn 1 câu nói</span><span>' + ic('heart', 18) + ' Câu tốt tăng niềm tin, câu chưa tốt làm giảm</span><span>' + ic('x', 18) + ' Có câu làm buổi gặp kết thúc sớm</span></div>' +
+      '<div class="quick"><button class="btn big" id="bh-rp-go">Bắt đầu buổi gặp</button></div>';
+    document.getElementById('bh-rp-go').onclick = function () { fx('tap'); rpTurn(RP.m.order[0]); };
+    window.scrollTo(0, 0);
+  }
+  function rpTurn(n) {
+    var t = RP.m.turns[n]; RP.cur = n;
+    RP.log.push({ c: 'lab', t: 'Lượt ' + (RP.m.order.indexOf(n) + 1) + (t.lab ? ' · ' + t.lab : '') });
+    if (t.nar) RP.log.push({ c: 'nar', t: t.nar });
+    if (t.say) RP.log.push({ c: 'them', t: t.say, n: 1 });
+    RP.opts = shuffle(t.opts.slice());
+    drawRP();
+  }
+  function quote(t) { var a = String(t).match(/^\(([^)]*)\)\s*(.*)$/); return a ? '<i class="aside">' + esc(a[1]) + '</i>' + (a[2] ? '“' + esc(a[2]) + '”' : '') : '“' + esc(t) + '”'; }
+  function rpTrust() { return RP.m.max ? Math.max(0, Math.min(100, Math.round(100 * RP.score / RP.m.max))) : 0; }
+  function drawRP(after) {
+    var m = RP.m, idx = m.order.indexOf(RP.cur) + 1;
+    RP.log.forEach(function (l, i) { if (i < RP.seen) l.old = 1; });
+    box().innerHTML = '<div class="bh-rp-top"><span>Lượt ' + idx + ' / ' + m.order.length + '</span><div class="bh-trust"><small>' + ic('heart', 14) + ' Niềm tin của ' + esc(m.who.toLowerCase()) + '</small><i><b style="width:' + rpTrust() + '%"></b></i></div></div>' +
+      '<div class="bh-chat">' + RP.log.map(function (l) {
+        var cls = l.old ? ' old' : '';
+        if (l.c === 'lab') return '<div class="bh-lab' + cls + '"><span>' + esc(l.t) + '</span></div>';
+        if (l.c === 'nar') return '<div class="bh-nar' + cls + '">' + esc(l.t) + '</div>';
+        if (l.c === 'coach') return '<div class="bh-coach ' + l.k + cls + '"><small>' + esc(l.h) + '</small>' + esc(l.t) + '</div>';
+        return '<div class="bh-bubble ' + l.c + cls + '"><small>' + (l.c === 'me' ? 'Bạn' : esc(m.who)) + '</small>' + (l.c === 'them' ? quote(l.t) : esc(l.t)) + '</div>';
+      }).join('') + '</div>' + (after || ('<p class="bh-qp">' + (m.turns[RP.cur].say ? 'Bạn nói gì?' : 'Bạn làm gì?') + '</p><div class="bh-opts">' + RP.opts.map(function (o, i) { return '<button class="opt" data-i="' + i + '">' + esc(o.say) + '</button>'; }).join('') + '</div>'));
+    var from = box().querySelectorAll('.bh-chat > *')[RP.seen || 0];
+    RP.seen = RP.log.length;
+    if (from) window.scrollTo(0, Math.max(0, from.getBoundingClientRect().top + window.pageYOffset - 130));
+    if (after) { document.getElementById('bh-rp-nx').onclick = RP.go; return; }
+    Array.prototype.forEach.call(box().querySelectorAll('.opt'), function (b) { b.onclick = function () { rpPick(RP.opts[+b.getAttribute('data-i')]); }; });
+  }
+  function rpPick(o) {
+    var m = RP.m, t = m.turns[RP.cur], best = t.opts.slice().sort(function (a, b) { return b.pt - a.pt; })[0];
+    RP.score += o.pt; RP.picks.push({ n: RP.cur, say: t.say || t.nar, o: o, best: best });
+    RP.log.push({ c: 'me', t: o.say });
+    if (o.doc) RP.log.push({ c: 'them', t: o.doc });
+    RP.log.push({ c: 'coach', k: o.pt >= 2 ? 'ok' : o.pt >= 0 ? 'mid' : 'bad', h: (o.pt > 0 ? '+' : '') + o.pt + ' niềm tin' + (o === best ? ' · câu tốt nhất' : ''), t: o.why });
+    fx(o.pt >= 2 ? 'ok' : o.pt < 0 ? 'bad' : 'tap');
+    var pos = m.order.indexOf(RP.cur), nx = /kết thúc/i.test(o.next) ? -1 : ((o.next.match(/\d+/) || [])[0] ? +o.next.match(/\d+/)[0] : m.order[pos + 1]);
+    if (nx === -1 && pos < m.order.length - 1) RP.early = true;
+    var end = !(nx > 0 && m.turns[nx]);
+    RP.go = function () { fx('tap'); if (end) rpEnd(); else rpTurn(nx); };
+    drawRP('<div class="quick"><button class="btn big" id="bh-rp-nx">' + (end ? 'Xem kết quả buổi gặp' : 'Lượt tiếp ›') + '</button></div>');
+  }
+  function rpEnd() {
+    var m = RP.m, e = m.end, p = m.max ? RP.score / m.max : 0, lv = RP.early ? 0 : p >= 0.8 ? 3 : p >= 0.5 ? 2 : 1;
+    var head = RP.early ? 'Buổi gặp kết thúc sớm' : lv === 3 ? 'Thành công!' : lv === 2 ? 'Tạm được' : 'Chưa đạt mục tiêu';
+    var txt = RP.early ? (e['Dừng sớm'] || '') : lv === 3 ? e['Tốt'] : lv === 2 ? e['Khá'] : e['Chưa đạt'];
+    var st = pstore(), id = hid('m|' + m.name); st.m = st.m || {}; st.m[id] = Math.max(st.m[id] || 0, lv); st.n = (st.n || 0) + RP.picks.length; psave(st);
+    var xp = Math.max(0, RP.score) * 3 + (lv === 3 ? 10 : 0), A = window.ManiApp;
+    if (A && A.xp) A.xp(xp);
+    fx('done'); if (lv === 3) fx('confetti');
+    box().innerHTML = '<div class="bh-res"><div class="bh-bigstars">' + stars(lv) + '</div><h2>' + head + '</h2>' +
+      '<p class="bh-rp-sc">Niềm tin ' + Math.max(0, RP.score) + ' / ' + m.max + ' · <b class="bh-xp">+' + xp + ' XP</b></p></div>' +
+      (txt ? '<div class="bh-box ' + (lv === 3 ? 'ok' : 'bad') + '"><small>Kết quả</small>' + esc(txt) + '</div>' : '') +
+      '<p class="bh-sub">Xem lại từng lượt</p>' + RP.picks.map(function (k, i) {
+        var good = k.o === k.best;
+        return '<div class="bh-rev ' + (good ? 'ok' : k.o.pt >= 0 ? 'mid' : 'bad') + '"><small>Lượt ' + (i + 1) + (k.say ? ' · “' + esc(k.say) + '”' : '') + '</small>' +
+          '<p><b>Bạn nói:</b> ' + esc(k.o.say) + ' <em>' + (k.o.pt > 0 ? '+' : '') + k.o.pt + '</em></p>' +
+          (good ? '' : '<p class="best"><b>Nên nói:</b> ' + esc(k.best.say) + '</p><p class="why">' + esc(k.best.why) + '</p>') + '</div>';
+      }).join('') +
+      '<div class="bh-resbtn"><button class="btn big" id="bh-again">' + ic('redo', 18) + ' Nhập vai lại</button><a class="btn big ghost" href="#/ban-hang/nhap-vai">Bài nhập vai khác</a><a class="btn big ghost" href="#/ban-hang">Về Bán hàng</a></div>';
+    var k = m.k;
+    document.getElementById('bh-again').onclick = function () { rpPlay(k); };
+    window.scrollTo(0, 0);
+  }
+
   function route(h) {
-    closeSheet(); ROAD = null;
+    closeSheet(); ROAD = null; intTried = '';
     var path = h.split('?')[0].split('/');
     if (path[0] === 'thong-diep') return msgPage();
     if (path[0] === 'ca-mo') return casePage();
@@ -626,9 +816,12 @@
     if (path[0] === 'ky-nang') return skillPage();
     if (path[0] === 'nguoi') return peoplePage();
     if (path[0] === 'huong') return planPage();
-    if (path[0] === 'luyen') return practice('mix', +qp('b') || 0);
+    if (path[0] === 'luyen') return practice('mix', +qp('b') || 0, !!qp('sp'));
+    if (path[0] === 'san-pham') return prodPage();
+    if (path[0] === 'nhap-vai' && path[1]) return rpPlay(+path[1]);
+    if (path[0] === 'nhap-vai') return rpList();
     if (path[0] === 'on-sai') return practice('wrong', 0);
-    if (path[0] === 'the-nho') return flashcards(+qp('b') || 0);
+    if (path[0] === 'the-nho') return flashcards(+qp('b') || 0, !!qp('sp'));
     if (path[0] === 'noi-bo') return internalPage();
     if (path[0] === 'thau') return tenderPage();
     home();
