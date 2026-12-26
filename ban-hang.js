@@ -215,6 +215,7 @@
      Chặng của một lần gặp (chuẩn bị → sau buổi gặp): nhận ra từ tên lượt. */
   var STG = [['Chuẩn bị', /chuẩn bị/i], ['Mở đầu', /mở đầu/i], ['Khám phá', /khám phá/i], ['Trình bày', /trình bày/i], ['Xử lý phản đối', /phản đối|từ chối/i], ['Chốt', /chốt/i], ['Sau buổi gặp', /sau buổi|gặp lại/i]];
   function stageOf(lab) { for (var i = 0; i < STG.length; i++) if (STG[i][1].test(lab || '')) return i; return -1; }
+  var NB_G = 'Nội bộ';
   var GRP = ['Bác sĩ phẫu thuật', 'Trưởng khoa', 'Khoa Dược, Vật tư', 'Giám đốc', 'Điều dưỡng'];
   function srcT(t) { var m = String(t || '').match(/^([\s\S]*?)\s*\((Căn cứ:[^)]*)\)\s*$/); return m ? esc(m[1]) + '<span class="bh-src">' + esc(m[2]) + '</span>' : esc(t); }
   function fields(c) { var o = {}; parse(c).forEach(function (f) { if (f.k && !(f.k in o)) o[f.k] = f.v; }); return o; }
@@ -430,7 +431,7 @@
     return { noibo: NB.length, nbG: grp(NB), thau: TD.length, tdG: grp(TD), steps: steps(r).length, sits: sits(r).length,
       s6: sits(r).filter(function (x) { return x.n === 6; }).length, skills: rowsOf(r, /^Kỹ năng/).length, people: rowsOf(r, /^Nhóm ra quyết định/).length,
       plans: rowsOf(r, /^Hướng bán/).length, pool: practicePool(r).length, sp: prodSits(r).length, spq: sitQuestions(r, 0, true).length, rp: roleplays(r).length,
-      rpSp: roleplays(r).filter(function (m) { return m.prods.length; }).length };
+      rpSp: roleplays(r).filter(function (m) { return m.prods.length; }).length, rpNb: roleplays(r).filter(function (m) { return m.grp === NB_G && m.order.length; }).length };
   }
   function homeNodes() {
     var c = HS.c || {}, ok = HS.state === 'ok';
@@ -461,7 +462,7 @@
     var on = function (href) { return ok ? href : ''; }, items, desc;
     if (k === 0) {
       desc = 'Quy định công ty, CRM, lộ trình thử việc, tình huống nội bộ.';
-      items = ok ? c.nbG.map(function (g) { return { t: g.t, n: g.n + ' mục', href: '#/ban-hang/noi-bo?g=' + g.k }; }) : [{ t: 'Quy định và quy trình nội bộ' }];
+      items = ok ? (c.rpNb ? [{ t: 'Nhập vai tình huống nội bộ', n: c.rpNb + ' bài', href: '#/ban-hang/nhap-vai?n=' + encodeURIComponent(NB_G), h0: 1 }] : []).concat(c.nbG.map(function (g) { return { t: g.t, n: g.n + ' mục', href: '#/ban-hang/noi-bo?g=' + g.k }; })) : [{ t: 'Quy định và quy trình nội bộ' }];
     } else if (k === 1) {
       desc = 'Học sản phẩm qua câu bác sĩ nói: nhập vai buổi gặp, tình huống theo sản phẩm, lời nói mẫu. Phần tra cứu ở cuối.';
       items = [{ t: 'Nhập vai buổi gặp', n: (c.rpSp || 0) + ' bài', href: on('#/ban-hang/nhap-vai?sp=1'), h0: 1 }, { t: 'Tình huống theo sản phẩm', n: (c.sp || 0) + ' tình huống', href: on('#/ban-hang/san-pham'), h0: 1 },
@@ -790,18 +791,27 @@
   }
 
   /* ---------- Nội bộ và Thầu: các nhóm thu gọn, mở sẵn nhóm được chọn ---------- */
-  function groupPage(title, rowsFn, lead, extra) {
+  function groupPage(title, rowsFn, lead, extra, perGroup) {
     var g = qp('g');
     intPage(title, '#/ban-hang', function (r) {
       var G = groupsOf(rowsFn(r));
       if (!G.length) return EMPTY;
       return '<p class="lead">' + esc(lead) + '</p>' + (extra ? extra(r) : '') + G.map(function (X, k) {
         return '<details class="bh-grp" id="bh-g' + k + '"' + (String(k) === g ? ' open' : '') + '><summary><b>' + esc(strip(X.name)) + '</b><em>' + X.rows.length + ' mục</em></summary>' +
-          '<div class="ls-wrap">' + list3(X.rows, '#2C4A5E') + '</div></details>';
+          '<div class="ls-wrap">' + (perGroup ? perGroup(X, r) : '') + list3(X.rows, '#2C4A5E') + '</div></details>';
       }).join('');
     }, function () { var el = g !== '' && document.getElementById('bh-g' + g); if (el) el.scrollIntoView({ block: 'start' }); });
   }
-  function internalPage() { groupPage('Công ty và nội bộ', noiboRows, 'Chỉ dành cho người được quản lý cấp quyền. Không chụp màn hình, không chuyển tiếp.'); }
+  function nbRps(r) { return roleplays(r).filter(function (m) { return m.grp === NB_G && m.order.length; }); }
+  function internalPage() {
+    groupPage('Công ty và nội bộ', noiboRows, 'Chỉ dành cho người được quản lý cấp quyền. Không chụp màn hình, không chuyển tiếp.', function (r) {
+      var n = nbRps(r).length;
+      return n ? '<a class="bh-rp-cta" href="#/ban-hang/nhap-vai?n=' + encodeURIComponent(NB_G) + '">' + ic('chat', 22) + '<span><b>Nhập vai ' + n + ' tình huống nội bộ</b><small>Quản lý, RA, kế toán, kho, Product Team, NPP: chọn câu nói, xem hệ quả</small></span></a>' : '';
+    }, function (X, r) {
+      var no = (String(X.name).match(/^(\d+)\./) || [])[1], L = no === undefined ? [] : nbRps(r).filter(function (m) { return String(m.ctx['Phần'] || '').trim() === no; });
+      return L.length ? '<div class="bh-nb-rp"><small>Thử ngay</small>' + L.map(function (m) { return '<a href="#/ban-hang/nhap-vai/' + m.k + '">' + ic('chat', 16) + ' ' + esc(m.name) + '</a>'; }).join('') + '</div>' : '';
+    });
+  }
   function tenderPage() {
     groupPage('Thầu', tenderRows, 'Theo dõi gói thầu, đọc Tender Result, tra cứu trên muasamcong. Không chia sẻ dữ liệu thầu ra ngoài.', function (r) {
       var n6 = sits(r).filter(function (x) { return x.n === 6; }).length, r6 = roleplays(r).filter(function (m) { return m.step === 6 && m.order.length; }).length;
@@ -829,7 +839,7 @@
   /* ---------- Nhập vai: một buổi gặp xuyên suốt, bác sĩ phản hồi theo câu bạn chọn ---------- */
   function rpList() {
     var b = +qp('b') || 0, sp = qp('sp'), g = qp('n');
-    intPage('Nhập vai buổi gặp', sp ? '#/ban-hang/san-pham' : b === 6 ? '#/ban-hang/thau' : b ? '#/ban-hang/buoc/' + b : '#/ban-hang', function (r) {
+    intPage(g === NB_G ? 'Nhập vai nội bộ' : 'Nhập vai buổi gặp', g === NB_G ? '#/ban-hang/noi-bo' : sp ? '#/ban-hang/san-pham' : b === 6 ? '#/ban-hang/thau' : b ? '#/ban-hang/buoc/' + b : '#/ban-hang', function (r) {
       var A = roleplays(r).filter(function (m) { return m.order.length && (!b || m.step === b) && (!sp || m.prods.length); });
       var gs = GRP.filter(function (x) { return A.some(function (m) { return m.grp === x; }); });
       A.forEach(function (m) { if (m.grp && gs.indexOf(m.grp) < 0) gs.push(m.grp); });
@@ -837,7 +847,7 @@
       var body = gs.length > 1 && !g ? gs.concat(['']).map(function (x) {
         var M = L.filter(function (m) { return m.grp === x; }); return M.length ? (x ? '<p class="bh-sub">' + esc(x) + '</p>' : (gs.length ? '<p class="bh-sub">Khác</p>' : '')) + M.map(rpLink).join('') : '';
       }).join('') : L.map(rpLink).join('');
-      return '<p class="lead">Mỗi bài là một buổi gặp hoặc cuộc gọi trọn vẹn. Mỗi lượt chọn một câu nói, khách đáp theo đúng câu bạn chọn. Khách có thể từ chối: bạn xử lý lời từ chối rồi lên kế hoạch gặp lại.</p>' +
+      return (g === NB_G ? '<p class="lead">Tình huống với quản lý, RA, kế toán, kho, Product Team và nhà phân phối. Mỗi lượt chọn một cách làm, xem hệ quả và căn cứ trong quy định.</p>' : '<p class="lead">Mỗi bài là một buổi gặp hoặc cuộc gọi trọn vẹn. Mỗi lượt chọn một câu nói, khách đáp theo đúng câu bạn chọn. Khách có thể từ chối: bạn xử lý lời từ chối rồi lên kế hoạch gặp lại.</p>') +
         (gs.length > 1 ? '<div class="bh-filter"><a href="' + base + '" class="' + (g ? '' : 'on') + '">Tất cả · ' + A.length + '</a>' +
           gs.map(function (x) { return '<a href="' + base + 'n=' + encodeURIComponent(x) + '" class="' + (g === x ? 'on' : '') + '">' + esc(x) + ' · ' + A.filter(function (m) { return m.grp === x; }).length + '</a>'; }).join('') + '</div>' : '') +
         (body || EMPTY);
@@ -853,14 +863,15 @@
     });
   }
   function rpIntro() {
-    var m = RP.m, c = m.ctx, keys = Object.keys(c).filter(function (k) { return ['Mục tiêu', 'Bước', 'Sản phẩm', 'Tình huống', 'Gọi là', 'Nhóm', 'Căn cứ'].indexOf(k) < 0; });
+    var m = RP.m, c = m.ctx, keys = Object.keys(c).filter(function (k) { return ['Mục tiêu', 'Bước', 'Sản phẩm', 'Tình huống', 'Gọi là', 'Nhóm', 'Căn cứ', 'Phần'].indexOf(k) < 0; });
     box().innerHTML = '<div class="bh-rp-hero"><small>Nhập vai · ' + m.order.length + ' lượt' + (m.grp ? ' · ' + esc(m.grp) : '') + '</small><h2>' + esc(m.name) + '</h2>' +
       '<div class="bh-rp-ctx">' + keys.map(function (k) { return '<div' + (String(c[k]).length > 34 ? ' class="wide"' : '') + '><small>' + esc(k) + '</small>' + esc(cap(c[k])) + '</div>'; }).join('') + '</div>' +
       (c['Mục tiêu'] ? '<div class="bh-rp-goal"><small>Mục tiêu của bạn</small>' + esc(cap(c['Mục tiêu'])) + '</div>' : '') +
       (m.stg ? '<div class="bh-rp-path">' + m.stages.map(function (i, j) { return '<span><b>' + (j + 1) + '</b>' + esc(STG[i][0]) + '</span>'; }).join('') + '</div>' : '') +
       (c['Căn cứ'] ? '<div class="bh-rp-src"><small>Căn cứ</small>' + esc(c['Căn cứ']) + '</div>' : '') + '</div>' +
-      '<div class="bh-rp-how"><span>' + ic('chat', 18) + ' Mỗi lượt chọn 1 câu nói</span><span>' + ic('heart', 18) + ' Câu tốt tăng niềm tin, câu chưa tốt làm giảm</span><span>' + ic('x', 18) + ' Khách có thể từ chối: xử lý, rồi lên kế hoạch gặp lại</span></div>' +
-      '<div class="quick"><button class="btn big" id="bh-rp-go">Bắt đầu buổi gặp</button></div>';
+      (m.grp === NB_G ? '<div class="bh-rp-how"><span>' + ic('chat', 18) + ' Mỗi lượt chọn 1 cách làm</span><span>' + ic('heart', 18) + ' Làm đúng quy định tăng niềm tin</span><span>' + ic('x', 18) + ' Vi phạm nặng thì tình huống dừng ngay</span></div>' :
+      '<div class="bh-rp-how"><span>' + ic('chat', 18) + ' Mỗi lượt chọn 1 câu nói</span><span>' + ic('heart', 18) + ' Câu tốt tăng niềm tin, câu chưa tốt làm giảm</span><span>' + ic('x', 18) + ' Khách có thể từ chối: xử lý, rồi lên kế hoạch gặp lại</span></div>') +
+      '<div class="quick"><button class="btn big" id="bh-rp-go">' + (m.grp === NB_G ? 'Bắt đầu tình huống' : 'Bắt đầu buổi gặp') + '</button></div>';
     document.getElementById('bh-rp-go').onclick = function () { fx('tap'); rpTurn(RP.m.order[0]); };
     window.scrollTo(0, 0);
   }
@@ -874,20 +885,24 @@
     RP.opts = shuffle(t.opts.slice());
     drawRP();
   }
+  /* "(Bác sĩ) Câu nói": người nói khác vai chính của bài thì lấy tên trong ngoặc làm nhãn. */
+  var WHO = /^\((Bác sĩ|Quản lý|Khách|Admin CRM|Bảo vệ|Đồng nghiệp|Chị điều dưỡng|Điều dưỡng|Kế toán|Product Team|RA|NPP|Thư ký|Trưởng khoa)\)\s*(.+)$/;
+  function speaker(t) { var a = String(t).match(WHO); return a ? [a[1], a[2]] : null; }
   function quote(t) { var a = String(t).match(/^\(([^)]*)\)\s*(.*)$/); return a ? '<i class="aside">' + esc(a[1]) + '</i>' + (a[2] ? '“' + esc(a[2]) + '”' : '') : '“' + esc(t) + '”'; }
   function rpTrust() { return RP.m.max ? Math.max(0, Math.min(100, Math.round(100 * RP.score / RP.m.max))) : 0; }
   function drawRP(after) {
     var m = RP.m, idx = m.order.indexOf(RP.cur) + 1, ct = m.turns[RP.cur];
     RP.log.forEach(function (l, i) { if (i < RP.seen) l.old = 1; });
     var si = m.stg ? stageOf(m.turns[RP.cur].lab) : -1;
-    box().innerHTML = '<div class="bh-rp-top"><span' + (ct.br ? ' class="br"' : '') + '>' + (ct.br ? esc(ct.lab.replace(/^Nhánh\s*·?\s*/i, '')) : 'Lượt ' + idx + ' / ' + m.order.length) + '</span><div class="bh-trust"><small>' + ic('heart', 14) + ' Niềm tin của ' + esc(m.who.toLowerCase()) + '</small><i><b style="width:' + rpTrust() + '%"></b></i></div>' +
+    box().innerHTML = '<div class="bh-rp-top"><span' + (ct.br ? ' class="br"' : '') + '>' + (ct.br ? esc(ct.lab.replace(/^Nhánh\s*·?\s*/i, '')) : 'Lượt ' + idx + ' / ' + m.order.length) + '</span><div class="bh-trust"><small>' + ic('heart', 14) + (m.grp === NB_G ? ' Mức xử lý đúng' : ' Niềm tin của ' + esc(m.who.toLowerCase())) + '</small><i><b style="width:' + rpTrust() + '%"></b></i></div>' +
       (si >= 0 ? '<div class="bh-stg" aria-label="Chặng ' + esc(STG[si][0]) + '">' + m.stages.map(function (i) { return '<i class="' + (i === si ? 'on' : RP.vis.indexOf(i) >= 0 ? 'done' : '') + '"></i>'; }).join('') + '<small>' + esc(STG[si][0]) + '</small></div>' : '') + '</div>' +
       '<div class="bh-chat">' + RP.log.map(function (l) {
         var cls = l.old ? ' old' : '';
         if (l.c === 'lab') return '<div class="bh-lab' + (l.br ? ' br' : '') + cls + '"><span>' + esc(l.t) + '</span></div>';
         if (l.c === 'nar') return '<div class="bh-nar' + cls + '">' + esc(l.t) + '</div>';
         if (l.c === 'coach') return '<div class="bh-coach ' + l.k + cls + '"><small>' + esc(l.h) + '</small>' + srcT(l.t) + '</div>';
-        return '<div class="bh-bubble ' + l.c + cls + '"><small>' + (l.c === 'me' ? 'Bạn' : esc(m.who)) + '</small>' + (l.c === 'them' ? quote(l.t) : esc(l.t)) + '</div>';
+        var sp = l.c === 'them' ? speaker(l.t) : null;
+        return '<div class="bh-bubble ' + l.c + cls + '"><small>' + (l.c === 'me' ? 'Bạn' : esc(sp ? sp[0] : m.who)) + '</small>' + (l.c === 'them' ? quote(sp ? sp[1] : l.t) : esc(l.t)) + '</div>';
       }).join('') + '</div>' + (after || ('<p class="bh-qp">' + (m.turns[RP.cur].say ? 'Bạn nói gì?' : 'Bạn làm gì?') + '</p><div class="bh-opts">' + RP.opts.map(function (o, i) { return '<button class="opt" data-i="' + i + '">' + esc(o.say) + '</button>'; }).join('') + '</div>'));
     var from = box().querySelectorAll('.bh-chat > *')[RP.seen || 0];
     RP.seen = RP.log.length;
@@ -905,21 +920,21 @@
     var pos = m.order.indexOf(RP.cur), hl = /hẹn lại/i.test(o.next);
     var nx = /kết thúc/i.test(o.next) || hl ? -1 : ((o.next.match(/\d+/) || [])[0] ? +o.next.match(/\d+/)[0] : (t.br ? -1 : m.order[pos + 1]));
     if (hl) RP.out = 'hl';
-    else if (nx === -1 && (t.br || pos < m.order.length - 1)) RP.early = true;
+    else if (/kết thúc/i.test(o.next) || (nx === -1 && (t.br || pos < m.order.length - 1))) RP.early = true;
     var end = !(nx > 0 && m.turns[nx]);
     RP.go = function () { fx('tap'); if (end) rpEnd(); else rpTurn(nx); };
-    drawRP('<div class="quick"><button class="btn big" id="bh-rp-nx">' + (end ? 'Xem kết quả buổi gặp' : 'Lượt tiếp ›') + '</button></div>');
+    drawRP('<div class="quick"><button class="btn big" id="bh-rp-nx">' + (end ? (m.grp === NB_G ? 'Xem kết quả' : 'Xem kết quả buổi gặp') : 'Lượt tiếp ›') + '</button></div>');
   }
   function rpEnd() {
     var m = RP.m, e = m.end, hl = RP.out === 'hl', base = hl ? RP.played : m.max, p = base ? RP.score / base : 0, lv = RP.early ? 0 : p >= 0.8 ? 3 : p >= 0.5 ? 2 : 1;
-    var head = RP.early ? 'Buổi gặp kết thúc sớm' : hl ? (lv === 3 ? 'Chưa gặp được, nhưng đã có hẹn gặp lại' : lv === 2 ? 'Có hẹn lại, cần làm tốt hơn' : 'Hẹn lại còn mơ hồ') : lv === 3 ? 'Thành công!' : lv === 2 ? 'Tạm được' : 'Chưa đạt mục tiêu';
+    var nb = m.grp === NB_G, head = RP.early ? (nb ? 'Tình huống dừng sớm' : 'Buổi gặp kết thúc sớm') : hl ? (lv === 3 ? 'Chưa gặp được, nhưng đã có hẹn gặp lại' : lv === 2 ? 'Có hẹn lại, cần làm tốt hơn' : 'Hẹn lại còn mơ hồ') : lv === 3 ? 'Thành công!' : lv === 2 ? 'Tạm được' : 'Chưa đạt mục tiêu';
     var txt = RP.early ? (e['Dừng sớm'] || '') : hl ? (e['Hẹn lại'] || e['Khá']) : lv === 3 ? e['Tốt'] : lv === 2 ? e['Khá'] : e['Chưa đạt'];
     var st = pstore(), id = hid('m|' + m.name); st.m = st.m || {}; st.m[id] = Math.max(st.m[id] || 0, lv); st.n = (st.n || 0) + RP.picks.length; psave(st);
     var xp = Math.max(0, RP.score) * 3 + (lv === 3 ? 10 : 0), A = window.ManiApp;
     if (A && A.xp) A.xp(xp);
     fx('done'); if (lv === 3) fx('confetti');
     box().innerHTML = '<div class="bh-res"><div class="bh-bigstars">' + stars(lv) + '</div><h2>' + head + '</h2>' +
-      '<p class="bh-rp-sc">Niềm tin ' + Math.max(0, RP.score) + ' / ' + base + ' · <b class="bh-xp">+' + xp + ' XP</b></p></div>' +
+      '<p class="bh-rp-sc">' + (nb ? 'Điểm ' : 'Niềm tin ') + Math.max(0, RP.score) + ' / ' + base + ' · <b class="bh-xp">+' + xp + ' XP</b></p></div>' +
       (txt ? '<div class="bh-box ' + (lv === 3 || (hl && lv === 2) ? 'ok' : 'bad') + '"><small>' + (hl ? 'Kế hoạch gặp lại' : 'Kết quả') + '</small>' + esc(txt) + '</div>' : '') + rpSkills() +
       '<p class="bh-sub">Xem lại từng lượt</p>' + RP.picks.map(function (k, i) {
         var good = k.o === k.best;
@@ -927,7 +942,7 @@
           '<p><b>Bạn nói:</b> ' + esc(k.o.say) + ' <em>' + (k.o.pt > 0 ? '+' : '') + k.o.pt + '</em></p>' +
           (good ? '' : '<p class="best"><b>Nên nói:</b> ' + esc(k.best.say) + '</p><p class="why">' + srcT(k.best.why) + '</p>') + '</div>';
       }).join('') +
-      '<div class="bh-resbtn"><button class="btn big" id="bh-again">' + ic('redo', 18) + ' Nhập vai lại</button><a class="btn big ghost" href="#/ban-hang/nhap-vai">Bài nhập vai khác</a><a class="btn big ghost" href="#/ban-hang">Về Bán hàng</a></div>';
+      '<div class="bh-resbtn"><button class="btn big" id="bh-again">' + ic('redo', 18) + ' Nhập vai lại</button><a class="btn big ghost" href="#/ban-hang/nhap-vai' + (nb ? '?n=' + encodeURIComponent(NB_G) : '') + '">' + (nb ? 'Tình huống nội bộ khác' : 'Bài nhập vai khác') + '</a><a class="btn big ghost" href="' + (nb ? '#/ban-hang/noi-bo' : '#/ban-hang') + '">' + (nb ? 'Về Công ty và nội bộ' : 'Về Bán hàng') + '</a></div>';
     var k = m.k;
     document.getElementById('bh-again').onclick = function () { rpPlay(k); };
     window.scrollTo(0, 0);
