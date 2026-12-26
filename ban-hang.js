@@ -308,7 +308,9 @@
     var A = window.ManiApp, me = A && A.auth(), here = location.hash;
     if (!me) HS = { state: 'out' };
     else if (!(HS.email === me.email && HS.state === 'ok')) HS = { email: me.email, state: 'load' };
-    render(practiceCard() + '<p class="bh-sec2">Lộ trình sale nhãn khoa</p>' + HINT('Chạm vào từng chặng để xem bên trong có gì') + road(homeNodes()));
+    render('<section class="lk-hero bh-hero"><h1>Lộ trình sale nhãn khoa</h1><p>Dành cho sale mới: hiểu công ty, nắm sản phẩm, biết cách bán, rồi luyện tập.</p>' +
+      '<div class="bh-rule"><b>3 nguyên tắc</b><span>Hỏi ca mổ trước, giới thiệu sau</span><span>Xác minh trước khi trả lời, đúng thẩm quyền mới cam kết</span><span>Không chê đối thủ, cho dùng thử</span></div></section>' +
+      practiceCard() + '<p class="bh-sec2">5 chặng cần đi</p>' + HINT('Chạm vào từng chặng để xem bên trong có gì') + road(homeNodes()));
     bindRoad(homeNodes(), homeSheet);
     if (!me) return;
     loadInt(me).then(function (r) {
