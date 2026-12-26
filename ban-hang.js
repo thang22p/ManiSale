@@ -40,11 +40,12 @@
 
   /* ---------- Nội dung nội bộ: tải từ máy chủ theo quyền, chỉ giữ trong bộ nhớ (không lưu xuống máy) ---------- */
   var STEP_COL = ['#23956A', '#0E9AA7', '#2F78B7', '#6A55CF', '#D9822B', '#C2410C', '#E0483E'];
-  var TRAIN = /^(Quy trình 7 bước|Nhóm ra quyết định|Kỹ năng|Tình huống|Cơ hội|Hướng bán|Luyện tập|Nhập vai|Nói như thật)/;
+  var TRAIN = /^(Học · |Quy trình 7 bước|Nhóm ra quyết định|Kỹ năng|Tình huống|Cơ hội|Hướng bán|Luyện tập|Nhập vai|Nói như thật)/;
   var cache = null;
   function loadInt(me) {
     if (cache && cache.email === me.email && Date.now() - cache.at < 600000) return Promise.resolve(cache.r);
-    return window.ManiApp.api('internal', { token: me.token }).then(function (r) { cache = r.ok ? { email: me.email, at: Date.now(), r: r } : null; return r; });
+    var p = window.ManiApp.internal ? window.ManiApp.internal() : window.ManiApp.api('internal', { token: me.token });
+    return p.then(function (r) { cache = r && r.ok ? { email: me.email, at: Date.now(), r: r } : null; return r; });
   }
   function rowsOf(r, re) { return r.rows.filter(function (x) { return re.test(x.g || ''); }); }
   function parse(c) {
