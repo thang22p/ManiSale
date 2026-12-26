@@ -134,6 +134,30 @@
             return '<a class="tile ' + (t[6] || '') + '" href="' + t[0] + '" style="--c:' + t[3] + '"><div class="t-img">' + t[5] + '</div><b>' + esc(t[1]) + '</b><small>' + esc(t[2]) + '</small><em>' + esc(t[4]) + '</em></a>';
           }).join('') + '</div></div>';
       }).join(''));
+    unlockTiles();
+  }
+
+  /* Người đã được cấp quyền: bỏ nhãn "Cần cấp quyền", hiện số mục thật. */
+  function unlockTiles() {
+    var A = window.ManiApp, me = A && A.auth(), here = location.hash;
+    if (!me) return;
+    loadInt(me).then(function (r) {
+      if (location.hash !== here || !r.ok) return;
+      var n = function (re) { return rowsOf(r, re).length; };
+      var M = {
+        'noi-bo': r.rows.filter(function (x) { return !TRAIN.test(x.g || ''); }).length + ' mục',
+        'buoc': steps(r).length + ' bước · ' + sits(r).length + ' tình huống',
+        'ky-nang': n(/^Kỹ năng/) + ' phần',
+        'nguoi': n(/^Nhóm ra quyết định/) + ' phần',
+        'huong': n(/^Hướng bán/) + ' hướng',
+        'luyen': n(/^Luyện tập/) + ' câu'
+      };
+      Array.prototype.forEach.call(document.querySelectorAll('.tile.bh-lock'), function (a) {
+        var k = a.getAttribute('href').split('/').pop(), em = a.querySelector('em');
+        a.classList.remove('bh-lock');
+        if (em) em.textContent = /^0 /.test(M[k] || '') ? 'Chưa có nội dung' : (M[k] || 'Đã mở');
+      });
+    }).catch(function () { /* không có mạng: giữ nhãn cũ */ });
   }
 
   var fg = '';
