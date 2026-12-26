@@ -48,3 +48,7 @@
 .bh-q { font-size: 19px; line-height: 1.4; color: var(--navy); margin: 0 0 14px; }
 .bh-opts { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
 .bh-opts .opt { text-align: left; }
+.bh-it { display: block; color: var(--navy); font-size: 15.5px; margin-bottom: 4px; }
+.bh-ct { white-space: pre-line; }
+.bh-wm { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; display: flex; flex-wrap: wrap; gap: 60px 40px; padding: 40px 10px; transform: rotate(-24deg) scale(1.4); opacity: .09; }
+.bh-wm span { font-weight: 800; font-size: 14px; color: var(--navy); white-space: nowrap; }

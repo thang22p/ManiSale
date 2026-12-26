@@ -32,11 +32,18 @@ Lưu lên `main`, khoảng 1–2 phút sau phần Hồ sơ sẽ hiện ô **Đă
 ## Quản lý trong Google Sheet
 - **TienDo:** mỗi sale 1 dòng: họ tên, vai trò, khu vực, cấp, XP, sao, số bài đã học, chuỗi ngày, tỷ lệ đúng, lần hoạt động cuối. Các cột Token và Dữ liệu là của app, **không sửa tay**.
 - **ChoDuyet:** lịch sử yêu cầu đăng nhập: Chờ duyệt / Đã duyệt / Từ chối.
-- **DanhSach:** email đã được duyệt (bấm Duyệt trong email là tự thêm). Anh cũng có thể nhập sẵn email cả team vào cột A để họ đăng nhập luôn, không cần chờ duyệt.
-- Muốn chặn một người: xoá email khỏi DanhSach và xoá ô Token ở dòng của họ trong TienDo.
+- **DanhSach:** cột A là email đã được duyệt (bấm Duyệt trong email là tự thêm). Anh cũng có thể nhập sẵn email cả team vào cột A để họ đăng nhập luôn, không cần chờ duyệt.
+  Cột B **Xem nội bộ**: ghi `Có` thì người đó mới xem được trang Bán hàng ▸ Nội bộ. Để trống = chỉ vào app, không xem nội bộ.
+- Muốn chặn một người: **xoá dòng email của họ trong DanhSach**. Lần kế tiếp app của họ gọi máy chủ, mọi máy của họ bị đăng xuất.
+- **NoiBo:** nội dung nội bộ (quy trình, số liệu). Mỗi dòng: Nhóm · Tiêu đề · Nội dung · Hiện (`Không` = ẩn). Sửa ở đây là app cập nhật, không cần sửa code.
+- **NhatKy:** ai xem nội bộ, ai bị chặn, ai được duyệt / từ chối, lúc nào.
 - Email bị từ chối nhầm: xoá dòng của họ trong ChoDuyet để họ gửi yêu cầu lại.
 
 ## Lưu ý
 - Sửa code Apps Script thì phải **Triển khai ▸ Quản lý triển khai ▸ sửa ▸ Phiên bản mới**, URL giữ nguyên.
-- Mỗi tài khoản đăng nhập cùng lúc được tối đa 5 thiết bị.
+- Mỗi tài khoản đăng nhập cùng lúc được tối đa 5 thiết bị; mỗi lần đăng nhập dùng được 30 ngày.
+- Nút **Duyệt** trong email chỉ có tác dụng khi anh đang đăng nhập app bằng email quản lý trên máy đó; link hết hạn sau 7 ngày.
+- Bảo vệ Gmail quản lý bằng **xác minh 2 bước**: ai vào được Gmail này là duyệt được người khác.
+- Không chia sẻ Google Sheet "Học MANI - Tiến độ" cho ai; kiểm tra nút Chia sẻ: chỉ mình anh.
+- Repo ManiSale là công khai: **không bao giờ** đưa quy trình, giá, số liệu nội bộ vào repo; chỉ nhập vào sheet NoiBo.
 - Không có mạng: app vẫn chạy, tự đồng bộ khi có mạng trở lại.

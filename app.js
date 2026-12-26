@@ -1124,6 +1124,8 @@
     Object.keys(q).forEach(function (k) { if (q[k] && !p[k]) p[k] = q[k]; });
     if (!store.goal && d.goal) store.goal = d.goal;
   }
+  window.ManiApp = { api: function (action, body) { return api(action, body); }, auth: function () { return auth; },
+    logout: function (msg) { setAuth(null); if (msg) toast(msg); route(); } };
   function setAuth(a) {
     auth = a;
     try { if (a) localStorage.setItem(AUTH_KEY, JSON.stringify(a)); else localStorage.removeItem(AUTH_KEY); } catch (e) { /* bỏ qua */ }
@@ -1406,11 +1408,12 @@
       '<div class="gate-card' + (ok ? '' : ' wait') + '" id="ap-card"><span class="gate-step">' + (ok ? 'Cho phép vào app' : 'Từ chối') + '</span>' +
       '<b>' + esc(email) + '</b><p>' + (ok ? 'Người này sẽ nhận email báo đã được duyệt và đăng nhập được vào app Học MANI.' : 'Người này sẽ không đăng nhập được vào app.') + '</p>' +
       '<button class="btn' + (ok ? '' : ' bad') + '" id="ap-go">' + (ok ? 'Xác nhận duyệt' : 'Xác nhận từ chối') + '</button></div>' +
-      '<p class="gate-sub" style="margin-top:14px"><a href="#/">Về app</a></p></div>');
+      '<p class="gate-sub" style="margin-top:14px">' + (auth ? 'Đang đăng nhập: <b>' + esc(auth.email) + '</b>' : 'Máy này chưa đăng nhập app') + ' · <a href="#/">Về app</a></p></div>');
     document.getElementById('ap-go').addEventListener('click', function () {
       var btn = this; btn.disabled = true; btn.textContent = 'Đang xử lý…';
-      api('decide', { a: qs.a, e: email, k: qs.k }).then(function (r) {
-        document.getElementById('ap-card').innerHTML = '<span class="gate-step">' + (r.ok ? icon('check', 14) + ' Xong' : 'Chưa xử lý được') + '</span><b>' + esc(r.ok ? r.message : r.error) + '</b>';
+      api('decide', { a: qs.a, e: email, t: qs.t, k: qs.k, token: auth ? auth.token : '' }).then(function (r) {
+        document.getElementById('ap-card').innerHTML = '<span class="gate-step">' + (r.ok ? icon('check', 14) + ' Xong' : 'Chưa xử lý được') + '</span><b>' + esc(r.ok ? r.message : r.error) + '</b>' +
+          (r.needAdmin ? '<p><a class="btn" href="#/">Đăng nhập bằng email quản lý</a></p><p class="gate-sub">Đăng nhập xong, mở lại email và bấm nút Duyệt lần nữa.</p>' : '');
       }).catch(function () { btn.disabled = false; btn.textContent = 'Thử lại'; toast('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); });
     });
   }

@@ -140,7 +140,7 @@
       '<div class="tiles">' + tiles.map(function (t) {
         return '<a class="tile" href="' + t[0] + '" style="--c:' + t[3] + '"><div class="t-img">' + t[5] + '</div><b>' + esc(t[1]) + '</b><small>' + esc(t[2]) + '</small><em>' + esc(t[4]) + '</em></a>';
       }).join('') +
-      '<div class="tile bh-lock" style="--c:#8796A5"><div class="t-img">' + SV('<rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.2" fill="none"/>') + '</div><b>Số liệu thị trường</b><small>Quy mô thầu, thị phần, giá trúng thầu theo địa bàn</small><em>Nội bộ · chỉ hiện sau đăng nhập</em></div>' +
+      '<a class="tile bh-lock" href="#/ban-hang/noi-bo" style="--c:#8796A5"><div class="t-img">' + SV('<rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.2" fill="none"/>') + '</div><b>Nội bộ</b><small>Quy trình công ty, số liệu thị trường</small><em>Nội bộ · cần quản lý cấp quyền</em></a>' +
       '</div>');
   }
 
@@ -212,6 +212,35 @@
     });
   }
 
+  /* ---------- Nội bộ: tải từ máy chủ theo tài khoản, KHÔNG lưu xuống máy (chỉ giữ trong bộ nhớ 30 giây) ---------- */
+  var lastInt = null;
+  function internalPage() {
+    var A = window.ManiApp, me = A && A.auth();
+    var head = back('#/ban-hang', 'Nội bộ');
+    if (!me) { render(head + '<div class="bh-box bad"><small>Chưa đăng nhập</small>Đăng nhập để xem nội dung nội bộ.</div>'); return; }
+    var fresh = lastInt && lastInt.email === me.email && Date.now() - lastInt.at < 30000;
+    if (!fresh) render(head + '<div class="empty-s">Đang tải từ máy chủ…</div>');
+    (fresh ? Promise.resolve(lastInt.r) : A.api('internal', { token: me.token })).then(function (r) {
+      lastInt = r.ok ? { email: me.email, at: Date.now(), r: r } : null;
+      if (location.hash.indexOf('#/ban-hang/noi-bo') !== 0) return;
+      if (r.relogin) return A.logout(r.error);
+      if (!r.ok) {
+        var msg = r.denied ? r.error + ' Liên hệ quản lý nếu bạn cần quyền này.' : (r.error === 'Yêu cầu không hợp lệ' ? 'Máy chủ chưa cập nhật bản mới. Báo quản lý dán lại Code.gs.' : r.error);
+        render(head + '<div class="bh-box bad"><small>Không xem được</small>' + esc(msg) + '</div>'); return;
+      }
+      var groups = {}, order = [];
+      r.rows.forEach(function (x) { var g = x.g || 'Khác'; if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(x); });
+      var wm = esc(r.email + ' · ' + new Date().toLocaleDateString('vi-VN'));
+      render(head + '<p class="lead">Chỉ dành cho người được quản lý cấp quyền. Không chụp màn hình, không chuyển tiếp.</p>' +
+        (order.length ? order.map(function (g) {
+          return '<h2 class="sec">' + esc(g) + '</h2>' + groups[g].map(function (x) {
+            return '<div class="bh-box"><b class="bh-it">' + esc(x.t) + '</b><div class="bh-ct">' + esc(x.c) + '</div></div>';
+          }).join('');
+        }).join('') : '<div class="empty-s">Chưa có nội dung. Quản lý thêm vào sheet NoiBo.</div>') +
+        '<div class="bh-wm" aria-hidden="true">' + new Array(40).join('<span>' + wm + '</span>') + '</div>');
+    }).catch(function () { render(head + '<div class="bh-box bad"><small>Không kết nối được</small>Nội dung nội bộ chỉ xem khi có mạng.</div>'); });
+  }
+
   function route(h) {
     var path = h.split('?')[0].split('/');
     if (path[0] === 'thong-diep') return msgPage();
@@ -220,6 +249,7 @@
     if (path[0] === 'tinh-huong') return sitList();
     if (path[0] === 'huong') return planPage();
     if (path[0] === 'luyen') { qi = 0; return quiz(); }
+    if (path[0] === 'noi-bo') return internalPage();
     home();
   }
   window.BanHang = { route: route };
