@@ -212,7 +212,7 @@
 
   /* Nhập vai: nhóm "Nhập vai · Tên". Dòng "Bối cảnh", "Lượt n", "Kết thúc".
      Chặng của một lần gặp (chuẩn bị → sau buổi gặp): nhận ra từ tên lượt. */
-  var STG = [['Chuẩn bị', /chuẩn bị/i], ['Mở đầu', /mở đầu/i], ['Khám phá', /khám phá/i], ['Trình bày', /trình bày/i], ['Xử lý phản đối', /phản đối/i], ['Chốt', /chốt/i], ['Sau buổi gặp', /sau buổi/i]];
+  var STG = [['Chuẩn bị', /chuẩn bị/i], ['Mở đầu', /mở đầu/i], ['Khám phá', /khám phá/i], ['Trình bày', /trình bày/i], ['Xử lý phản đối', /phản đối|từ chối/i], ['Chốt', /chốt/i], ['Sau buổi gặp', /sau buổi|gặp lại/i]];
   function stageOf(lab) { for (var i = 0; i < STG.length; i++) if (STG[i][1].test(lab || '')) return i; return -1; }
   var GRP = ['Bác sĩ phẫu thuật', 'Trưởng khoa', 'Khoa Dược, Vật tư', 'Giám đốc', 'Điều dưỡng'];
   function srcT(t) { var m = String(t || '').match(/^([\s\S]*?)\s*\((Căn cứ:[^)]*)\)\s*$/); return m ? esc(m[1]) + '<span class="bh-src">' + esc(m[2]) + '</span>' : esc(t); }
@@ -231,14 +231,16 @@
             opts.push({ L: L, say: F['Chọn ' + L], doc: F['Bác sĩ ' + L] || F['Khách ' + L] || '', why: F['Vì sao ' + L] || '', next: F['Tiếp ' + L] || '',
               pt: parseInt(String(F['Điểm ' + L] || '0').replace(/[−–]/g, '-').replace(/[^\d-]/g, ''), 10) || 0 });
           });
-          turns[+m[1]] = { n: +m[1], lab: t.replace(/^Lượt\s*\d+\s*·?\s*/, ''), nar: F['Tình huống'] || '', say: F['Khách nói'] || F['Bác sĩ nói'] || '', opts: opts };
-          order.push(+m[1]);
+          var lab = t.replace(/^Lượt\s*\d+\s*·?\s*/, '');
+          turns[+m[1]] = { n: +m[1], lab: lab, br: /^Nhánh/i.test(lab), nar: F['Tình huống'] || '', say: F['Khách nói'] || F['Bác sĩ nói'] || '', opts: opts };
+          if (!turns[+m[1]].br) order.push(+m[1]);
         }
       });
       order = order.filter(function (n) { return turns[n].opts.length; }).sort(function (a, b) { return a - b; });
       var max = order.reduce(function (sum, n) { return sum + Math.max(0, Math.max.apply(null, turns[n].opts.map(function (o) { return o.pt; }))); }, 0);
-      var stg = order.length > 3 && order.every(function (n) { return stageOf(turns[n].lab) >= 0; });
-      return { k: k, name: G.name, ctx: ctx, end: end, turns: turns, order: order, max: max, who: ctx['Gọi là'] || 'Bác sĩ', stg: stg, grp: ctx['Nhóm'] || '',
+      var stg = order.length > 3 && Object.keys(turns).every(function (n) { return !turns[n].opts.length || stageOf(turns[n].lab) >= 0; });
+      var stages = []; Object.keys(turns).forEach(function (n) { var i = stageOf(turns[n].lab); if (i >= 0 && stages.indexOf(i) < 0) stages.push(i); }); stages.sort();
+      return { k: k, name: G.name, ctx: ctx, end: end, turns: turns, order: order, max: max, who: ctx['Gọi là'] || 'Bác sĩ', stg: stg, stages: stages, grp: ctx['Nhóm'] || '',
         step: +((String(ctx['Bước'] || '').match(/\d/) || [0])[0]), prods: tags(ctx['Sản phẩm']), sit: norm(ctx['Tình huống']) };
     });
   }
@@ -834,7 +836,7 @@
       var body = gs.length > 1 && !g ? gs.concat(['']).map(function (x) {
         var M = L.filter(function (m) { return m.grp === x; }); return M.length ? (x ? '<p class="bh-sub">' + esc(x) + '</p>' : (gs.length ? '<p class="bh-sub">Khác</p>' : '')) + M.map(rpLink).join('') : '';
       }).join('') : L.map(rpLink).join('');
-      return '<p class="lead">Mỗi bài là một buổi gặp trọn vẹn 8 lượt: chuẩn bị, mở đầu, khám phá, trình bày, xử lý phản đối, chốt, sau buổi gặp. Mỗi lượt chọn một câu nói, khách đáp theo đúng câu bạn chọn.</p>' +
+      return '<p class="lead">Mỗi bài là một buổi gặp hoặc cuộc gọi trọn vẹn. Mỗi lượt chọn một câu nói, khách đáp theo đúng câu bạn chọn. Khách có thể từ chối: bạn xử lý lời từ chối rồi lên kế hoạch gặp lại.</p>' +
         (gs.length > 1 ? '<div class="bh-filter"><a href="' + base + '" class="' + (g ? '' : 'on') + '">Tất cả · ' + A.length + '</a>' +
           gs.map(function (x) { return '<a href="' + base + 'n=' + encodeURIComponent(x) + '" class="' + (g === x ? 'on' : '') + '">' + esc(x) + ' · ' + A.filter(function (m) { return m.grp === x; }).length + '</a>'; }).join('') + '</div>' : '') +
         (body || EMPTY);
@@ -845,7 +847,7 @@
     intPage('Nhập vai', '#/ban-hang/nhap-vai', function () { return '<div id="bh-pr"></div>'; }, function (r) {
       var m = roleplays(r)[k];
       if (!m || !m.order.length) { box().innerHTML = EMPTY; return; }
-      RP = { m: m, cur: 0, score: 0, log: [], picks: [], early: false };
+      RP = { m: m, cur: 0, score: 0, log: [], picks: [], early: false, out: '', played: 0, vis: [] };
       rpIntro();
     });
   }
@@ -854,16 +856,18 @@
     box().innerHTML = '<div class="bh-rp-hero"><small>Nhập vai · ' + m.order.length + ' lượt' + (m.grp ? ' · ' + esc(m.grp) : '') + '</small><h2>' + esc(m.name) + '</h2>' +
       '<div class="bh-rp-ctx">' + keys.map(function (k) { return '<div' + (String(c[k]).length > 34 ? ' class="wide"' : '') + '><small>' + esc(k) + '</small>' + esc(cap(c[k])) + '</div>'; }).join('') + '</div>' +
       (c['Mục tiêu'] ? '<div class="bh-rp-goal"><small>Mục tiêu của bạn</small>' + esc(cap(c['Mục tiêu'])) + '</div>' : '') +
-      (m.stg ? '<div class="bh-rp-path">' + STG.map(function (x, i) { return '<span><b>' + (i + 1) + '</b>' + esc(x[0]) + '</span>'; }).join('') + '</div>' : '') +
+      (m.stg ? '<div class="bh-rp-path">' + m.stages.map(function (i, j) { return '<span><b>' + (j + 1) + '</b>' + esc(STG[i][0]) + '</span>'; }).join('') + '</div>' : '') +
       (c['Căn cứ'] ? '<div class="bh-rp-src"><small>Căn cứ</small>' + esc(c['Căn cứ']) + '</div>' : '') + '</div>' +
-      '<div class="bh-rp-how"><span>' + ic('chat', 18) + ' Mỗi lượt chọn 1 câu nói</span><span>' + ic('heart', 18) + ' Câu tốt tăng niềm tin, câu chưa tốt làm giảm</span><span>' + ic('x', 18) + ' Có câu làm buổi gặp kết thúc sớm</span></div>' +
+      '<div class="bh-rp-how"><span>' + ic('chat', 18) + ' Mỗi lượt chọn 1 câu nói</span><span>' + ic('heart', 18) + ' Câu tốt tăng niềm tin, câu chưa tốt làm giảm</span><span>' + ic('x', 18) + ' Khách có thể từ chối: xử lý, rồi lên kế hoạch gặp lại</span></div>' +
       '<div class="quick"><button class="btn big" id="bh-rp-go">Bắt đầu buổi gặp</button></div>';
     document.getElementById('bh-rp-go').onclick = function () { fx('tap'); rpTurn(RP.m.order[0]); };
     window.scrollTo(0, 0);
   }
   function rpTurn(n) {
     var t = RP.m.turns[n]; RP.cur = n;
-    RP.log.push({ c: 'lab', t: 'Lượt ' + (RP.m.order.indexOf(n) + 1) + (t.lab ? ' · ' + t.lab : '') });
+    RP.played = (RP.played || 0) + Math.max(0, Math.max.apply(null, t.opts.map(function (o) { return o.pt; })));
+    RP.vis = (RP.vis || []).concat([stageOf(t.lab)]);
+    RP.log.push({ c: 'lab', br: t.br, t: t.br ? t.lab.replace(/^Nhánh\s*·?\s*/i, '') : 'Lượt ' + (RP.m.order.indexOf(n) + 1) + (t.lab ? ' · ' + t.lab : '') });
     if (t.nar) RP.log.push({ c: 'nar', t: t.nar });
     if (t.say) RP.log.push({ c: 'them', t: t.say, n: 1 });
     RP.opts = shuffle(t.opts.slice());
@@ -872,14 +876,14 @@
   function quote(t) { var a = String(t).match(/^\(([^)]*)\)\s*(.*)$/); return a ? '<i class="aside">' + esc(a[1]) + '</i>' + (a[2] ? '“' + esc(a[2]) + '”' : '') : '“' + esc(t) + '”'; }
   function rpTrust() { return RP.m.max ? Math.max(0, Math.min(100, Math.round(100 * RP.score / RP.m.max))) : 0; }
   function drawRP(after) {
-    var m = RP.m, idx = m.order.indexOf(RP.cur) + 1;
+    var m = RP.m, idx = m.order.indexOf(RP.cur) + 1, ct = m.turns[RP.cur];
     RP.log.forEach(function (l, i) { if (i < RP.seen) l.old = 1; });
     var si = m.stg ? stageOf(m.turns[RP.cur].lab) : -1;
-    box().innerHTML = '<div class="bh-rp-top"><span>Lượt ' + idx + ' / ' + m.order.length + '</span><div class="bh-trust"><small>' + ic('heart', 14) + ' Niềm tin của ' + esc(m.who.toLowerCase()) + '</small><i><b style="width:' + rpTrust() + '%"></b></i></div>' +
-      (si >= 0 ? '<div class="bh-stg" aria-label="Chặng ' + (si + 1) + ' trên 7: ' + esc(STG[si][0]) + '">' + STG.map(function (x, i) { return '<i class="' + (i < si ? 'done' : i === si ? 'on' : '') + '"></i>'; }).join('') + '<small>' + esc(STG[si][0]) + '</small></div>' : '') + '</div>' +
+    box().innerHTML = '<div class="bh-rp-top"><span' + (ct.br ? ' class="br"' : '') + '>' + (ct.br ? esc(ct.lab.replace(/^Nhánh\s*·?\s*/i, '')) : 'Lượt ' + idx + ' / ' + m.order.length) + '</span><div class="bh-trust"><small>' + ic('heart', 14) + ' Niềm tin của ' + esc(m.who.toLowerCase()) + '</small><i><b style="width:' + rpTrust() + '%"></b></i></div>' +
+      (si >= 0 ? '<div class="bh-stg" aria-label="Chặng ' + esc(STG[si][0]) + '">' + m.stages.map(function (i) { return '<i class="' + (i === si ? 'on' : RP.vis.indexOf(i) >= 0 ? 'done' : '') + '"></i>'; }).join('') + '<small>' + esc(STG[si][0]) + '</small></div>' : '') + '</div>' +
       '<div class="bh-chat">' + RP.log.map(function (l) {
         var cls = l.old ? ' old' : '';
-        if (l.c === 'lab') return '<div class="bh-lab' + cls + '"><span>' + esc(l.t) + '</span></div>';
+        if (l.c === 'lab') return '<div class="bh-lab' + (l.br ? ' br' : '') + cls + '"><span>' + esc(l.t) + '</span></div>';
         if (l.c === 'nar') return '<div class="bh-nar' + cls + '">' + esc(l.t) + '</div>';
         if (l.c === 'coach') return '<div class="bh-coach ' + l.k + cls + '"><small>' + esc(l.h) + '</small>' + srcT(l.t) + '</div>';
         return '<div class="bh-bubble ' + l.c + cls + '"><small>' + (l.c === 'me' ? 'Bạn' : esc(m.who)) + '</small>' + (l.c === 'them' ? quote(l.t) : esc(l.t)) + '</div>';
@@ -897,23 +901,25 @@
     if (o.doc) RP.log.push({ c: 'them', t: o.doc });
     RP.log.push({ c: 'coach', k: o.pt >= 2 ? 'ok' : o.pt >= 0 ? 'mid' : 'bad', h: (o.pt > 0 ? '+' : '') + o.pt + ' niềm tin' + (o === best ? ' · câu tốt nhất' : ''), t: o.why });
     fx(o.pt >= 2 ? 'ok' : o.pt < 0 ? 'bad' : 'tap');
-    var pos = m.order.indexOf(RP.cur), nx = /kết thúc/i.test(o.next) ? -1 : ((o.next.match(/\d+/) || [])[0] ? +o.next.match(/\d+/)[0] : m.order[pos + 1]);
-    if (nx === -1 && pos < m.order.length - 1) RP.early = true;
+    var pos = m.order.indexOf(RP.cur), hl = /hẹn lại/i.test(o.next);
+    var nx = /kết thúc/i.test(o.next) || hl ? -1 : ((o.next.match(/\d+/) || [])[0] ? +o.next.match(/\d+/)[0] : (t.br ? -1 : m.order[pos + 1]));
+    if (hl) RP.out = 'hl';
+    else if (nx === -1 && (t.br || pos < m.order.length - 1)) RP.early = true;
     var end = !(nx > 0 && m.turns[nx]);
     RP.go = function () { fx('tap'); if (end) rpEnd(); else rpTurn(nx); };
     drawRP('<div class="quick"><button class="btn big" id="bh-rp-nx">' + (end ? 'Xem kết quả buổi gặp' : 'Lượt tiếp ›') + '</button></div>');
   }
   function rpEnd() {
-    var m = RP.m, e = m.end, p = m.max ? RP.score / m.max : 0, lv = RP.early ? 0 : p >= 0.8 ? 3 : p >= 0.5 ? 2 : 1;
-    var head = RP.early ? 'Buổi gặp kết thúc sớm' : lv === 3 ? 'Thành công!' : lv === 2 ? 'Tạm được' : 'Chưa đạt mục tiêu';
-    var txt = RP.early ? (e['Dừng sớm'] || '') : lv === 3 ? e['Tốt'] : lv === 2 ? e['Khá'] : e['Chưa đạt'];
+    var m = RP.m, e = m.end, hl = RP.out === 'hl', base = hl ? RP.played : m.max, p = base ? RP.score / base : 0, lv = RP.early ? 0 : p >= 0.8 ? 3 : p >= 0.5 ? 2 : 1;
+    var head = RP.early ? 'Buổi gặp kết thúc sớm' : hl ? (lv === 3 ? 'Chưa gặp được, nhưng đã có hẹn gặp lại' : lv === 2 ? 'Có hẹn lại, cần làm tốt hơn' : 'Hẹn lại còn mơ hồ') : lv === 3 ? 'Thành công!' : lv === 2 ? 'Tạm được' : 'Chưa đạt mục tiêu';
+    var txt = RP.early ? (e['Dừng sớm'] || '') : hl ? (e['Hẹn lại'] || e['Khá']) : lv === 3 ? e['Tốt'] : lv === 2 ? e['Khá'] : e['Chưa đạt'];
     var st = pstore(), id = hid('m|' + m.name); st.m = st.m || {}; st.m[id] = Math.max(st.m[id] || 0, lv); st.n = (st.n || 0) + RP.picks.length; psave(st);
     var xp = Math.max(0, RP.score) * 3 + (lv === 3 ? 10 : 0), A = window.ManiApp;
     if (A && A.xp) A.xp(xp);
     fx('done'); if (lv === 3) fx('confetti');
     box().innerHTML = '<div class="bh-res"><div class="bh-bigstars">' + stars(lv) + '</div><h2>' + head + '</h2>' +
-      '<p class="bh-rp-sc">Niềm tin ' + Math.max(0, RP.score) + ' / ' + m.max + ' · <b class="bh-xp">+' + xp + ' XP</b></p></div>' +
-      (txt ? '<div class="bh-box ' + (lv === 3 ? 'ok' : 'bad') + '"><small>Kết quả</small>' + esc(txt) + '</div>' : '') + rpSkills() +
+      '<p class="bh-rp-sc">Niềm tin ' + Math.max(0, RP.score) + ' / ' + base + ' · <b class="bh-xp">+' + xp + ' XP</b></p></div>' +
+      (txt ? '<div class="bh-box ' + (lv === 3 || (hl && lv === 2) ? 'ok' : 'bad') + '"><small>' + (hl ? 'Kế hoạch gặp lại' : 'Kết quả') + '</small>' + esc(txt) + '</div>' : '') + rpSkills() +
       '<p class="bh-sub">Xem lại từng lượt</p>' + RP.picks.map(function (k, i) {
         var good = k.o === k.best;
         return '<div class="bh-rev ' + (good ? 'ok' : k.o.pt >= 0 ? 'mid' : 'bad') + '"><small>Lượt ' + (i + 1) + (k.say ? ' · “' + esc(k.say) + '”' : '') + '</small>' +
@@ -936,7 +942,7 @@
     var hi = D.slice().sort(function (a, b) { return b.p - a.p; })[0], lo = D.slice().sort(function (a, b) { return a.p - b.p; })[0];
     var LP = RP.picks.filter(function (k) { return stageOf(m.turns[k.n].lab) === lo.i; }), miss = LP.filter(function (k) { return k.o !== k.best; })[0] || LP[0];
     var ref = miss ? (String(miss.best.why).match(/\(Căn cứ:\s*([^)]*)\)\s*$/) || [])[1] : '';
-    return '<p class="bh-sub">Điểm từng chặng</p><div class="bh-skill" role="table">' + R.map(function (x) {
+    return '<p class="bh-sub">Điểm từng chặng</p><div class="bh-skill" role="table">' + R.filter(function (x) { return m.stages.indexOf(x.i) >= 0; }).map(function (x) {
       var nm = STG[x.i][0];
       return '<div class="r" role="row"><span class="n" role="cell">' + esc(nm) + '</span>' + (x.p === null ? '<span class="t" role="cell"></span><span class="v na" role="cell">Chưa tới</span>' :
         '<span class="t" role="cell"><b style="width:' + Math.max(x.p, 2) + '%"></b></span><span class="v" role="cell">' + x.p + '%</span>') + '</div>';

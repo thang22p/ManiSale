@@ -422,3 +422,6 @@ a.bh-who { text-decoration: none; }
 .bh-skill-note span { display: block; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 7px 10px; line-height: 1.45; }
 .bh-skill-note svg { vertical-align: -3px; margin-right: 4px; }
 .bh-skill-note small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.bh-lab.br { color: var(--bad); }
+.bh-lab.br::before, .bh-lab.br::after { background: #F6D3D0; }
+.bh-rp-top > span.br { color: var(--bad); border-color: #F2B8B3; background: #FFF5F4; }
