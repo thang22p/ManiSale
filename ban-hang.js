@@ -40,7 +40,7 @@
 
   /* ---------- Nội dung nội bộ: tải từ máy chủ theo quyền, chỉ giữ trong bộ nhớ (không lưu xuống máy) ---------- */
   var STEP_COL = ['#23956A', '#0E9AA7', '#2F78B7', '#6A55CF', '#D9822B', '#C2410C', '#E0483E'];
-  var TRAIN = /^(Học · |Quy trình 7 bước|Nhóm ra quyết định|Kỹ năng|Tình huống|Cơ hội|Hướng bán|Luyện tập|Nhập vai|Nói như thật)/;
+  var TRAIN = /^(Ôn · |Học · |Quy trình 7 bước|Nhóm ra quyết định|Kỹ năng|Tình huống|Cơ hội|Hướng bán|Luyện tập|Nhập vai|Nói như thật)/;
   var cache = null;
   function loadInt(me) {
     if (cache && cache.email === me.email && Date.now() - cache.at < 600000) return Promise.resolve(cache.r);
