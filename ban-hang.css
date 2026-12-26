@@ -52,3 +52,57 @@
 .bh-ct { white-space: pre-line; }
 .bh-wm { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; display: flex; flex-wrap: wrap; gap: 60px 40px; padding: 40px 10px; transform: rotate(-24deg) scale(1.4); opacity: .09; }
 .bh-wm span { font-weight: 800; font-size: 14px; color: var(--navy); white-space: nowrap; }
+
+/* Lộ trình 4 chặng */
+.bh-stage { margin: 18px 0 6px; }
+.bh-stage-h { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+.bh-stage-h b { display: block; font-size: 17px; color: var(--navy); }
+.bh-stage-h small { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.bh-num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+
+/* Bác sĩ hỏi gì */
+.bh-faq { background: #fff; border: 2px solid var(--line); border-left: 7px solid var(--c); border-radius: 14px; margin-bottom: 10px; }
+.bh-faq summary { list-style: none; cursor: pointer; padding: 11px 36px 11px 13px; font-weight: 700; color: var(--navy); font-size: 15px; line-height: 1.4; position: relative; }
+.bh-faq summary::-webkit-details-marker { display: none; }
+.bh-faq summary::after { content: '+'; position: absolute; right: 13px; top: 8px; font-size: 22px; color: var(--c); font-weight: 900; }
+.bh-faq[open] summary::after { content: '–'; }
+.bh-faq-a { padding: 0 13px 12px; font-size: 14.5px; line-height: 1.55; }
+.bh-faq-a p { margin: 0 0 6px; }
+.bh-code { display: inline-block; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); font-weight: 800; border-radius: 8px; padding: 3px 9px; font-size: 13.5px; }
+
+/* Quy trình */
+.bh-flow { list-style: none; counter-reset: f; padding: 0; margin: 0 0 16px; }
+.bh-flow li { counter-increment: f; position: relative; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px 10px 52px; margin-bottom: 8px; }
+.bh-flow li::before { content: counter(f); position: absolute; left: 12px; top: 10px; width: 28px; height: 28px; border-radius: 50%; background: #8796A5; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.bh-flow li.hot { border-color: #F3C98B; background: #FFF9F0; }
+.bh-flow li.hot::before { background: #D9822B; }
+.bh-flow b { color: var(--navy); font-size: 15.5px; }
+.bh-flow p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+.bh-flow .bh-err { color: #B3412F; font-size: 13px; }
+
+/* Nội bộ: nhóm thu gọn */
+.bh-grp { background: #fff; border: 2px solid var(--line); border-radius: 14px; margin-bottom: 10px; }
+.bh-grp summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.bh-grp summary::-webkit-details-marker { display: none; }
+.bh-grp summary b { color: var(--navy); font-size: 15.5px; }
+.bh-grp summary em { font-style: normal; font-size: 12.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.bh-grp[open] summary { border-bottom: 2px solid var(--line); }
+.bh-grp .bh-box { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin: 0; }
+.bh-grp .bh-box:last-child { border-bottom: 0; }
+
+/* Bán hàng theo 7 bước */
+.bh-step { display: flex; gap: 12px; align-items: flex-start; text-decoration: none; background: #fff; border: 2px solid var(--line); border-left: 7px solid var(--c); border-radius: 16px; padding: 12px 13px; margin-bottom: 10px; box-shadow: 0 3px 0 var(--line); }
+.bh-step .bh-num { background: var(--c); flex: 0 0 auto; }
+.bh-step b { display: block; font-size: 16px; color: var(--navy); }
+.bh-step small { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+.bh-step em { display: inline-block; margin-top: 6px; font-style: normal; font-weight: 700; font-size: 12.5px; color: var(--c); }
+.bh-kv { margin-bottom: 12px; }
+.bh-card .bh-kv { margin: 6px 0 0; border-width: 1px; }
+.bh-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.bh-meta span { background: #F4F6FA; border-radius: 10px; padding: 6px 10px; font-size: 13.5px; color: var(--navy); }
+.bh-meta small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.bh-nav { display: flex; justify-content: space-between; gap: 10px; margin: 16px 0 8px; }
+.bh-nav .btn { flex: 1; text-align: center; }
+a.bh-who { text-decoration: none; }
+.bh-kv div.full { grid-template-columns: 1fr; }
+.bh-meta span { border: 1px solid var(--line); }

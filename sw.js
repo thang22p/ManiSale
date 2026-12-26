@@ -1,8 +1,8 @@
 /* Service worker: cho app chạy offline sau lần mở đầu tiên.
    Có mạng: luôn lấy bản mới nhất (network-first), lưu lại vào bộ nhớ đệm.
    Mất mạng hoặc hết phiên đăng nhập: dùng bản đã lưu. */
-var CACHE = 'hoc-mani-v9';
-var CORE = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'tra-cuu.js', 'tra-cuu.css', 'ban-hang.js', 'ban-hang.css', 'data/decks.js', 'data/lookup.js', 'data/assets.json',
+var CACHE = 'hoc-mani-v11';
+var CORE = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'tra-cuu.js', 'tra-cuu.css', 'ban-hang-data.js', 'ban-hang.js', 'ban-hang.css', 'data/decks.js', 'data/lookup.js', 'data/assets.json',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 
 self.addEventListener('install', function (e) {
