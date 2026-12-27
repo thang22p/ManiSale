@@ -670,7 +670,8 @@ body.gated .q-btn { display: none !important; }
 .hs-wrap { position: relative; }
 .hs-btn { display: none; }
 .ls-strip a, .ls-strip img { -webkit-user-drag: none; }
-@media (hover: hover) and (pointer: fine) {
+/* Máy tính có màn cảm ứng có thể báo là "cảm ứng": hiện nút theo cả bề rộng màn hình */
+@media (min-width: 700px), (any-pointer: fine) {
   .hs-btn { display: flex; position: absolute; top: calc(50% - 26px); z-index: 3; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 28px; line-height: 1; padding-bottom: 3px; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(31,56,100,.2); cursor: pointer; }
   .hs-btn.prev { left: 6px; }
   .hs-btn.next { right: 6px; }
