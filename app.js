@@ -1537,7 +1537,18 @@
     INTC = c;
     return c.p;
   }
-  window.ManiApp = { api: function (action, body) { return api(action, body); }, auth: function () { return auth; }, internal: internalLoad,
+  /* Ô tìm nhanh: thẻ của các bài Học (bỏ bảng mã và thuật ngữ vì tab Tra cứu đã có) */
+  function hocCorpus() {
+    var SKIP = { 'dao-sku': 1, 'chi-ma-all': 1, 'thuatngu-sp': 1 }, LOF = {}, out = [];
+    Object.keys(LESSON_BY).forEach(function (id) { var l = LESSON_BY[id]; dk(l).forEach(function (d) { if (!LOF[d]) LOF[d] = l; }); });
+    DECKS.forEach(function (d) {
+      if (SKIP[d.id] || d.hoc || d.on) return;
+      var l = LOF[d.id], tag = (l && l.chapter ? l.chapter.title + ' · ' : '') + d.title;
+      d.cards.forEach(function (c) { out.push({ sec: 'hoc', tag: tag, title: c.front, body: [c.back, c.detail || ''].filter(Boolean).join('\n'), href: '#/the/' + d.id, img: c.img || '' }); });
+    });
+    return out;
+  }
+  window.ManiApp = { api: function (action, body) { return api(action, body); }, auth: function () { return auth; }, internal: internalLoad, corpus: hocCorpus,
     logout: function (msg) { setAuth(null); if (msg) toast(msg); route(); },
     /* Cho tab Bán hàng dùng chung XP, chuỗi ngày, huy hiệu, âm thanh và pháo giấy */
     xp: function (n) { if (!(n > 0)) return; addXP(n); checkBadges().forEach(function (b) { toast('Huy hiệu mới: ' + b.name); }); updateTop(); },
@@ -1885,6 +1896,7 @@
     }
     if (path[0] === 'ho-so') return profile();
     if (path[0] === 'ban-hang' && window.BanHang) { setNav('ban-hang'); return window.BanHang.route(h.replace(/^ban-hang\/?/, '')); }
+    if (path[0] === 'tim' && window.Tim) { setNav('tim'); return window.Tim.route(h); }
     if (path[0] === 'tra-cuu' && window.TraCuu) { setNav('tra-cuu'); return window.TraCuu.route(h.replace(/^tra-cuu\/?/, '')); }
     home();
   }

@@ -355,5 +355,10 @@
     if (path[0] === 'thuat-ngu') return termsPage();
     home();
   }
-  window.TraCuu = { route: route };
+  /* Cho ô tìm nhanh: số kết quả và khối kết quả của bộ tìm Tra cứu */
+  function find(q) {
+    var r = search(q), n = r.knife.length + r.suture.length + r.term.length + r.cases.length + r.gauge.length + (r.needle ? 1 : 0) + (r.forceps ? 1 : 0) + (r.hook ? 1 : 0);
+    return { n: n, code: !!(r.knife.length || r.suture.length || r.needle || r.forceps || r.gauge.length), html: n ? resultsHTML(q) : '' };
+  }
+  window.TraCuu = { route: route, find: find };
 })();

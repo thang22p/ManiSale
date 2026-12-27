@@ -989,5 +989,45 @@
     if (path[0] === 'thau') return tenderPage();
     home();
   }
-  window.BanHang = { route: route };
+  /* ---------- Ô tìm nhanh: nội dung Bán hàng công khai, thêm nội bộ khi có quyền (r = dữ liệu NoiBo đã tải) ---------- */
+  function corpus(r) {
+    var out = [], GN = {};
+    (D.FAQ_GROUPS || []).forEach(function (g) { GN[g[0]] = g[1]; });
+    FAQ.forEach(function (f) { out.push({ sec: 'bh', tag: 'Bác sĩ hỏi gì · ' + (GN[f.g] || ''), title: f.q, body: [f.a, f.code || '', f.tip ? 'Lưu ý: ' + f.tip : ''].filter(Boolean).join('\n'), href: '#/ban-hang/bac-si-hoi' }); });
+    MSG.forEach(function (m) {
+      out.push({ sec: 'bh', tag: 'Thông điệp 30 giây', title: m.name + ': ' + m.line, href: '#/ban-hang/thong-diep',
+        body: ['Nói với: ' + m.who, 'Thông điệp: ' + m.say, 'Bằng chứng: ' + m.proof.join('; '), 'Câu hỏi mở: ' + m.ask, m.note ? 'Lưu ý: ' + m.note : ''].filter(Boolean).join('\n') });
+    });
+    CASES.forEach(function (c) { out.push({ sec: 'bh', tag: 'Bán theo ca mổ', title: c[0], body: 'Sản phẩm dùng: ' + COLS.filter(function (x, i) { return c[2][i]; }).join(', '), more: c[1], href: '#/ban-hang/ca-mo' }); });
+    if (!r || !r.ok) return out;
+    function add(sec, tag, x, href) { out.push({ sec: sec, tag: tag, title: x.t, body: x.c, href: href, int: 1 }); }
+    groupsOf(noiboRows(r)).forEach(function (G, k) { G.rows.forEach(function (x) { add('nb', 'Nội bộ · ' + strip(G.name), x, '#/ban-hang/noi-bo?g=' + k); }); });
+    groupsOf(tenderRows(r)).forEach(function (G, k) { G.rows.forEach(function (x) { add('nb', 'Thầu · ' + strip(G.name), x, '#/ban-hang/thau?g=' + k); }); });
+    sits(r).forEach(function (x) { add('bh', 'Tình huống' + (x.n ? ' · Bước ' + x.n : ''), x, '#/ban-hang/tinh-huong/' + x.i); });
+    function stepHref(x, add2) { var n = stepNum(x.g); return n ? '#/ban-hang/buoc/' + n + (add2 || '') : '#/ban-hang/quy-trinh'; }
+    rowsOf(r, /^Quy trình 7 bước/).forEach(function (x) { add('bh', 'Quy trình 7 bước', x, stepHref(x)); });
+    rowsOf(r, /^Cơ hội/).forEach(function (x) { add('bh', 'Cơ hội cần nhận ra', x, stepHref(x, '?x=co')); });
+    rowsOf(r, /^Kỹ năng/).forEach(function (x) { var s = String(x.g).replace(/^Kỹ năng\s*·?\s*/, ''); add('bh', 'Kỹ năng' + (s ? ' · ' + s : ''), x, '#/ban-hang/ky-nang'); });
+    rowsOf(r, /^Nhóm ra quyết định/).forEach(function (x) { add('bh', 'Nhóm ra quyết định', x, '#/ban-hang/nguoi'); });
+    rowsOf(r, /^Hướng bán/).forEach(function (x) { add('bh', 'Hướng bán', x, '#/ban-hang/huong'); });
+    rowsOf(r, /^Luyện tập/).forEach(function (x) { add('bh', 'Câu luyện', x, '#/ban-hang/luyen'); });
+    rowsOf(r, /^Nói như thật/).forEach(function (x) { add('bh', 'Nói như thật', x, '#/ban-hang/bac-si-hoi'); });
+    roleplays(r).forEach(function (m) {
+      if (!m.order.length) return;
+      var more = [];
+      Object.keys(m.turns).forEach(function (n) { var t = m.turns[n]; more.push(t.nar, t.say); t.opts.forEach(function (o) { more.push(o.say, o.doc); }); });
+      var nb = m.grp === NB_G;
+      out.push({ sec: nb ? 'nb' : 'bh', tag: nb ? 'Nhập vai nội bộ' : 'Nhập vai buổi gặp', title: m.name, href: '#/ban-hang/nhap-vai/' + m.k, int: 1, play: 1,
+        body: [['Người gặp', m.ctx['Người gặp']], ['Bạn đã biết', m.ctx['Bạn đã biết']], ['Mục tiêu', m.ctx['Mục tiêu']], ['Số lượt', m.order.length]]
+          .filter(function (p) { return p[1]; }).map(function (p) { return p[0] + ': ' + p[1]; }).join('\n'),
+        more: more.filter(Boolean).join('\n') });
+    });
+    r.rows.forEach(function (x) {
+      var h = /^Học · ([\w-]+) · (.+)$/.exec(x.g || ''), o = /^Ôn · ([\w-]+) · (.+)$/.exec(x.g || '');
+      if (h) add('hoc', 'Bài học · ' + h[2], x, '#/ly-thuyet/' + h[1]);
+      else if (o) add('hoc', 'Ôn vùng · ' + o[2], x, '#/vung/' + o[1]);
+    });
+    return out;
+  }
+  window.BanHang = { route: route, corpus: corpus };
 })();
