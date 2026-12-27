@@ -19,13 +19,19 @@
      Bài có hoc: true lấy nội dung từ thẻ NoiBo (nhóm "Học · <id> · <tên>"), chỉ hiện với người được cấp quyền. */
   var LAYOUT = {
     mat: { title: 'Giải phẫu và phẫu thuật mắt', sub: 'Cấu trúc nhãn cầu, các ca mổ và nơi từng sản phẩm MANI làm việc',
-      ids: ['mat-1', 'mat-2', 'mat-truoc', 'mat-sau', 'mat-g', 'mat-3', 'mat-4', 'mat-ca', 'mat-map', 'mat-pt'] },
+      ids: ['mat-1', 'gp-tq', 'gp-vo', 'gp-khoang', 'gp-goc', 'gp-ttt', 'gp-sau', 'gp-phu', 'gp-benh', 'mat-g', 'mat-ca', 'mat-map', 'mat-pt', 'mat-2', 'mat-3', 'mat-4'] },
     dao: { sub: 'Mã → cấu tạo → chức năng → nhìn hình nhận dao → câu hỏi',
       ids: ['dao-1', 'dao-ct', 'dao-2', 'dao-4', 'dao-nho', 'dao-5', 'dao-3', 'dao-6', 'dao-7'] }
   };
   var EXTRA_L = {
-    'mat-truoc': { title: 'Phần trước nhãn cầu', decks: ['hoc-mat-truoc'], types: ['mcq', 'tf'], hoc: true },
-    'mat-sau': { title: 'Phần sau nhãn cầu', decks: ['hoc-mat-sau'], types: ['mcq', 'tf'], hoc: true },
+    'gp-tq': { title: 'Tổng quan: 3 lớp vỏ, bán phần trước và sau', decks: ['hoc-gp-tq'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
+    'gp-vo': { title: 'Giác mạc, vùng rìa, củng mạc, kết mạc', decks: ['hoc-gp-vo'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
+    'gp-khoang': { title: 'Tiền phòng, hậu phòng, thủy dịch', decks: ['hoc-gp-khoang'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
+    'gp-goc': { title: 'Góc tiền phòng, vùng bè, nhãn áp', decks: ['hoc-gp-goc'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
+    'gp-ttt': { title: 'Thủy tinh thể, thể mi, pars plana', decks: ['hoc-gp-ttt'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
+    'gp-sau': { title: 'Dịch kính, võng mạc, hoàng điểm', decks: ['hoc-gp-sau'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
+    'gp-phu': { title: 'Cơ vận nhãn và mi mắt', decks: ['hoc-gp-phu'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
+    'gp-benh': { title: 'Bệnh lý và ca mổ tương ứng', decks: ['hoc-gp-benh'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
     'mat-g': { title: 'Cỡ G và thông số', decks: ['hoc-mat-gd', 'hoc-mat-g'], types: ['mcq', 'tf', 'match'], hoc: true, n: 15 },
     'mat-ca': { title: 'Các ca mổ MANI tham gia', decks: ['hoc-mat-ca'], types: ['mcq', 'tf', 'match'], hoc: true },
     'mat-map': { title: 'Sản phẩm theo vùng mắt', decks: ['hoc-mat-map'], types: ['mcq', 'tf', 'match'], hoc: true, n: 8 },
@@ -304,7 +310,8 @@
       '<path d="M462 226 L590 246" stroke="#E8C15A" stroke-width="34" stroke-linecap="round"/>' +
       '<circle cx="330" cy="200" r="150" fill="#FBF9F4" stroke="#C8D3DD" stroke-width="2"/>' +
       '<circle cx="330" cy="200" r="137" fill="#E4F1FA"/>' +
-      '<path d="M250 86 A139 139 0 1 1 250 314" stroke="#E07E8C" stroke-width="6" fill="none"/>' +
+      '<path d="M247.6 82.6 A143.5 143.5 0 1 1 247.6 317.4" stroke="#9C4A55" stroke-width="4" fill="none"/>' +
+      '<path d="M250 86 A139 139 0 1 1 250 314" stroke="#E07E8C" stroke-width="5" fill="none"/>' +
       '<ellipse cx="465" cy="192" rx="5" ry="9" fill="#B23A48"/>' +
       '<path d="M200 125 A81.25 81.25 0 0 0 200 275 L206 275 L206 125 Z" fill="#D3EAF7"/>' +
       '<path d="M200 125 A81.25 81.25 0 0 0 200 275" stroke="#6FAFD3" stroke-width="7" fill="none"/>' +
@@ -339,6 +346,75 @@
       if (d < bd) { bd = d; best = id; }
     });
     return bd < 75 * 75 ? best : null;
+  }
+
+  /* ===== Sơ đồ phóng to bán phần trước (góc trên của mặt cắt dọc, giác mạc bên trái) ===== */
+  var ZOOM_PTS = {
+    cornea: [62, 190], limbus: [148, 34], conj: [251, 15], sclera: [346, 26], ac: [120, 210], angle: [178, 64],
+    iris: [194, 190], pupil: [200, 262], pc: [218, 135], lens: [268, 245], ciliary: [224, 76], parsplana: [295, 44],
+    retina: [400, 60], vitreous: [355, 200]
+  };
+  var ZOOM_X = { trab: [176, 58], schlemm: [172, 47], zonule: [252, 132], capsule: [262, 175], choroid: [375, 41] };
+  var PART_VI = { limbus: 'Vùng rìa', angle: 'Góc tiền phòng', parsplana: 'Pars plana', choroid: 'Hắc mạc', trab: 'Vùng bè',
+    schlemm: 'Ống Schlemm', zonule: 'Dây chằng Zinn', capsule: 'Bao thủy tinh thể' };
+  var ZOOM_ONLY = { limbus: 1, angle: 1, trab: 1, schlemm: 1, zonule: 1, capsule: 1, parsplana: 1, pc: 1 };
+  function partName(id) { return EYE_BY[id] ? EYE_BY[id].vi : (PART_VI[id] || id); }
+  function wantZoom(parts) {
+    if (!parts || !parts.length) return false;
+    return parts.some(function (p) { return ZOOM_ONLY[p]; }) && parts.every(function (p) { return ZOOM_PTS[p] || ZOOM_X[p]; });
+  }
+  function zoomSVG(opts) {
+    opts = opts || {};
+    var mark = opts.mark || {};
+    var s = '<svg class="eye-svg zoom" viewBox="0 0 420 300" role="img" aria-label="Sơ đồ phóng to bán phần trước nhãn cầu">' +
+      '<path d="M44 300 Q54 132 158 56 Q275 30 420 40 L420 300 Z" fill="#DDEEFA"/>' +
+      '<path d="M270 176.4 Q300 110 330 45 L420 48 L420 300 L313.8 300 A52 115 0 0 0 270 176.4 Z" fill="#EEF3F8"/>' +
+      '<path d="M30 300 Q40 120 150 40 L158 56 Q54 132 44 300 Z" fill="#D3EAF7" stroke="#6FAFD3" stroke-width="2"/>' +
+      '<path d="M150 40 Q270 8 420 16 L420 40 Q275 30 158 56 Z" fill="#FBF9F4" stroke="#C8D3DD" stroke-width="2"/>' +
+      '<path d="M152 36 Q270 2 420 8" stroke="#5DB87A" stroke-width="3" fill="none"/>' +
+      '<path d="M330 42 Q375 40 420 43" stroke="#9C4A55" stroke-width="4" fill="none"/>' +
+      '<path d="M345 47 Q382 45 420 48" stroke="#E07E8C" stroke-width="5" fill="none"/>' +
+      '<path d="M186 52 Q260 38 330 39 L330 45 Q290 46 258 50 Q246 70 240 86 Q234 97 222 92 Q206 82 192 68 Z" fill="#B87333"/>' +
+      '<path d="M226 92 L252 178 M236 94 L262 175 M246 90 L272 177" stroke="#C9A96E" stroke-width="1.5"/>' +
+      '<ellipse cx="262" cy="290" rx="52" ry="115" fill="#FFF4CC" stroke="#E2C25E" stroke-width="2.5"/>' +
+      '<path d="M188 70 Q192 150 196 228 L206 228 Q204 150 200 72 Z" fill="#7A5230"/>' +
+      '<path d="M164 58 L188 64" stroke="#C59A3D" stroke-width="5" stroke-dasharray="2 2"/>' +
+      '<ellipse cx="172" cy="47" rx="6" ry="3.5" fill="#7FB3D5" stroke="#3C7FAE" stroke-width="1.5"/>';
+    var top = '';
+    Object.keys(ZOOM_PTS).concat(Object.keys(ZOOM_X)).forEach(function (id) {
+      var p = ZOOM_PTS[id] || ZOOM_X[id], cls = mark[id] || '';
+      if (!ZOOM_PTS[id] && !cls) return;
+      if (opts.labels || cls) {
+        s += '<g class="eye-pt ' + cls + '" data-part="' + id + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="8"/></g>';
+        if (cls === 'good' || (opts.labels && cls === 'sel')) {
+          var lx = p[0] + 12, anchor = 'start';
+          if (p[0] > 300) { lx = p[0] - 12; anchor = 'end'; }
+          top += '<g class="eye-pt ' + cls + '"><text x="' + lx + '" y="' + (p[1] + 18) + '" text-anchor="' + anchor + '">' + esc(partName(id)) + '</text></g>';
+        }
+      }
+    });
+    return s + top + '</svg>';
+  }
+  function zoomNearest(svg, evt) {
+    var pt = svg.createSVGPoint();
+    pt.x = evt.clientX; pt.y = evt.clientY;
+    var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    var best = null, bd = 1e9;
+    Object.keys(ZOOM_PTS).forEach(function (id) {
+      var q = ZOOM_PTS[id], d = Math.pow(q[0] - p.x, 2) + Math.pow(q[1] - p.y, 2);
+      if (d < bd) { bd = d; best = id; }
+    });
+    return bd < 60 * 60 ? best : null;
+  }
+  /* Video "Nhãn khoa trực quan" trên Training Hub, phát đúng đoạn theo mốc thời gian */
+  var VIDEO_BASE = 'https://manimedicalhanoi.github.io/Training-Hub/media/eye-surgery-explained/';
+  var VIDEOS = { ep01: ['ep01-ban-phan-truoc', 'Tập 1 · Bán phần trước'], ep02: ['ep02-ban-phan-sau', 'Tập 2 · Bán phần sau'] };
+  function secs(t) { var a = String(t).split(':').map(Number); return a.length === 2 ? a[0] * 60 + a[1] : +a[0]; }
+  function videoHTML(v) {
+    var m = /^(\w+)\s+([\d:.]+)\s*-\s*([\d:.]+)/.exec(v || ''), e = m && VIDEOS[m[1]];
+    if (!e) return '';
+    return '<figure class="th-video"><video controls playsinline preload="none" poster="' + VIDEO_BASE + e[0] + '.jpg" src="' + VIDEO_BASE + e[0] + '.mp4#t=' + secs(m[2]) + ',' + secs(m[3]) + '"></video>' +
+      '<figcaption>Video Nhãn khoa trực quan · ' + esc(e[1]) + ' · đoạn ' + esc(m[2]) + '–' + esc(m[3]) + '</figcaption></figure>';
   }
 
   /* ================= Tạo bài tập ================= */
@@ -411,7 +487,8 @@
       if (!wrongs.length) truth = true;
       ex.shown = truth ? card.back : rnd(wrongs);
       ex.truth = truth;
-      ex.text = fill(deck.tf || '{front}: {back}', card.ask || card.front, ex.shown);
+      var tq = card.ask || card.front;
+      ex.text = /\?\s*$/.test(tq) ? tq + ' Trả lời: ' + ex.shown : fill(deck.tf || '{front}: {back}', tq, ex.shown);
       ex.answer = truth ? 'Đúng' : 'Sai';
     } else if (type === 'type') {
       ex.text = 'Gõ mã của: ' + card.back;
@@ -434,9 +511,10 @@
     } else if (type === 'diagram') {
       var part = EYE_BY[card.part];
       ex.part = card.part;
-      ex.text = 'Chạm vào: ' + (part ? part.vi : card.front);
-      ex.sub = part ? part.en : '';
-      ex.answer = part ? part.vi : card.front;
+      ex.zoom = !!card.zoom;
+      ex.text = 'Chạm vào: ' + partName(card.part);
+      ex.sub = card.hint || (card.hoc ? 'Gợi ý: ' + card.back : (part && !card.zoom ? part.en : ''));
+      ex.answer = partName(card.part);
     }
     return ex;
   }
@@ -452,7 +530,7 @@
     if (type === 'pic' || type === 'choosepic') return !!(deck.pic && card.img);
     if (type === 'type') return !!deck.code;
     if (type === 'recall') return !!card.recall;
-    if (type === 'diagram') return !!(lesson && lesson.diagram && card.part);
+    if (type === 'diagram') return !!(lesson && lesson.diagram && card.part && (card.zoom ? ZOOM_PTS[card.part] : EYE_PTS[card.part]));
     if (type === 'match') return !!matchable(cardsOf(lesson, deck)) && card.front.length <= 48 && card.back.length <= 48 && !card.wrong;
     return false;
   }
@@ -675,6 +753,12 @@
         if (oc.front && oc.back && oc.wrong && oc.wrong.length) od.cards.push(oc);
         return;
       }
+      var sq = /^Thứ tự · ([\w-]+)$/.exec(x.g || '');
+      if (sq) {
+        var items = String(x.c || '').split('\n').map(function (ln) { var mm2 = /^\s*\d+\)\s*(.+?)(?:\s*::\s*(.+))?$/.exec(ln); return mm2 ? { t: mm2[1], d: mm2[2] || '' } : null; }).filter(Boolean);
+        if (items.length >= 3) (by.__seq || (by.__seq = [])).push({ id: 'nb-' + sq[1] + '-' + (by.__seq ? by.__seq.length : 0), lesson: sq[1], prompt: x.t, items: items });
+        return;
+      }
       var m = /^Học · ([\w-]+) · (.+)$/.exec(x.g || ''); if (!m) return;
       var id = 'hoc-' + m[1], q = HOC_Q[m[1]] || ['{front} là gì?', null];
       var d = by[id] || (by[id] = { id: id, title: m[2], group: 'Bài học nội bộ', desc: '', q: q[0], rq: q[1], tf: '{front}: {back}', cards: [], hoc: true });
@@ -683,6 +767,13 @@
       if (f['Vị trí']) c.parts = f['Vị trí'].split(/\s*,\s*/);
       if (f['Hình']) c.img = f['Hình'];
       if (f['Hỏi']) c.ask = f['Hỏi'];
+      else if (/\?\s*$/.test(c.front)) c.ask = c.front;
+      if (f['Chạm']) { c.part = f['Chạm']; c.zoom = /gần|phóng/i.test(f['Sơ đồ'] || '') || !!ZOOM_ONLY[c.part]; c.hoc = true; }
+      if (f['Gợi ý chạm']) c.hint = f['Gợi ý chạm'];
+      if (/gần|phóng/i.test(f['Sơ đồ'] || '')) c.zoomVis = true;
+      if (f['Video']) c.video = f['Video'];
+      if (/^có$/i.test(f['Chỉ hỏi'] || '')) c.quizOnly = true;
+      c.facts = ['Ở đâu', 'Đặc điểm', 'Chức năng', 'Trong ca mổ', 'Sản phẩm MANI'].filter(function (k) { return f[k]; }).map(function (k) { return [k, f[k]]; });
       if (f['Sai']) c.wrong = f['Sai'].split(/\s*\|\s*/).filter(Boolean);
       if (c.front && c.back) d.cards.push(c);
     });
@@ -695,6 +786,12 @@
     window.ManiApp.internal().then(function (r) {
       if (!r || !r.ok) { HOC.state = r && r.denied ? 'denied' : 'off'; return; }
       var by = hocDecks(r.rows);
+      (by.__seq || []).forEach(function (sq) {
+        SEQ_BY[sq.id] = sq;
+        var L2 = EXTRA_L[sq.lesson];
+        if (L2 && (L2.seq || []).indexOf(sq.id) < 0) (L2.seq = L2.seq || []).push(sq.id);
+      });
+      delete by.__seq;
       Object.keys(by).forEach(function (id) {
         if (!by[id].cards.length) return;
         if (by[id].on) { BY_ID[id] = by[id]; return; }
@@ -716,9 +813,9 @@
   var T = null;
   function theoryList(l) {
     var out = [];
-    dk(l).forEach(function (id) { var d = BY_ID[id]; cardsOf(l, d).forEach(function (c) { out.push({ d: d, c: c }); }); });
+    dk(l).forEach(function (id) { var d = BY_ID[id]; cardsOf(l, d).forEach(function (c) { if (!c.quizOnly) out.push({ d: d, c: c }); }); });
     var total = out.length;
-    if (out.length > 16) { var st = out.length / 16, pick = []; for (var i = 0; i < 16; i++) pick.push(out[Math.floor(i * st)]); out = pick; }
+    if (!l.hoc && out.length > 16) { var st = out.length / 16, pick = []; for (var i = 0; i < 16; i++) pick.push(out[Math.floor(i * st)]); out = pick; }
     return { list: out, total: total };
   }
   function theoryCount(l) { return theoryList(l).list.length; }
@@ -754,7 +851,12 @@
   }
   function visualOf(d, c) {
     var parts = c.parts || (c.part ? [c.part] : null);
-    if (parts) { var m = {}; parts.forEach(function (p) { m[p] = 'good'; }); return '<div class="eye-box th-eye">' + eyeSVG({ mark: m }) + '</div>'; }
+    if (parts) {
+      var m = {}; parts.forEach(function (p) { m[p] = 'good'; });
+      var zm = wantZoom(parts) || (c.zoomVis && parts.every(function (p) { return ZOOM_PTS[p] || ZOOM_X[p]; }));
+      var dia = '<div class="eye-box th-eye">' + (zm ? zoomSVG({ mark: m }) : eyeSVG({ mark: m })) + '</div>';
+      return c.img ? '<div class="th-imgs"><img src="' + esc(c.img) + '" alt=""></div>' + dia : dia;
+    }
     var k = knifeKey(d, c); if (k) return knifeSVG(k);
     if (c.img) return '<div class="th-imgs"><img src="' + esc(c.img) + '" alt="">' + (c.img2 && c.img2 !== c.img ? '<img src="' + esc(c.img2) + '" alt="">' : '') + '</div>' +
       (c.recall ? '<span class="th-color" style="--h:' + esc(c.recall.hex) + '">Cán màu ' + esc(c.recall.color.toLowerCase()) + '</span>' : '');
@@ -762,12 +864,16 @@
     return '';
   }
   function cardSlide(d, c) {
-    var v = visualOf(d, c);
+    var v = visualOf(d, c), en = c.en, det = c.detail;
+    /* Thẻ công khai ghi tên tiếng Anh ở đầu phần chi tiết ("Cornea. ..."): chuyển xuống cuối thẻ */
+    var me = !en && det ? /^([A-Z][A-Za-z' ]{2,30})\.\s+(.*)$/.exec(det) : null;
+    if (me) { en = me[1]; det = me[2]; }
     return (v ? '<div class="th-vis">' + v + '</div>' : '') +
       '<div class="th-kick">' + esc(d.title) + '</div><h2 class="th-front">' + esc(c.front) + '</h2>' +
-      (c.en ? '<div class="th-en">' + esc(c.en) + '</div>' : '') +
       '<div class="th-back">' + esc(c.back) + '</div>' +
-      detailHTML(c.detail) + (c.tbl || []).map(tableHTML).join('') +
+      (c.facts && c.facts.length ? '<dl class="th-facts">' + c.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+      detailHTML(det) + (c.tbl || []).map(tableHTML).join('') + videoHTML(c.video) +
+      (en ? '<div class="th-en"><span>Tiếng Anh</span> ' + esc(en) + '</div>' : '') +
       (c.src ? '<div class="th-src">Căn cứ: ' + esc(c.src) + '</div>' : '');
   }
   /* "Bảng: Tiêu đề :: cột A | cột B ; ô | ô ; ... :: Nguồn: ..." → bảng nhỏ trong thẻ lý thuyết */
@@ -1006,16 +1112,16 @@
       drawOrd();
     } else if (ex.type === 'diagram') {
       h += (ex.sub ? '<p class="ex-sub">' + esc(ex.sub) + '</p>' : '') +
-        '<div class="eye-box" id="eye-box">' + eyeSVG() + '</div><p class="hint">Chạm vào vị trí trên hình, rồi bấm Kiểm tra.</p>';
+        '<div class="eye-box" id="eye-box">' + (ex.zoom ? zoomSVG() : eyeSVG()) + '</div><p class="hint">' + (ex.zoom ? 'Hình phóng to góc trên phần trước nhãn cầu, giác mạc ở bên trái. ' : '') + 'Chạm vào vị trí trên hình, rồi bấm Kiểm tra.</p>';
       render(lessonFrame(h, ex));
       var box = document.getElementById('eye-box');
       box.addEventListener('click', function (e) {
         if (box.classList.contains('done')) return;
-        var id = eyeNearest(box.querySelector('svg'), e);
+        var id = ex.zoom ? zoomNearest(box.querySelector('svg'), e) : eyeNearest(box.querySelector('svg'), e);
         if (!id) return;
         sel = id; sfx.tap();
         var m = {}; m[id] = 'sel';
-        box.innerHTML = eyeSVG({ mark: m });
+        box.innerHTML = ex.zoom ? zoomSVG({ mark: m }) : eyeSVG({ mark: m });
         setCheckable(true);
       });
     }
@@ -1075,7 +1181,7 @@
       ok = sel === ex.part;
       var m = {}; if (!ok && sel) m[sel] = 'bad'; m[ex.part] = 'good';
       var box = document.getElementById('eye-box');
-      box.innerHTML = eyeSVG({ mark: m }); box.classList.add('done');
+      box.innerHTML = ex.zoom ? zoomSVG({ mark: m }) : eyeSVG({ mark: m }); box.classList.add('done');
     } else {
       ok = sel === ex.answer;
       var opts = ex.type === 'tf' ? ['Đúng', 'Sai'] : ex.options;
@@ -1129,7 +1235,7 @@
     save();
     var detail = '';
     if (ex.type === 'order') detail = ex.items.map(function (x, k) { return '<b>' + (k + 1) + '.</b> ' + esc(x.t) + (x.d ? ' <span class="muted">(' + esc(x.d) + ')</span>' : ''); }).join('<br>');
-    else if (ex.type === 'diagram') { var p = EYE_BY[ex.part]; detail = p ? '<b>' + esc(p.vi) + '</b> (' + esc(p.en) + '): ' + esc(p.d) : ''; }
+    else if (ex.type === 'diagram') { var p = EYE_BY[ex.part]; detail = ex.card && ex.card.hoc ? '<b>' + esc(partName(ex.part)) + '</b>: ' + esc(ex.card.back) : (p ? '<b>' + esc(p.vi) + '</b> (' + esc(p.en) + '): ' + esc(p.d) : ''); }
     else if (ex.type === 'match') detail = ex.pairs.map(function (c) { return '<b>' + esc(c.front) + '</b>: ' + esc(c.back); }).join('<br>');
     else if (ex.type === 'recall') detail = '<span class="rc-ans"><img src="' + esc(ex.card.img2 || ex.card.img) + '" alt=""><span><b>' + esc(ex.card.front) + '</b> · cán ' + esc(ex.card.recall.color.toLowerCase()) +
       '<i class="rc-dot" style="background:' + ex.card.recall.hex + '"></i><br>' + esc(ex.card.back) + '</span></span>';
