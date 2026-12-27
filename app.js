@@ -559,7 +559,7 @@
       if (open) {
         html += '<div class="ch-body"><div class="ch-steps"><span>' + icon('book', 14) + ' Lý thuyết</span><i></i><span>' + icon('target', 14) + ' Kiểm tra</span><i></i>' +
           '<span>' + icon('cards', 14) + ' Ôn tập</span><i></i><span>' + icon('chest', 14) + ' Kiểm tra chặng</span></div>' +
-          '<div class="ls-strip" data-strip>';
+          '<div class="hs-wrap"><button class="hs-btn prev" aria-label="Xem bài trước" hidden>‹</button><button class="hs-btn next" aria-label="Xem bài sau" hidden>›</button><div class="ls-strip" data-strip>';
         ch.lessons.forEach(function (l, i) {
           var st = store.stars[l.id] || 0, op = unlocked(l), isCur = current === l, im = lessonImg(l), sn = seen(l);
           html += '<div class="lcard' + (st ? ' done' : '') + (op ? '' : ' locked') + (isCur ? ' current' : '') + '" style="--i:' + i + '">' +
@@ -572,7 +572,7 @@
             '<a class="lc-step' + (st ? ' ok' : '') + (sn ? '' : ' wait') + '" href="' + (op ? '#/bai/' + l.id : '#/khoa') + '">' + (st ? icon('check', 12) : '2') + ' Kiểm tra</a>' +
             '</div></div>';
         });
-        html += '</div>';
+        html += '</div></div>';
         if (ch.hidden) {
           html += '<div class="ch-lock">' + icon('lock', 16) + '<span>' +
             (HOC.state === 'loading' || (auth && !HOC.state) ? 'Đang tải ' + ch.hidden + ' bài nội bộ…' :
@@ -603,12 +603,36 @@
     app.querySelectorAll('[data-strip]').forEach(function (st) {
       var c = st.querySelector('.lcard.current') || st.querySelector('.lcard:not(.done)');
       if (c) st.scrollLeft = Math.max(0, c.offsetLeft - 16);
+      hScroll(st);
     });
     if (scrollTo) {
       var el = document.getElementById('ch-' + scrollTo);
       if (el) el.scrollIntoView({ block: 'start' });
     }
     loadHoc();
+  }
+  /* Hàng cuộn ngang trên máy tính: nút ‹ ›, giữ chuột kéo, thanh cuộn mảnh (điện thoại vẫn vuốt như cũ) */
+  function hScroll(st) {
+    var wrap = st.parentNode, prev = wrap.querySelector('.hs-btn.prev'), next = wrap.querySelector('.hs-btn.next');
+    function upd() { if (!st.isConnected) return; var m = st.scrollWidth - st.clientWidth; prev.hidden = st.scrollLeft <= 4; next.hidden = m <= 4 || st.scrollLeft >= m - 4; }
+    function go(d) { st.scrollBy({ left: d * Math.max(st.clientWidth * 0.8, 170), behavior: 'smooth' }); }
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    st.addEventListener('scroll', upd, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(upd).observe(st);
+    upd();
+    var down = null, moved = false;
+    st.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    st.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = { x: e.clientX, l: st.scrollLeft, id: e.pointerId }; moved = false; });
+    st.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - down.x;
+      if (!moved && Math.abs(dx) > 6) { moved = true; st.classList.add('dragging'); try { st.setPointerCapture(down.id); } catch (er) { /* bỏ qua */ } }
+      if (moved) st.scrollLeft = down.l - dx;
+    });
+    function end() { if (!down) return; down = null; if (moved) setTimeout(function () { st.classList.remove('dragging'); moved = false; }, 0); }
+    st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+    st.addEventListener('click', function (e) { if (st.classList.contains('dragging')) { e.preventDefault(); e.stopPropagation(); } }, true);
   }
   function seen(l) { return !!(store.seen[l.id] || store.stars[l.id]); }
   function isOpen(ch, cur) {
