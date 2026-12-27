@@ -19,7 +19,7 @@
      Bài có hoc: true lấy nội dung từ thẻ NoiBo (nhóm "Học · <id> · <tên>"), chỉ hiện với người được cấp quyền. */
   var LAYOUT = {
     mat: { title: 'Giải phẫu và phẫu thuật mắt', sub: 'Cấu trúc nhãn cầu, các ca mổ và nơi từng sản phẩm MANI làm việc',
-      ids: ['mat-1', 'gp-tq', 'gp-vo', 'gp-khoang', 'gp-goc', 'gp-ttt', 'gp-sau', 'gp-phu', 'gp-benh', 'mat-g', 'mat-ca', 'mat-map', 'mat-pt', 'mat-2', 'mat-3', 'mat-4'] },
+      ids: ['mat-1', 'gp-tq', 'gp-vo', 'gp-khoang', 'gp-goc', 'gp-ttt', 'gp-sau', 'gp-phu', 'gp-benh', 'ca-phaco', 'mat-g', 'mat-ca', 'mat-map', 'mat-pt', 'mat-2', 'mat-3', 'mat-4'] },
     dao: { sub: 'Mã → cấu tạo → chức năng → nhìn hình nhận dao → câu hỏi',
       ids: ['dao-1', 'dao-ct', 'dao-2', 'dao-4', 'dao-nho', 'dao-5', 'dao-3', 'dao-6', 'dao-7'] }
   };
@@ -32,6 +32,7 @@
     'gp-sau': { title: 'Dịch kính, võng mạc, hoàng điểm', decks: ['hoc-gp-sau'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
     'gp-phu': { title: 'Cơ vận nhãn và mi mắt', decks: ['hoc-gp-phu'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
     'gp-benh': { title: 'Bệnh lý và ca mổ tương ứng', decks: ['hoc-gp-benh'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
+    'ca-phaco': { title: 'Ca mổ mô phỏng: Phaco', decks: ['hoc-ca-phaco'], types: ['mcq', 'tf'], hoc: true, sim: 'phaco', n: 12 },
     'mat-g': { title: 'Cỡ G và thông số', decks: ['hoc-mat-gd', 'hoc-mat-g'], types: ['mcq', 'tf', 'match'], hoc: true, n: 15 },
     'mat-ca': { title: 'Các ca mổ MANI tham gia', decks: ['hoc-mat-ca'], types: ['mcq', 'tf', 'match'], hoc: true },
     'mat-map': { title: 'Sản phẩm theo vùng mắt', decks: ['hoc-mat-map'], types: ['mcq', 'tf', 'match'], hoc: true, n: 8 },
@@ -759,6 +760,7 @@
         if (items.length >= 3) (by.__seq || (by.__seq = [])).push({ id: 'nb-' + sq[1] + '-' + (by.__seq ? by.__seq.length : 0), lesson: sq[1], prompt: x.t, items: items });
         return;
       }
+      if (simRows(by, x, f)) return;
       var m = /^Học · ([\w-]+) · (.+)$/.exec(x.g || ''); if (!m) return;
       var id = 'hoc-' + m[1], q = HOC_Q[m[1]] || ['{front} là gì?', null];
       var d = by[id] || (by[id] = { id: id, title: m[2], group: 'Bài học nội bộ', desc: '', q: q[0], rq: q[1], tf: '{front}: {back}', cards: [], hoc: true });
@@ -792,6 +794,8 @@
         if (L2 && (L2.seq || []).indexOf(sq.id) < 0) (L2.seq = L2.seq || []).push(sq.id);
       });
       delete by.__seq;
+      Object.keys(by.__sim || {}).forEach(function (k) { SIM[k] = by.__sim[k]; });
+      delete by.__sim;
       Object.keys(by).forEach(function (id) {
         if (!by[id].cards.length) return;
         if (by[id].on) { BY_ID[id] = by[id]; return; }
@@ -801,12 +805,190 @@
       HOC.state = 'ok';
       buildPath();
     }, function () { HOC.state = 'off'; }).then(function () {
-      if (L || T) return;
+      if (L || T || S) return;
       var h = location.hash.replace(/^#\/?/, '');
       if (h === '') { var y = window.scrollY; home(); window.scrollTo(0, y); }
       else if (/^(bai|ly-thuyet)\//.test(h) && HOC.wait) { HOC.wait = 0; route(); }
       else if (/^(on-tap|vung\/)/.test(h)) { var y2 = window.scrollY; route(); window.scrollTo(0, y2); }
     });
+  }
+
+  /* ================= Ca mổ mô phỏng: xem từng bước như đứng cạnh bác sĩ =================
+     Nội dung từng bước lấy từ thẻ NoiBo (nhóm "Ca mổ · <id> · <tên>"). Ở đây chỉ có hình vẽ và khung hiển thị. */
+  var SIM = {};
+  var SIM_IMG = [[/^MSP/, 'img/dao/msp-knife.webp'], [/^MST/, 'img/dao/mst-knife.webp'], [/SH\b/, 'img/dao/msl-sh.webp'], [/AB\b/, 'img/dao/msl-ab.webp'],
+    [/^MSL/, 'img/dao/msl-knife.webp'], [/^MRS/, 'img/dao/mrs-knife.webp'], [/^MCU|^MCD|^MCS/, 'img/dao/mcu-knife.webp'], [/^MDP/, 'img/dao/mdp.webp'],
+    [/^MTH|^Móc/, 'img/nhan-khoa/hook-product.webp'], [/^14\d\d|^20\d\d|Nylon/, 'img/chi/p-nylon.webp']];
+  function simImg(code) { for (var i = 0; i < SIM_IMG.length; i++) if (SIM_IMG[i][0].test(code)) return SIM_IMG[i][1]; return ''; }
+  var C0 = { x: 160, y: 110 }, PT = { side: [124, 48, 60], main: [88, 110, 0] };
+  function tool(kind, at, cls, from) {
+    var p = PT[at] || at, body;
+    if (kind === 'msp') body = '<path d="M0 0 L-9 -3 L-9 3 Z" fill="#cfd6de" stroke="#7d8894" stroke-width=".8"/><rect x="-40" y="-1.2" width="31" height="2.4" fill="#9aa5b1"/><rect x="-92" y="-4" width="52" height="8" rx="3" fill="#5d6b7a"/>';
+    else if (kind === 'msl') body = '<path d="M0 0 L-7 -6 L-15 -6 L-15 6 L-7 6 Z" fill="#cfd6de" stroke="#7d8894" stroke-width=".8"/><rect x="-44" y="-1.4" width="29" height="2.8" fill="#9aa5b1"/><rect x="-96" y="-4" width="52" height="8" rx="3" fill="#5d6b7a"/>';
+    else if (kind === 'can') body = '<rect x="-60" y="-1.3" width="60" height="2.6" rx="1.3" fill="#b9c2cc" stroke="#7d8894" stroke-width=".5"/><rect x="-92" y="-4.5" width="32" height="9" rx="3" fill="#8fb3d6"/>';
+    else if (kind === 'phaco') body = '<rect x="-70" y="-3" width="70" height="6" rx="2" fill="#d7dde3" stroke="#7d8894" stroke-width=".6"/><rect x="-70" y="-4.5" width="40" height="9" rx="3" fill="#a9bccd"/><rect x="-104" y="-7" width="36" height="14" rx="5" fill="#5d6b7a"/>';
+    else if (kind === 'chop') body = '<path d="M0 0 l2 5" stroke="#7d8894" stroke-width="2" stroke-linecap="round"/><rect x="-62" y="-1.1" width="62" height="2.2" fill="#9aa5b1"/><rect x="-94" y="-3.5" width="32" height="7" rx="3" fill="#7a8796"/>';
+    else if (kind === 'ia') body = '<rect x="-66" y="-2.6" width="66" height="5.2" rx="2.4" fill="#d7dde3" stroke="#7d8894" stroke-width=".6"/><circle cx="-4" cy="0" r="1.2" fill="#5d6b7a"/><rect x="-100" y="-6" width="36" height="12" rx="5" fill="#6f8aa3"/>';
+    else if (kind === 'inj') body = '<path d="M0 -3 L-10 -5 L-10 5 L0 3 Z" fill="#e7ebef" stroke="#7d8894" stroke-width=".6"/><rect x="-80" y="-6" width="70" height="12" rx="4" fill="#eef2f6" stroke="#9aa5b1"/><rect x="-104" y="-3" width="26" height="6" rx="2" fill="#9aa5b1"/>';
+    else if (kind === 'hook') body = '<path d="M-8 0 q8 0 8 6" fill="none" stroke="#5d6b7a" stroke-width="1.8" stroke-linecap="round"/><rect x="-140" y="-1.1" width="132" height="2.2" fill="#9aa5b1"/><rect x="-172" y="-3.5" width="32" height="7" rx="3" fill="#7a8796"/>';
+    return '<g transform="translate(' + p[0] + ',' + p[1] + ') rotate(' + (p[2] || 0) + ')"><g class="' + cls + '" style="--from:' + (from || -70) + 'px">' + body + '</g></g>';
+  }
+  function eyeTop(o) {
+    o = o || {};
+    var pr = o.dil ? 46 : 30, s = '<rect width="320" height="220" fill="#1f2733"/><circle cx="160" cy="110" r="102" fill="#f5f0ea"/>' +
+      '<g opacity=".35" stroke="#d98a8a" stroke-width=".8" fill="none"><path d="M70 70 q20 10 30 30"/><path d="M250 150 q-18 -6 -28 -26"/><path d="M80 160 q16 -4 26 -20"/></g>' +
+      '<circle cx="160" cy="110" r="74" fill="#e9f3f8" stroke="#c4b4a0" stroke-width="2"/>' +
+      '<g class="' + (o.pupAnim ? 'sim-dilate' : '') + '"><circle cx="160" cy="110" r="70" fill="#7b5a3d"/>' +
+      '<g stroke="#5e432c" stroke-width="1" opacity=".55">' + [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(function (a) { var r1 = pr + 2, r2 = 68, c = Math.cos(a * Math.PI / 180), si = Math.sin(a * Math.PI / 180); return '<line x1="' + (160 + r1 * c).toFixed(1) + '" y1="' + (110 + r1 * si).toFixed(1) + '" x2="' + (160 + r2 * c).toFixed(1) + '" y2="' + (110 + r2 * si).toFixed(1) + '"/>'; }).join('') + '</g>' +
+      '<circle class="sim-pupil" cx="160" cy="110" r="' + pr + '" fill="#121417"/></g>';
+    if (o.cat) s += '<circle class="' + (o.catCls || '') + '" cx="160" cy="110" r="' + (pr - 3) + '" fill="#d9c79a" opacity=".85"/>';
+    if (o.nuc) s += o.nuc;
+    s += '<ellipse cx="138" cy="88" rx="16" ry="9" fill="#fff" opacity=".28" transform="rotate(-30 138 88)"/>';
+    if (o.spec) s += '<g class="sim-fade d1" fill="none" stroke="#9aa5b1" stroke-width="3" stroke-linecap="round"><path d="M80 34 q80 -30 160 0"/><path d="M80 186 q80 30 160 0"/></g>';
+    return s;
+  }
+  function lbl(x, y, t, anchor, cls) { return '<text class="sim-lbl ' + (cls || '') + '" x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'start') + '">' + esc(t) + '</text>'; }
+  function cut(at, len, cls) {
+    var p = PT[at], a = Math.atan2(p[1] - 110, p[0] - 160), d = len / 2 / 74;
+    var x1 = 160 + 74 * Math.cos(a - d), y1 = 110 + 74 * Math.sin(a - d), x2 = 160 + 74 * Math.cos(a + d), y2 = 110 + 74 * Math.sin(a + d);
+    return '<path class="sim-draw ' + (cls || '') + '" pathLength="1" d="M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' A74 74 0 0 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '" fill="none" stroke="#d6453d" stroke-width="3.2" stroke-linecap="round"/>';
+  }
+  function crossBase() {
+    return '<rect width="320" height="150" fill="#f1f8fc"/>' +
+      '<path d="M0 112 Q120 40 320 22 L320 52 Q130 72 20 150 L0 150 Z" fill="#d8e9f3" stroke="#93b3c6" stroke-width="1.2"/>' +
+      '<path d="M0 112 Q14 104 26 100 L40 150 L0 150 Z" fill="#efe9e1" stroke="#cdbfae"/>' +
+      '<rect x="200" y="132" width="120" height="8" rx="4" fill="#7b5a3d"/>' +
+      lbl(250, 16, 'Mặt ngoài giác mạc', 'middle') + lbl(232, 44, 'Nhu mô', 'middle', 'mut') + lbl(268, 104, 'Tiền phòng', 'middle', 'mut') + lbl(4, 88, 'Vùng rìa', 'start', 'mut') + lbl(316, 147, 'Mống mắt', 'end', 'mut');
+  }
+  function simScene(key) {
+    var top = '', cross = '';
+    if (key === 'overview') top = eyeTop({ dil: true, cat: true }) + cut('side', 7, 'still') + cut('main', 16, 'still') +
+      '<circle class="sim-pulse" cx="124" cy="48" r="7" fill="none" stroke="#d6453d" stroke-width="1.5"/><circle class="sim-pulse d1" cx="88" cy="110" r="10" fill="none" stroke="#d6453d" stroke-width="1.5"/>' +
+      lbl(112, 24, 'Cổng bên ~1 mm', 'end') + lbl(6, 140, 'Đường rạch chính', 'start') + lbl(314, 200, 'Thủy tinh thể đục', 'end', 'mut');
+    else if (key === 'prep') top = eyeTop({ dil: true, cat: true, pupAnim: true, spec: true }) + lbl(160, 16, 'Vành mi giữ hai mi mở', 'middle') + lbl(160, 214, 'Đồng tử giãn rộng', 'middle');
+    else if (key === 'sideport') {
+      top = eyeTop({ dil: true, cat: true }) + tool('msp', [126, 51, 60], 'sim-stab', -70) + cut('side', 7, 'd2') + lbl(112, 24, 'Cổng bên ~1 mm', 'end');
+      cross = crossBase() + '<path class="sim-draw d2" pathLength="1" d="M33 104.6 L47.6 132" stroke="#d6453d" stroke-width="3" stroke-linecap="round"/>' +
+        '<g transform="translate(52,140) rotate(62)"><g class="sim-stab" style="--from:-80px"><path d="M0 0 L-12 -4 L-12 4 Z" fill="#cfd6de" stroke="#7d8894" stroke-width=".8"/><rect x="-70" y="-1.6" width="58" height="3.2" fill="#9aa5b1"/></g></g>' +
+        lbl(60, 116, 'Cổng xuyên qua vùng rìa vào tiền phòng', 'start');
+    } else if (key === 'ovd') top = eyeTop({ dil: true, cat: true }) + cut('side', 7, 'still') + '<circle class="sim-grow" cx="160" cy="110" r="70" fill="#5aa9e6" opacity=".28"/>' + tool('can', [128, 55, 60], 'sim-enter', -60) + lbl(160, 214, 'Chất nhầy đầy tiền phòng', 'middle');
+    else if (key === 'main') {
+      top = eyeTop({ dil: true, cat: true }) + cut('side', 7, 'still') + tool('msl', [92, 110, 0], 'sim-stab', -70) + cut('main', 16, 'd2') + lbl(6, 140, 'Đường rạch chính', 'start');
+      cross = crossBase() + '<path class="sim-draw d2" pathLength="1" d="M84 77.6 L150 86.5" stroke="#d6453d" stroke-width="3" stroke-linecap="round"/>' +
+        '<g transform="translate(150,86.5) rotate(7.7)"><g class="sim-stab" style="--from:-110px"><path d="M8 0 L-2 -7 L-14 -7 L-14 7 L-2 7 Z" fill="#cfd6de" stroke="#7d8894" stroke-width=".8"/><rect x="-120" y="-2" width="106" height="4" fill="#9aa5b1"/></g></g>' +
+        '<g class="sim-fade d3" stroke="#2f855a" stroke-width="2" fill="#2f855a"><path d="M118 122 l4 -26"/><path d="M122 96 l-4 6 l7 1 z"/><path d="M140 124 l3 -26"/><path d="M143 98 l-4 6 l7 1 z"/></g>' +
+        lbl(44, 66, 'Miệng ngoài', 'start') + lbl(156, 100, 'Miệng trong', 'start') + lbl(150, 144, 'Nhãn áp ép kín, tự đóng', 'start', 'ok d3');
+    } else if (key === 'ccc') top = eyeTop({ dil: true, cat: true }) + cut('side', 7, 'still') + cut('main', 16, 'still') +
+      '<circle class="sim-draw slow" pathLength="1" cx="160" cy="110" r="30" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="1 0"/>' +
+      '<circle class="sim-fade d3" cx="160" cy="110" r="29" fill="#e9dcb6"/>' + tool('chop', [134, 92, 40], 'sim-enter', -50) + lbl(160, 214, 'Cửa sổ tròn trên bao trước', 'middle');
+    else if (key === 'hydro') top = eyeTop({ dil: true, cat: true, nuc: '<g class="sim-spin"><circle cx="160" cy="110" r="26" fill="#c7b27c"/><line x1="160" y1="88" x2="160" y2="132" stroke="#9f8a55" stroke-width="2"/></g>' }) +
+      '<circle class="sim-wave" cx="160" cy="110" r="38" fill="none" stroke="#5aa9e6" stroke-width="2.5"/><circle class="sim-wave d1" cx="160" cy="110" r="38" fill="none" stroke="#5aa9e6" stroke-width="2"/>' +
+      tool('can', [138, 80, 55], 'sim-enter', -50) + lbl(160, 214, 'Nhân tách khỏi bao, xoay tự do', 'middle');
+    else if (key === 'phaco') top = eyeTop({ dil: true, cat: true, catCls: 'sim-out late', nuc:
+      '<g><path class="sim-out q1" d="M160 110 L160 84 A26 26 0 0 1 186 110 Z" fill="#c7b27c" stroke="#fff" stroke-width="1"/><path class="sim-out q2" d="M160 110 L186 110 A26 26 0 0 1 160 136 Z" fill="#c7b27c" stroke="#fff" stroke-width="1"/>' +
+      '<path class="sim-out q3" d="M160 110 L160 136 A26 26 0 0 1 134 110 Z" fill="#c7b27c" stroke="#fff" stroke-width="1"/><path class="sim-out q4" d="M160 110 L134 110 A26 26 0 0 1 160 84 Z" fill="#c7b27c" stroke="#fff" stroke-width="1"/></g>' }) +
+      tool('phaco', [140, 110, 0], 'sim-enter', -60) + tool('chop', [146, 88, 60], 'sim-enter', -60) + lbl(6, 140, 'Đầu Phaco', 'start') + lbl(6, 24, 'Chopper qua cổng bên', 'start') + lbl(160, 214, 'Chia nhỏ và hút nhân', 'middle');
+    else if (key === 'ia') top = eyeTop({ dil: true }) + '<circle cx="160" cy="110" r="40" fill="#eef2f4" stroke="#c9d3da" stroke-width="1.5"/>' +
+      '<circle class="sim-out late" cx="160" cy="110" r="34" fill="none" stroke="#e0d2a6" stroke-width="9" opacity=".9"/>' + tool('ia', [138, 110, 0], 'sim-enter', -60) + lbl(160, 214, 'Bao sau sạch và còn nguyên', 'middle');
+    else if (key === 'iol') top = eyeTop({ dil: true }) + '<circle cx="160" cy="110" r="40" fill="#eef2f4" stroke="#c9d3da" stroke-width="1.5"/>' + tool('inj', [96, 110, 0], 'sim-enter', -50) +
+      '<g class="sim-iol"><circle cx="160" cy="110" r="17" fill="#e8f4fb" stroke="#5aa9e6" stroke-width="1.6"/><path d="M174 101 q20 -6 22 -30" fill="none" stroke="#5aa9e6" stroke-width="1.6"/><path d="M146 119 q-20 6 -22 30" fill="none" stroke="#5aa9e6" stroke-width="1.6"/></g>' +
+      lbl(6, 140, 'Súng bơm IOL', 'start') + lbl(160, 214, 'IOL mở ra trong túi bao', 'middle');
+    else if (key === 'close') top = eyeTop({ dil: false }) + cut('main', 16, 'still') + cut('side', 7, 'still') +
+      '<g class="sim-fade d1" fill="#5aa9e6"><circle cx="84" cy="98" r="3"/><circle cx="84" cy="122" r="3"/></g>' +
+      '<path class="sim-fade d2" d="M88 110 m-6 -8 l12 4 l-12 4 l12 4" fill="none" stroke="#2f855a" stroke-width="1.6" stroke-dasharray="2 2"/>' +
+      lbl(6, 140, 'Bơm phù mép rạch', 'start') + lbl(160, 214, 'Kiểm tra rò; rò thì khâu 10-0', 'middle');
+    else if (key === 'glau') top = eyeTop({ dil: false }) + cut('side', 7, 'still') + tool('hook', [222, 136, 42], 'sim-enter', -100) +
+      '<path class="sim-draw d2" pathLength="1" d="M226 132 A74 74 0 0 1 206 168" fill="none" stroke="#d6453d" stroke-width="3" stroke-linecap="round"/>' + lbl(240, 186, 'Mở vùng bè ở góc tiền phòng', 'middle');
+    else top = eyeTop({ dil: true, cat: true });
+    return '<svg class="sim-top" viewBox="0 0 320 220" role="img" aria-label="Nhìn qua kính hiển vi">' + top + '</svg>' +
+      (cross ? '<div class="sim-cap">Mặt cắt</div><svg class="sim-cross" viewBox="0 0 320 150" role="img" aria-label="Mặt cắt giác mạc">' + cross + '</svg>' : '');
+  }
+  var S = null;
+  function simStart(l) {
+    var sim = SIM[l.sim];
+    S = { l: l, sim: sim, i: 0, ans: {} };
+    document.body.classList.add('in-lesson');
+    simRender();
+  }
+  function simRender() {
+    var l = S.l, st = S.sim.steps, n = st.length, s = st[S.i], last = S.i === n - 1, nq = l.n || 12;
+    if (last) { store.seen[l.id] = store.seen[l.id] || Date.now(); saveLocal(); }
+    function list(v) { return String(v || '').split(/\s*\|\s*/).filter(Boolean); }
+    var chips = st.map(function (x, k) {
+      var mani = x.mani && x.mani.length;
+      return '<button class="sim-chip' + (k === S.i ? ' on' : '') + (mani ? ' mani' : '') + '" data-sj="' + k + '">' + (x.no ? '<b>' + esc(x.no) + '</b>' : '') + esc(x.short || x.title) + '</button>';
+    }).join('');
+    var body = '<div class="th-kick">' + esc(S.sim.title) + (s.no ? ' · Bước ' + esc(s.no) + '/' + esc(S.sim.max) : '') + '</div><h2 class="th-front">' + esc(s.title) + '</h2>' +
+      '<div class="sim-stage" id="sim-stage"><div class="sim-cap">Nhìn qua kính hiển vi</div>' + simScene(s.scene) + '</div>' +
+      '<div class="sim-bar"><button class="btn ghost small" data-replay>' + icon('play', 14) + ' Xem lại</button><span>Sơ đồ minh hoạ, đơn giản hoá, không theo tỷ lệ</span></div>';
+    if (s.img) body += '<figure class="sim-real"><img src="' + esc(s.img) + '" alt="" loading="lazy"><figcaption>Hình 3D ca mổ · MMH Wiki</figcaption></figure>';
+    if (s.doing) body += '<div class="sim-blk"><h3>Bác sĩ làm gì</h3><p>' + esc(s.doing) + '</p></div>';
+    if (s.why) body += '<div class="sim-blk"><h3>Vì sao làm vậy</h3><p>' + esc(s.why) + '</p></div>';
+    if (s.how) body += '<div class="sim-blk"><h3>Đường rạch được tạo thế nào</h3><p>' + esc(s.how) + '</p></div>';
+    if (s.mani && s.mani.length) body += '<div class="sim-blk"><h3>Sản phẩm MANI ở bước này</h3><div class="sim-prods">' + s.mani.map(function (m) {
+      var im = simImg(m.code);
+      return '<div class="sim-prod">' + (im ? '<img src="' + im + '" alt="" loading="lazy">' : '') + '<div><b>' + esc(m.code) + '</b><p>' + esc(m.why) + '</p></div></div>';
+    }).join('') + '</div></div>';
+    else if (s.no) body += '<div class="sim-blk sim-none"><p>Bước này chưa dùng sản phẩm MANI. ' + esc(s.link || '') + '</p></div>';
+    if (s.cases && s.cases.length) body += '<div class="sim-blk"><h3>Khi đi tuyến</h3>' + s.cases.map(function (c) {
+      var p = c.split(/\s*→\s*/);
+      return '<div class="sim-case"><div class="sim-dr">' + esc(p[0]) + '</div>' + (p[1] ? '<div class="sim-you">' + icon('check', 14) + ' ' + esc(p.slice(1).join(' → ')) + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
+    if (s.ask) body += '<div class="sim-blk sim-ask"><h3>Hỏi bác sĩ</h3><p>“' + esc(s.ask) + '”</p></div>';
+    if (s.sell) body += '<div class="sim-sell">' + list(s.sell).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
+    if (s.map && S.i === 0) body += '<div class="sim-blk"><h3>Các bước của ca mổ</h3><ol class="sim-map">' + st.slice(1).map(function (x, k) {
+      return '<li data-sj="' + (k + 1) + '"' + (x.mani && x.mani.length ? ' class="mani"' : '') + '><b>' + esc(x.title) + '</b>' + (x.mani && x.mani.length ? '<span>' + esc(x.mani.map(function (m) { return m.code; }).join(' · ')) + '</span>' : '') + '</li>';
+    }).join('') + '</ol><p class="sim-note">Dấu đỏ: bước có sản phẩm MANI. Chạm vào một bước để xem chi tiết.</p></div>';
+    if (s.q) {
+      var a = S.ans[S.i], opts = s.opts || (s.opts = shuffle([s.right].concat(s.wrong)));
+      body += '<div class="sim-blk sim-quiz"><h3>Kiểm tra nhanh</h3><p class="sim-qq">' + esc(s.q) + '</p>' + opts.map(function (o, k) {
+        var cl = a == null ? '' : o === s.right ? ' right' : (a === k ? ' wrong' : '');
+        return '<button class="opt sim-opt' + cl + '" data-sa="' + k + '"' + (a != null ? ' disabled' : '') + '>' + esc(o) + '</button>';
+      }).join('') + (a != null ? '<p class="sim-fb ' + (opts[a] === s.right ? 'ok' : 'no') + '">' + (opts[a] === s.right ? 'Đúng. ' : 'Chưa đúng. Đáp án: ' + esc(s.right) + '. ') + esc(s.expl || '') + '</p>' : '') + '</div>';
+    }
+    if (s.src) body += '<div class="th-src">Căn cứ: ' + esc(s.src) + '</div>';
+    app.innerHTML = '<div class="lesson th sim" style="--c:' + l.chapter.color + '">' +
+      '<div class="ls-top"><button class="icon-btn" data-sq aria-label="Thoát">' + icon('x', 22) + '</button>' +
+      '<div class="ls-bar"><i style="width:' + Math.round(100 * (S.i + 1) / n) + '%"></i></div><span class="th-count">' + (S.i + 1) + '/' + n + '</span></div>' +
+      '<div class="th-steps"><span class="on"><b>1</b> Xem ca mổ</span><i></i><span><b>2</b> Kiểm tra</span></div>' +
+      '<div class="sim-chips" id="sim-chips">' + chips + '</div>' +
+      '<div class="th-card" id="th-card">' + body + '</div>' +
+      '<div class="ls-foot"><div class="ls-foot-in th-nav"><button class="btn ghost" data-sp' + (S.i ? '' : ' disabled') + '>‹ Trước</button>' +
+      (last ? '<button class="btn big" data-st>Làm bài kiểm tra · ' + nq + ' câu</button>' : '<button class="btn big" data-sn>' + (S.i ? 'Bước tiếp ›' : 'Bắt đầu ca mổ ›') + '</button>') + '</div></div></div>';
+    window.scrollTo(0, 0);
+    var on = app.querySelector('.sim-chip.on'), cw = document.getElementById('sim-chips');
+    if (on && cw) cw.scrollLeft = on.offsetLeft - cw.clientWidth / 2 + on.clientWidth / 2;
+    app.querySelector('[data-sq]').addEventListener('click', function () { S = null; history.replaceState(null, '', '#/'); home(l.chapter.id); });
+    var pv = app.querySelector('[data-sp]'); if (pv) pv.addEventListener('click', function () { if (S.i) { S.i--; simRender(); } });
+    var nx = app.querySelector('[data-sn]'); if (nx) nx.addEventListener('click', function () { S.i++; sfx.tap(); simRender(); });
+    var tt = app.querySelector('[data-st]'); if (tt) tt.addEventListener('click', function () { S = null; history.replaceState(null, '', '#/bai/' + l.id); startLesson(l, buildLesson(l)); });
+    app.querySelectorAll('[data-sj]').forEach(function (b) { b.addEventListener('click', function () { S.i = +b.getAttribute('data-sj'); sfx.tap(); simRender(); }); });
+    app.querySelector('[data-replay]').addEventListener('click', function () { document.getElementById('sim-stage').innerHTML = '<div class="sim-cap">Nhìn qua kính hiển vi</div>' + simScene(s.scene); });
+    app.querySelectorAll('[data-sa]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = +b.getAttribute('data-sa'); S.ans[S.i] = k;
+        if (s.opts[k] === s.right) sfx.ok(); else sfx.bad();
+        var y = window.scrollY; simRender(); window.scrollTo(0, y);
+      });
+    });
+  }
+  function simRows(by, x, f) {
+    var m = /^Ca mổ · ([\w-]+) · (.+)$/.exec(x.g || ''); if (!m) return false;
+    var sim = (by.__sim || (by.__sim = {}))[m[1]] || (by.__sim[m[1]] = { id: m[1], title: m[2], steps: [], max: 0 });
+    var no = String(f['Bước'] || '').trim();
+    var step = { no: /^\d+$/.test(no) ? no : '', title: x.t, short: f['Ngắn'] || '', scene: f['Cảnh'] || '', doing: f['Làm gì'] || '', why: f['Vì sao'] || '', how: f['Đường rạch'] || '',
+      img: f['Hình'] || '', ask: f['Hỏi bác sĩ'] || '', sell: f['Điểm bán'] || '', link: f['Liên hệ'] || '', src: f['Căn cứ'] || '', map: /^có$/i.test(f['Bản đồ'] || ''),
+      mani: String(f['MANI'] || '').split(/\s*\|\s*/).filter(Boolean).map(function (t) { var p = t.split(/\s*::\s*/); return { code: p[0], why: p[1] || '' }; }),
+      cases: String(f['Tình huống'] || '').split(/\s*\|\s*/).filter(Boolean),
+      q: f['Câu hỏi'] || '', right: f['Đúng'] || '', wrong: String(f['Sai'] || '').split(/\s*\|\s*/).filter(Boolean), expl: f['Giải thích'] || '' };
+    if (step.no) sim.max = Math.max(sim.max, +step.no);
+    if (!(step.q && step.right && step.wrong.length)) step.q = '';
+    sim.steps.push(step);
+    if (step.q) {
+      var did = 'hoc-ca-' + m[1], d = by[did] || (by[did] = { id: did, title: m[2], group: 'Bài học nội bộ', desc: '', q: '{front}', rq: null, tf: '{front}: {back}', cards: [], hoc: true });
+      d.cards.push({ front: step.q, ask: step.q, back: step.right, wrong: step.wrong, detail: step.expl, src: step.src, quizOnly: true, facts: [], tbl: [] });
+    }
+    return true;
   }
 
   /* ================= Lý thuyết: thẻ vuốt trước khi kiểm tra ================= */
@@ -2003,6 +2185,7 @@
     var path = h.split('?')[0].split('/');
     L = null;
     T = null;
+    S = null;
     if ((path[0] === 'bai' || path[0] === 'ly-thuyet') && !LESSON_BY[path[1]] && EXTRA_L[path[1]] && EXTRA_L[path[1]].hoc && auth && HOC.state !== 'denied' && HOC.state !== 'off') {
       HOC.wait = 1; loadHoc();
       render('<div class="empty">Đang tải bài học nội bộ…</div>'); return;
@@ -2012,6 +2195,7 @@
       if (!unlocked(l)) { toast('Hoàn thành bài trước để mở bài này'); location.replace('#/'); return; }
       if (path[0] === 'ly-thuyet' || !seen(l)) {
         if (path[0] === 'bai') { toast('Xem lý thuyết trước, rồi làm bài kiểm tra'); history.replaceState(null, '', '#/ly-thuyet/' + l.id); }
+        if (l.sim && SIM[l.sim]) return simStart(l);
         return theoryStart(l);
       }
       return startLesson(l, buildLesson(l));

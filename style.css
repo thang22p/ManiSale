@@ -699,3 +699,87 @@ body.gated .q-btn { display: none !important; }
 .th-tb .th-mx td:first-child, .th-tb .th-mx th:first-child { font-weight: 800; white-space: nowrap; }
 .th-tb .th-mx td { text-align: left; }
 .th-tbn { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+/* ===== Ca mổ mô phỏng ===== */
+.sim-chips { display: flex; gap: 6px; overflow-x: auto; padding: 6px 16px 2px; max-width: 712px; margin: 0 auto; width: 100%; scrollbar-width: thin; }
+.sim-chip { flex: none; border: 2px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 11px; font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.sim-chip b { margin-right: 5px; color: var(--ink); }
+.sim-chip.mani { border-color: #F3B4AE; }
+.sim-chip.mani::after { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #d6453d; margin-left: 6px; vertical-align: 1px; }
+.sim-chip.on { border-color: var(--c); background: var(--c); color: #fff; }
+.sim-chip.on b { color: #fff; }
+.sim-stage { background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 8px 8px 4px; margin-top: 10px; }
+.sim-stage svg { display: block; width: 100%; max-width: 420px; margin: 0 auto; }
+.sim-cap { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); text-align: center; margin: 2px 0 4px; }
+.sim-stage .sim-cap + svg + .sim-cap { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.sim-lbl { font: 700 10.5px/1 system-ui, sans-serif; fill: #24303c; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.sim-top .sim-lbl { fill: #fff; stroke: #1f2733; }
+.sim-lbl.mut { fill: #6b7785; font-weight: 600; }
+.sim-top .sim-lbl.mut { fill: #d9e1e8; }
+.sim-lbl.ok { fill: #2f855a; }
+.sim-bar .btn { white-space: nowrap; flex: none; }
+.sim-bar { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.sim-real { margin: 12px 0 0; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 8px; text-align: center; }
+.sim-real img { max-width: 100%; max-height: 200px; object-fit: contain; }
+.sim-real figcaption { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.sim-blk { margin-top: 14px; }
+.sim-blk h3 { margin: 0 0 4px; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--c); }
+.sim-blk p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.sim-none p { font-size: 14px; color: var(--muted); background: #F6F8FA; border-radius: 12px; padding: 10px 12px; }
+.sim-prods { display: grid; gap: 8px; }
+.sim-prod { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; background: #FFF7F6; border: 2px solid #F6D3D0; border-radius: 14px; padding: 8px 10px; }
+.sim-prod img { width: 92px; height: 64px; object-fit: contain; background: #fff; border-radius: 10px; }
+.sim-prod b { font-size: 15px; color: #B83229; }
+.sim-prod p { font-size: 14px; line-height: 1.45; margin-top: 2px; }
+.sim-case { border: 2px solid var(--line); border-radius: 14px; padding: 9px 11px; margin-top: 6px; background: #fff; }
+.sim-dr { font-size: 14.5px; line-height: 1.45; font-style: italic; }
+.sim-you { margin-top: 6px; font-size: 14.5px; font-weight: 700; color: #2f855a; display: flex; gap: 6px; align-items: baseline; }
+.sim-ask p { background: #EEF6FF; border-radius: 12px; padding: 10px 12px; font-size: 15px; }
+.sim-sell { margin-top: 14px; background: #FFF8E6; border: 2px dashed #F1C96B; border-radius: 14px; padding: 10px 12px; }
+.sim-sell p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+.sim-sell p + p { margin-top: 6px; }
+.sim-map { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 6px; }
+.sim-map li { counter-increment: st; display: grid; grid-template-columns: 26px 1fr; column-gap: 8px; align-items: center; border: 2px solid var(--line); border-radius: 12px; padding: 7px 10px; background: #fff; cursor: pointer; }
+.sim-map li::before { content: counter(st); grid-row: span 2; width: 24px; height: 24px; border-radius: 50%; background: #EEF2F6; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.sim-map li.mani { border-color: #F3B4AE; }
+.sim-map li.mani::before { background: #d6453d; color: #fff; }
+.sim-map b { font-size: 14.5px; }
+.sim-map span { font-size: 12.5px; color: #B83229; font-weight: 700; }
+.sim-note { font-size: 12.5px !important; color: var(--muted); margin-top: 6px !important; }
+.sim-quiz { background: #F6F8FA; border-radius: 16px; padding: 12px; }
+.sim-qq { font-weight: 700; margin-bottom: 8px !important; }
+.sim-opt { width: 100%; margin-top: 8px; text-align: left; }
+.sim-fb { margin-top: 10px !important; font-size: 14.5px !important; font-weight: 600; }
+.sim-fb.ok { color: #2f855a; } .sim-fb.no { color: var(--bad); }
+/* hoạt ảnh trong cảnh */
+.sim svg g, .sim svg path, .sim svg circle { transform-box: fill-box; }
+.sim-stab { animation: simStab 3.2s ease-in-out .3s both; }
+@keyframes simStab { 0% { transform: translateX(var(--from)); opacity: 0; } 12% { opacity: 1; } 38%, 62% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(calc(var(--from) * .55)); opacity: .85; } }
+.sim-enter { animation: simEnter 1.4s ease-out .3s both; }
+@keyframes simEnter { from { transform: translateX(var(--from)); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.sim-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: simDraw .7s ease-out 1.3s forwards; }
+.sim-draw.slow { animation-duration: 2.4s; animation-delay: .9s; }
+.sim-draw.still { stroke-dashoffset: 0; animation: none; }
+@keyframes simDraw { to { stroke-dashoffset: 0; } }
+.sim-fade { opacity: 0; animation: simFade .6s ease-out .4s forwards; }
+.sim-fade.d1, .sim-pulse.d1, .sim-wave.d1 { animation-delay: 1s; }
+.sim-fade.d2 { animation-delay: 1.8s; } .sim-fade.d3, .sim-lbl.d3 { animation-delay: 3.1s; }
+.sim-lbl.d3 { opacity: 0; animation: simFade .6s ease-out 3.1s forwards; }
+@keyframes simFade { to { opacity: 1; } }
+.sim-dilate .sim-pupil { transform-origin: center; animation: simDil 2.2s ease-in-out .3s both; }
+@keyframes simDil { from { transform: scale(.62); } }
+.sim-grow { transform-origin: center; animation: simGrow 2.4s ease-out 1.2s both; }
+@keyframes simGrow { from { transform: scale(0); opacity: 0; } }
+.sim-pulse { transform-origin: center; animation: simPulse 1.8s ease-out infinite; }
+@keyframes simPulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.sim-wave { transform-origin: center; opacity: 0; animation: simWave 1.8s ease-out 1.3s 3; }
+@keyframes simWave { from { transform: scale(.5); opacity: .9; } to { transform: scale(1.15); opacity: 0; } }
+.sim-spin { transform-origin: center; animation: simSpin 2.4s ease-in-out 2.2s both; }
+@keyframes simSpin { to { transform: rotate(160deg); } }
+.sim-out { animation: simOut .6s ease-in forwards; transform-origin: center; }
+.sim-out.q1 { animation-delay: 1.8s; } .sim-out.q2 { animation-delay: 2.4s; } .sim-out.q3 { animation-delay: 3s; } .sim-out.q4 { animation-delay: 3.6s; }
+.sim-out.late { animation-delay: 1.8s; animation-duration: 2.2s; }
+@keyframes simOut { to { opacity: 0; transform: scale(.4); } }
+.sim-iol { transform-origin: center; animation: simIol 2.6s ease-out 1.2s both; }
+@keyframes simIol { 0% { transform: translateX(-62px) scale(.15) rotate(-40deg); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(0) scale(1) rotate(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sim svg * { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
