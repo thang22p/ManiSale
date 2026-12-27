@@ -588,7 +588,8 @@
     }
     return null;
   }
-  function unlocked(l) { return l.index === 0 || !!l.chapter.free || !!store.stars[l.id] || (store.stars[l.chapter.lessons[l.index - 1].id] || 0) > 0; }
+  /* Mọi bài trong tab Học đều mở sẵn: học theo thứ tự gợi ý, nhưng xem trước bài nào cũng được */
+  function unlocked(l) { return !!l; }
   function starsHTML(n, size) {
     var s = '';
     for (var i = 1; i <= 3; i++) s += '<span class="st' + (i <= n ? ' on' : '') + '">' + icon('star', size || 14) + '</span>';
@@ -671,8 +672,8 @@
         html += '<div class="ch-end">' +
           '<a class="ce-card review" href="#/on-the/' + ch.id + '">' + icon('cards', 26) + '<b>Ôn tập chặng</b><span>' + kn + '/' + tot + ' thẻ đã thuộc</span>' +
           '<i class="ce-bar"><em style="width:' + Math.round(100 * kn / Math.max(tot, 1)) + '%"></em></i></a>' +
-          '<a class="ce-card test' + (allDone ? '' : ' locked') + (store.chest[ch.id] ? ' opened' : '') + '" href="' + (allDone ? '#/on-chang/' + ch.id : '#/khoa-ruong') + '">' +
-          icon(allDone ? 'chest' : 'lock', 26) + '<b>Kiểm tra chặng</b><span>' + (store.chest[ch.id] ? 'Đã đạt · làm lại để ôn' : allDone ? '20 câu · đạt 80% mở rương +50 XP' : 'Mở khi xong ' + n + ' bài') + '</span></a>' +
+          '<a class="ce-card test' + (store.chest[ch.id] ? ' opened' : '') + '" href="#/on-chang/' + ch.id + '">' +
+          icon('chest', 26) + '<b>Kiểm tra chặng</b><span>' + (store.chest[ch.id] ? 'Đã đạt · làm lại để ôn' : '20 câu · đạt 80% mở rương +50 XP') + '</span></a>' +
           '</div></div>';
       }
       html += '</section>';
@@ -2362,7 +2363,7 @@
     if (path[0] === 'khoa-ruong') { toast('Hoàn thành mọi bài trong chặng để mở rương'); location.replace('#/'); return; }
     if (path[0] === 'on-chang') {
       var ch = PATH.filter(function (c) { return c.id === path[1]; })[0];
-      if (!ch || !chapterDone(ch)) { location.replace('#/'); return; }
+      if (!ch) { location.replace('#/'); return; }
       var mix = { id: null, title: 'Kiểm tra chặng: ' + ch.title, chapter: ch,
         decks: uniq([].concat.apply([], ch.lessons.map(function (x) { return dk(x); }))),
         parts: Object.assign.apply(null, [{}].concat(ch.lessons.map(function (x) { return x.parts || {}; }))),
