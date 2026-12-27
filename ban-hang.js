@@ -40,7 +40,7 @@
 
   /* ---------- Nội dung nội bộ: tải từ máy chủ theo quyền, chỉ giữ trong bộ nhớ (không lưu xuống máy) ---------- */
   var STEP_COL = ['#23956A', '#0E9AA7', '#2F78B7', '#6A55CF', '#D9822B', '#C2410C', '#E0483E'];
-  var TRAIN = /^(Ôn · |Học · |Quy trình 7 bước|Nhóm ra quyết định|Kỹ năng|Tình huống|Cơ hội|Hướng bán|Luyện tập|Nhập vai|Nói như thật)/;
+  var TRAIN = /^(Ôn · |Học · |Thầu · |Quy trình 7 bước|Nhóm ra quyết định|Kỹ năng|Tình huống|Cơ hội|Hướng bán|Luyện tập|Nhập vai|Nói như thật)/;
   var cache = null;
   function loadInt(me) {
     if (cache && cache.email === me.email && Date.now() - cache.at < 600000) return Promise.resolve(cache.r);
@@ -431,7 +431,8 @@
     return { noibo: NB.length, nbG: grp(NB), thau: TD.length, tdG: grp(TD), steps: steps(r).length, sits: sits(r).length,
       s6: sits(r).filter(function (x) { return x.n === 6; }).length, skills: rowsOf(r, /^Kỹ năng/).length, people: rowsOf(r, /^Nhóm ra quyết định/).length,
       plans: rowsOf(r, /^Hướng bán/).length, pool: practicePool(r).length, sp: prodSits(r).length, spq: sitQuestions(r, 0, true).length, rp: roleplays(r).length,
-      rpSp: roleplays(r).filter(function (m) { return m.prods.length; }).length, rpNb: roleplays(r).filter(function (m) { return m.grp === NB_G && m.order.length; }).length };
+      rpSp: roleplays(r).filter(function (m) { return m.prods.length; }).length, rpNb: roleplays(r).filter(function (m) { return m.grp === NB_G && m.order.length; }).length,
+      thJ: jStages(r).length, thM: mRows(r).filter(function (o) { return o['Mã']; }).length, r6: roleplays(r).filter(function (m) { return m.step === 6 && m.order.length; }).length };
   }
   function homeNodes() {
     var c = HS.c || {}, ok = HS.state === 'ok';
@@ -477,7 +478,9 @@
       note += '<div class="bh-rule2"><b>3 nguyên tắc</b><span>Hỏi ca mổ trước, giới thiệu sau</span><span>Xác minh trước khi trả lời, đúng thẩm quyền mới cam kết</span><span>Không chê đối thủ, cho dùng thử</span></div>';
     } else if (k === 3) {
       desc = 'Theo dõi gói thầu, đọc Tender Result, tra cứu trên muasamcong và xử lý tình huống khi thầu.';
-      items = ok ? c.tdG.map(function (g) { return { t: g.t, n: g.n + ' mục', href: '#/ban-hang/thau?g=' + g.k }; })
+      items = ok ? [{ t: 'Hành trình gói thầu', n: (c.thJ || 0) + ' chặng', href: '#/ban-hang/thau/hanh-trinh', h0: 1 }, { t: 'Nhập vai buổi gặp thầu', n: (c.r6 || 0) + ' bài', href: '#/ban-hang/nhap-vai?b=6', h0: 1 },
+        { t: 'Đọc mã muasamcong', n: (c.thM || 0) + ' mã', href: '#/ban-hang/thau/ma-so', h0: 1 }, { t: 'Xác định nhóm thầu', n: '6 nhóm', href: '#/ban-hang/thau/nhom' }]
+        .concat(c.tdG.map(function (g) { return { t: g.t, n: g.n + ' mục', href: '#/ban-hang/thau?g=' + g.k }; }))
         .concat([{ t: 'Tình huống thầu (bước 6)', n: c.s6 + ' tình huống', href: '#/ban-hang/buoc/6?x=th' }, { t: 'Luyện câu về thầu', n: '', href: '#/ban-hang/luyen?b=6' }]) : [{ t: 'Thầu và Tender Result' }, { t: 'Tra cứu thầu trên muasamcong' }];
     } else {
       var s = pstore();
@@ -815,7 +818,11 @@
   function tenderPage() {
     groupPage('Thầu', tenderRows, 'Theo dõi gói thầu, đọc Tender Result, tra cứu trên muasamcong. Không chia sẻ dữ liệu thầu ra ngoài.', function (r) {
       var n6 = sits(r).filter(function (x) { return x.n === 6; }).length, r6 = roleplays(r).filter(function (m) { return m.step === 6 && m.order.length; }).length;
-      return '<div class="bh-btns ' + (r6 ? 'three' : 'two') + '">' + (r6 ? '<a class="bh-btn" style="--c:#6A55CF" href="#/ban-hang/nhap-vai?b=6"><b>' + r6 + '</b><span>Nhập vai buổi gặp thầu</span></a>' : '') +
+      var nJ = jStages(r).length, nM = mRows(r).filter(function (o) { return o['Mã']; }).length;
+      return '<div class="bh-btns three">' + (nJ ? '<a class="bh-btn" style="--c:#23956A" href="#/ban-hang/thau/hanh-trinh"><b>' + nJ + '</b><span>Chặng hành trình gói thầu</span></a>' : '') +
+        (nM ? '<a class="bh-btn" style="--c:#2F78B7" href="#/ban-hang/thau/ma-so"><b>' + nM + '</b><span>Mã muasamcong</span></a>' : '') +
+        '<a class="bh-btn" style="--c:#0E9AA7" href="#/ban-hang/thau/nhom"><b>1–6</b><span>Xác định nhóm thầu</span></a></div>' +
+        '<div class="bh-btns three">' + (r6 ? '<a class="bh-btn" style="--c:#6A55CF" href="#/ban-hang/nhap-vai?b=6"><b>' + r6 + '</b><span>Nhập vai buổi gặp thầu</span></a>' : '') +
         '<a class="bh-btn" style="--c:#C2410C" href="#/ban-hang/buoc/6?x=th"><b>' + n6 + '</b><span>Tình huống thầu (bước 6)</span></a>' +
         '<a class="bh-btn" style="--c:#FF7A1A" href="#/ban-hang/luyen?b=6"><b>' + ic('bolt', 22) + '</b><span>Luyện câu về thầu</span></a></div>';
     });
@@ -966,6 +973,199 @@
       (D.length > 1 && hi.p !== lo.p ? '<div class="bh-skill-note"><span>' + ic('check', 16) + ' Mạnh nhất: <b>' + esc(STG[hi.i][0]) + '</b></span><span>' + ic('redo', 16) + ' Cần luyện: <b>' + esc(STG[lo.i][0]) + '</b>' + (ref ? '<small>Ôn lại: ' + esc(ref) + '</small>' : '') + '</span></div>' : '');
   }
 
+  /* ---------- Thầu tương tác: hành trình gói thầu, đọc mã muasamcong, xác định nhóm thầu ----------
+     Nội dung hành trình và mã số tải từ sheet NoiBo (nhóm "Thầu · Hành trình gói thầu", "Thầu · Đọc mã muasamcong").
+     Công cụ nhóm thầu tính theo bảng phân nhóm của Thông tư 14/2020/TT-BYT, Điều 4 (văn bản pháp luật công khai). */
+  var TH_J = /^Thầu · Hành trình/, TH_M = /^Thầu · Đọc mã/;
+  var PH_COL = { 'Trước khi có gói thầu': '#23956A', 'Trên muasamcong': '#C2410C', 'Sau kết quả': '#6A55CF' };
+  function buls(v) { var L = String(v || '').split(' | ').filter(function (x) { return x.trim(); }); return L.length > 1 ? '<ul class="th-ul">' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p>' + esc(L[0] || '') + '</p>'; }
+  function jStages(r) {
+    return rowsOf(r, TH_J).map(function (x) { var o = { t: x.t, c: x.c }; parse(x.c).forEach(function (f) { if (f.k) o[f.k] = f.v; }); return o; })
+      .filter(function (o) { return o['Số']; }).sort(function (a, b) { return (+a['Số']) - (+b['Số']); });
+  }
+  function mRows(r) { return rowsOf(r, TH_M).map(function (x) { var o = { t: x.t }; parse(x.c).forEach(function (f) { if (f.k) o[f.k] = f.v; }); return o; }); }
+  /* Một câu trắc nghiệm nhỏ: q = {q, ok, bad[], why}. Trả HTML; bindMini gắn sự kiện */
+  function miniQ(q, id) {
+    var opts = shuffle([q.ok].concat(q.bad));
+    return '<div class="th-q" id="' + id + '"><b>' + esc(q.q) + '</b><div class="th-opts">' + opts.map(function (o) {
+      return '<button type="button" data-ok="' + (o === q.ok ? 1 : 0) + '">' + esc(o) + '</button>'; }).join('') + '</div>' +
+      '<div class="th-why" hidden>' + esc(q.why || '') + '</div></div>';
+  }
+  function bindMini(root, onAns) {
+    Array.prototype.forEach.call(root.querySelectorAll('.th-q'), function (Q) {
+      Array.prototype.forEach.call(Q.querySelectorAll('.th-opts button'), function (b) {
+        b.onclick = function () {
+          if (Q.classList.contains('done')) return;
+          var ok = b.getAttribute('data-ok') === '1';
+          Q.classList.add('done'); b.classList.add(ok ? 'ok' : 'no');
+          Array.prototype.forEach.call(Q.querySelectorAll('.th-opts button[data-ok="1"]'), function (x) { x.classList.add('ok'); });
+          var w = Q.querySelector('.th-why'); w.hidden = false; w.insertAdjacentHTML('afterbegin', '<em>' + (ok ? 'Đúng. ' : 'Chưa đúng. ') + '</em>');
+          fx(ok ? 'ok' : 'bad'); if (onAns) onAns(ok, Q);
+        };
+      });
+    });
+  }
+  function qOf(o) { var bad = String(o['Sai'] || '').split(' | ').filter(Boolean); return o['Hỏi'] && o['Đúng'] && bad.length ? { q: o['Hỏi'], ok: o['Đúng'], bad: bad, why: o['Giải thích'] || '' } : null; }
+
+  /* --- 1. Hành trình gói thầu: thanh chặng chạm được, thẻ chi tiết, xếp thứ tự --- */
+  function journeyPage() {
+    var cur = Math.max(0, (+qp('s') || 1) - 1);
+    intPage('Hành trình gói thầu', '#/ban-hang/thau', function (r) {
+      var S = jStages(r);
+      if (!S.length) return EMPTY;
+      cur = Math.min(cur, S.length - 1);
+      return '<p class="lead">Một gói thầu đi từ khoa đề xuất nhu cầu đến khi thầu lại. Chạm từng chặng: bệnh viện làm gì, ai quyết, trên muasamcong thấy gì, sale làm gì.</p>' +
+        HINT('Chạm số trên thanh để chuyển chặng') +
+        '<div class="th-legend">' + Object.keys(PH_COL).map(function (k) { return '<span style="--c:' + PH_COL[k] + '">' + esc(k) + '</span>'; }).join('') + '</div>' +
+        '<div class="th-road" role="tablist">' + S.map(function (s, i) {
+          return '<button type="button" role="tab" data-i="' + i + '" style="--c:' + (PH_COL[s['Giai đoạn']] || '#2C4A5E') + '"' + (i === cur ? ' class="on" aria-selected="true"' : '') + '><b>' + esc(s['Số']) + '</b><span>' + esc(s['Ngắn'] || s.t) + '</span></button>';
+        }).join('') + '</div><div id="th-stage"></div>' +
+        '<div class="th-order"><h3>' + ic('flow', 18) + ' Kiểm tra: xếp đúng thứ tự</h3><p>Chạm các chặng theo đúng thứ tự từ 1 đến ' + S.length + '.</p><div id="th-ord"></div></div>';
+    }, function (r) {
+      var S = jStages(r); if (!S.length) return;
+      function show(i) {
+        cur = i;
+        Array.prototype.forEach.call(app.querySelectorAll('.th-road button'), function (b) { var on = +b.getAttribute('data-i') === i; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on && b.scrollIntoView) b.scrollIntoView({ inline: 'center', block: 'nearest' }); });
+        var s = S[i], col = PH_COL[s['Giai đoạn']] || '#2C4A5E', q = qOf(s);
+        var box = function (k, lab, cls) { return s[k] ? '<div class="th-box ' + (cls || '') + '"><small>' + esc(lab) + '</small>' + buls(s[k]) + '</div>' : ''; };
+        document.getElementById('th-stage').innerHTML = '<article class="th-card" style="--c:' + col + '">' +
+          '<header><i>' + esc(s['Số']) + '</i><div><small>' + esc(s['Giai đoạn'] || '') + (s['Tender Map'] ? ' · Tender Map: ' + esc(s['Tender Map']) : '') + '</small><h2>' + esc(s.t) + '</h2></div></header>' +
+          box('Bệnh viện làm', 'Bệnh viện làm gì') + '<div class="th-two">' + box('Ai quyết', 'Ai quyết') + box('Thời gian', 'Mất bao lâu') + '</div>' +
+          box('Trên muasamcong', 'Trên muasamcong thấy gì', 'msc') + box('Câu hỏi cơ hội', 'Sale cần trả lời', 'ask') +
+          box('Sale làm', 'Sale làm gì', 'do') + box('Không làm', 'Đừng làm', 'dont') + box('Lưu ý', 'Lưu ý', 'note') +
+          (q ? miniQ(q, 'th-q1') : '') + (s['Căn cứ'] ? '<p class="th-src">Căn cứ: ' + esc(s['Căn cứ']) + '</p>' : '') +
+          '<nav class="th-nav">' + (i > 0 ? '<button type="button" data-go="' + (i - 1) + '">‹ Chặng ' + esc(S[i - 1]['Số']) + '</button>' : '<span></span>') +
+          (i < S.length - 1 ? '<button type="button" class="next" data-go="' + (i + 1) + '">Chặng ' + esc(S[i + 1]['Số']) + ' ›</button>' : '<button type="button" class="next" data-go="0">Về chặng 1 ↺</button>') + '</nav></article>';
+        Array.prototype.forEach.call(app.querySelectorAll('.th-nav button'), function (b) { b.onclick = function () { show(+b.getAttribute('data-go')); fx('tap'); var el = document.getElementById('th-stage'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }; });
+        bindMini(document.getElementById('th-stage'));
+        history.replaceState(null, '', '#/ban-hang/thau/hanh-trinh?s=' + (i + 1));
+      }
+      Array.prototype.forEach.call(app.querySelectorAll('.th-road button'), function (b) { b.onclick = function () { show(+b.getAttribute('data-i')); fx('tap'); }; });
+      show(cur);
+      /* Xếp thứ tự: chạm lần lượt; sai thì rung, đúng thì gắn số */
+      function order() {
+        var want = 0, miss = 0, el = document.getElementById('th-ord');
+        el.innerHTML = '<div class="th-chips">' + shuffle(S.map(function (s, i) { return i; })).map(function (i) {
+          return '<button type="button" data-i="' + i + '">' + esc(S[i]['Ngắn'] || S[i].t) + '</button>'; }).join('') + '</div><p class="th-ordmsg" aria-live="polite"></p>';
+        Array.prototype.forEach.call(el.querySelectorAll('.th-chips button'), function (b) {
+          b.onclick = function () {
+            if (b.disabled) return;
+            var i = +b.getAttribute('data-i'), msg = el.querySelector('.th-ordmsg');
+            if (i === want) { b.disabled = true; b.insertAdjacentHTML('afterbegin', '<i>' + S[i]['Số'] + '</i>'); want++; fx('tap'); msg.textContent = want < S.length ? 'Đúng. Tiếp theo là chặng ' + (want + 1) + '?' : ''; }
+            else { miss++; b.classList.add('shake'); setTimeout(function () { b.classList.remove('shake'); }, 400); fx('bad'); msg.textContent = 'Chưa đúng: chặng ' + (want + 1) + ' là "' + (S[want]['Ngắn'] || S[want].t) + '"? Thử lại.'; }
+            if (want === S.length) { msg.innerHTML = '<b>' + (miss ? 'Xong, sai ' + miss + ' lần.' : 'Hoàn hảo, không sai lần nào.') + '</b> <button type="button" class="th-again">Làm lại</button>'; fx('ok'); msg.querySelector('.th-again').onclick = order; }
+          };
+        });
+      }
+      order();
+    });
+  }
+
+  /* --- 2. Đọc mã muasamcong: thẻ lật + luyện 10 câu --- */
+  function codePage() {
+    intPage('Đọc mã muasamcong', '#/ban-hang/thau', function (r) {
+      var M = mRows(r), cards = M.filter(function (o) { return o['Mã']; });
+      if (!M.length) return EMPTY;
+      return '<p class="lead">Nhìn mã là biết gói đang ở bước nào. Chạm từng thẻ để lật, rồi luyện đọc mã.</p>' + HINT('Chạm thẻ để xem nghĩa') +
+        '<div class="th-codes">' + cards.map(function (o) {
+          return '<button type="button" class="th-code"><b>' + esc(o['Mã']) + '</b><span>' + esc(o.t) + '</span><div class="th-back">' +
+            (o['Nghĩa'] ? '<p>' + esc(o['Nghĩa']) + '</p>' : '') + (o['Ví dụ'] ? '<p><small>Ví dụ</small>' + esc(o['Ví dụ']) + '</p>' : '') +
+            (o['Bước'] ? '<p><small>Ở bước</small>' + esc(o['Bước']) + '</p>' : '') + (o['Sale dùng để'] ? '<p><small>Sale dùng để</small>' + esc(o['Sale dùng để']) + '</p>' : '') + '</div></button>';
+        }).join('') + '</div><div class="th-drill"><h3>' + ic('bolt', 18) + ' Luyện đọc mã</h3><div id="th-drill"></div></div>' +
+        (M[0] && M.filter(function (o) { return o['Căn cứ']; })[0] ? '<p class="th-src">Căn cứ: ' + esc(M.filter(function (o) { return o['Căn cứ']; })[0]['Căn cứ']) + '</p>' : '');
+    }, function (r) {
+      Array.prototype.forEach.call(app.querySelectorAll('.th-code'), function (b) { b.onclick = function () { b.classList.toggle('open'); fx('tap'); }; });
+      var Q = mRows(r).map(qOf).filter(Boolean);
+      function run() {
+        var L = shuffle(Q.slice()).slice(0, 10), k = 0, ok = 0, el = document.getElementById('th-drill');
+        if (!L.length) { el.innerHTML = EMPTY; return; }
+        function step() {
+          if (k >= L.length) {
+            el.innerHTML = '<div class="th-score"><b>' + ok + '/' + L.length + '</b><span>' + (ok === L.length ? 'Đọc mã thành thạo.' : ok >= L.length * 0.7 ? 'Khá. Lật lại thẻ những mã còn nhầm.' : 'Lật lại các thẻ phía trên rồi làm lại.') + '</span><button type="button">Làm lại</button></div>';
+            el.querySelector('button').onclick = run; fx(ok === L.length ? 'ok' : 'tap'); return;
+          }
+          el.innerHTML = '<div class="th-prog"><i style="width:' + Math.round(k / L.length * 100) + '%"></i></div><small class="th-cnt">Câu ' + (k + 1) + '/' + L.length + '</small>' + miniQ(L[k], 'th-dq') + '<button type="button" class="th-next" hidden>Câu tiếp ›</button>';
+          bindMini(el, function (good) { if (good) ok++; var n = el.querySelector('.th-next'); n.hidden = false; n.onclick = function () { k++; step(); }; });
+        }
+        step();
+      }
+      run();
+    });
+  }
+
+  /* --- 3. Xác định nhóm thầu (TT 14/2020/TT-BYT, Điều 4) --- */
+  var TC_LIST = 'Áo, Ba Lan, Bồ Đào Nha, Bulgaria, Croatia, Estonia, Hungary, Hy Lạp, Ireland, Latvia, Đức, Litva, Malta, Phần Lan, Pháp, Romania, Séc, Síp, Slovakia, Slovenia, Tây Ban Nha, Ý, Luxembourg, Thụy Sỹ, Anh, Bỉ, Đan Mạch, Hà Lan, Thụy Điển (29 nước châu Âu); Hoa Kỳ; Nhật Bản; Úc; Canada';
+  var NC = [['tc', 'Nước tham chiếu', '33 nước: châu Âu (29), Mỹ, Nhật Bản, Úc, Canada'], ['vn', 'Việt Nam', ''], ['kh', 'Nước khác', 'Không thuộc 2 nhóm trên']];
+  var FS = [['2', 'Từ 2 FSC', ''], ['1', '1 FSC', ''], ['0', 'Không có FSC', '']];
+  function groupOf(nc, fs, slh) {
+    if (fs === '2') return nc === 'kh' ? 2 : 1;
+    if (fs === '1') return nc === 'kh' ? 4 : 3;
+    return nc === 'vn' && slh ? 5 : 6;
+  }
+  function groupWhy(g) {
+    return ['', 'Có từ 2 FSC, sản xuất tại nước tham chiếu hoặc Việt Nam.', 'Có từ 2 FSC, sản xuất tại nước khác.', 'Có 1 FSC, sản xuất tại nước tham chiếu hoặc Việt Nam.',
+      'Có 1 FSC, sản xuất tại nước khác.', 'Sản xuất tại Việt Nam, có số lưu hành tại Việt Nam.', 'Không thuộc 5 nhóm trên.'][g];
+  }
+  function groupPageTool() {
+    intPage('Xác định nhóm thầu', '#/ban-hang/thau', function () {
+      var pick = function (name, L) { return '<div class="th-pick" data-n="' + name + '">' + L.map(function (o) { return '<button type="button" data-v="' + o[0] + '"><b>' + esc(o[1]) + '</b>' + (o[2] ? '<span>' + esc(o[2]) + '</span>' : '') + '</button>'; }).join('') + '</div>'; };
+      return '<p class="lead">Hồ sơ mời thầu thiết bị y tế chia hàng thành 6 nhóm. Chọn nước sản xuất và số giấy chứng nhận lưu hành tự do (FSC) để biết hàng thuộc nhóm nào và được dự vào nhóm nào.</p>' +
+        '<div class="th-tool"><h3>1 · Nước sản xuất</h3>' + pick('nc', NC) +
+        '<details class="th-tc"><summary>Xem 33 nước tham chiếu</summary><p>' + esc(TC_LIST) + '</p></details>' +
+        '<h3>2 · Số FSC do nước tham chiếu cấp</h3>' + pick('fs', FS) +
+        '<div id="th-slh" hidden><h3>3 · Có số lưu hành tại Việt Nam?</h3>' + pick('slh', [['1', 'Có', ''], ['0', 'Chưa có', '']]) + '</div>' +
+        '<div id="th-res" aria-live="polite"></div></div>' +
+        '<div class="th-box note"><small>Trước khi nói với khách</small><ul class="th-ul"><li>Bảng theo Thông tư 14/2020/TT-BYT, Điều 4. Thông tư này căn cứ Luật Đấu thầu 43/2013; luật hiện hành là Luật Đấu thầu 22/2023. Hỏi RA hoặc Product Team xác nhận cách phân nhóm còn áp dụng.</li>' +
+        '<li>Nhóm của từng mã hàng MANI phụ thuộc giấy tờ của chính mã đó. Hỏi RA, không tự đoán.</li><li>Nước sản xuất xác định theo một trong các giấy tờ: giấy phép nhập khẩu; số lưu hành; hoặc FSC kèm chứng nhận ISO 13485.</li></ul></div>' +
+        '<details class="bh-grp"><summary><b>Bảng 6 nhóm và nhóm được dự</b></summary><div class="ls-wrap"><table class="th-tbl"><thead><tr><th>Nhóm</th><th>Giấy tờ</th><th>Nước sản xuất</th><th>Được dự vào</th></tr></thead><tbody>' +
+        [[1, '2 FSC', 'Tham chiếu / Việt Nam'], [2, '2 FSC', 'Nước khác'], [3, '1 FSC', 'Tham chiếu / Việt Nam'], [4, '1 FSC', 'Nước khác'], [5, 'Số lưu hành tại VN', 'Việt Nam'], [6, 'Không thuộc 5 nhóm trên', '']].map(function (x) {
+          return '<tr><td><b>' + x[0] + '</b></td><td>' + esc(x[1]) + '</td><td>' + esc(x[2]) + '</td><td>' + (x[0] === 6 ? '6' : x[0] + ' đến 6') + '</td></tr>'; }).join('') +
+        '</tbody></table></div></details>' +
+        '<div class="th-drill"><h3>' + ic('bolt', 18) + ' Luyện nhanh 6 câu</h3><div id="th-gq"></div></div>';
+    }, function () {
+      var st = {};
+      function res() {
+        var el = document.getElementById('th-res'), need = st.nc === 'vn' && st.fs === '0';
+        document.getElementById('th-slh').hidden = !need;
+        if (!st.nc || !st.fs || (need && st.slh === undefined)) { el.innerHTML = ''; return; }
+        var g = groupOf(st.nc, st.fs, st.slh === '1'), ok = [];
+        for (var i = g; i <= 6; i++) ok.push(i);
+        el.innerHTML = '<div class="th-result"><b>Nhóm ' + g + '</b><span>' + esc(groupWhy(g)) + '</span><div class="th-into"><small>Được dự thầu vào nhóm</small>' +
+          [1, 2, 3, 4, 5, 6].map(function (n) { return '<i' + (ok.indexOf(n) >= 0 ? ' class="on"' : '') + '>' + n + '</i>'; }).join('') + '</div>' +
+          '<p>Hàng nhóm ' + g + ' dự được vào nhóm ' + (g === 6 ? '6' : g + ' đến 6') + '; không dự được vào nhóm có số nhỏ hơn.</p></div>';
+        fx('ok');
+      }
+      Array.prototype.forEach.call(app.querySelectorAll('.th-pick'), function (P) {
+        Array.prototype.forEach.call(P.querySelectorAll('button'), function (b) {
+          b.onclick = function () { Array.prototype.forEach.call(P.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); }); st[P.getAttribute('data-n')] = b.getAttribute('data-v'); fx('tap'); res(); };
+        });
+      });
+      /* Câu luyện sinh từ bảng: nước + FSC → nhóm; và nhóm → có dự được vào nhóm X không */
+      function gq() {
+        var el = document.getElementById('th-gq'), k = 0, ok = 0, L = [];
+        var NN = { tc: ['Nhật Bản', 'Đức', 'Mỹ', 'Pháp', 'Thụy Sỹ', 'Canada'], vn: ['Việt Nam'], kh: ['Trung Quốc', 'Ấn Độ', 'Hàn Quốc', 'Malaysia', 'Thái Lan'] };
+        for (var i = 0; i < 4; i++) {
+          var nc = ['tc', 'vn', 'kh', 'tc'][i], fs = shuffle(['2', '1', '0'])[0], g = groupOf(nc, fs, true), land = shuffle(NN[nc].slice())[0];
+          var bad = shuffle([1, 2, 3, 4, 5, 6].filter(function (n) { return n !== g; })).slice(0, 3);
+          L.push({ q: 'Hàng sản xuất tại ' + land + ', ' + (fs === '0' ? 'không có FSC' + (nc === 'vn' ? ', có số lưu hành tại Việt Nam' : '') : fs === '2' ? 'có 2 FSC' : 'có 1 FSC') + '. Thuộc nhóm mấy?',
+            ok: 'Nhóm ' + g, bad: bad.map(function (n) { return 'Nhóm ' + n; }), why: groupWhy(g) + (nc === 'tc' ? ' ' + land + ' là nước tham chiếu.' : nc === 'kh' ? ' ' + land + ' không thuộc 33 nước tham chiếu.' : '') });
+        }
+        for (var j = 0; j < 2; j++) {
+          var a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6);
+          L.push({ q: 'Hàng nhóm ' + a + ' có được dự vào phần dành cho nhóm ' + b + ' không?', ok: a <= b ? 'Được' : 'Không được', bad: [a <= b ? 'Không được' : 'Được', 'Chỉ khi giá thấp nhất'],
+            why: 'Hàng nhóm ' + a + ' dự được vào nhóm ' + (a === 6 ? '6' : a + ' đến 6') + '.' });
+        }
+        function step() {
+          if (k >= L.length) { el.innerHTML = '<div class="th-score"><b>' + ok + '/' + L.length + '</b><span>' + (ok === L.length ? 'Nắm chắc bảng nhóm.' : 'Xem lại bảng 6 nhóm phía trên rồi làm lại.') + '</span><button type="button">Làm lại</button></div>'; el.querySelector('button').onclick = gq; return; }
+          el.innerHTML = '<div class="th-prog"><i style="width:' + Math.round(k / L.length * 100) + '%"></i></div><small class="th-cnt">Câu ' + (k + 1) + '/' + L.length + '</small>' + miniQ(L[k], 'th-gqq') + '<button type="button" class="th-next" hidden>Câu tiếp ›</button>';
+          bindMini(el, function (good) { if (good) ok++; var n = el.querySelector('.th-next'); n.hidden = false; n.onclick = function () { k++; step(); }; });
+        }
+        step();
+      }
+      gq();
+    });
+  }
+
   function route(h) {
     closeSheet(); ROAD = null; intTried = '';
     var path = h.split('?')[0].split('/');
@@ -986,6 +1186,9 @@
     if (path[0] === 'on-sai') return practice('wrong', 0);
     if (path[0] === 'the-nho') return flashcards(+qp('b') || 0, !!qp('sp'));
     if (path[0] === 'noi-bo') return internalPage();
+    if (path[0] === 'thau' && path[1] === 'hanh-trinh') return journeyPage();
+    if (path[0] === 'thau' && path[1] === 'ma-so') return codePage();
+    if (path[0] === 'thau' && path[1] === 'nhom') return groupPageTool();
     if (path[0] === 'thau') return tenderPage();
     home();
   }
