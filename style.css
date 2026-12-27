@@ -682,3 +682,10 @@ body.gated .q-btn { display: none !important; }
   .ls-strip::-webkit-scrollbar-thumb { background: #C9D5E1; border-radius: 3px; }
   .ls-strip.dragging { cursor: grabbing; scroll-snap-type: none; }
 }
+
+/* ---------- Bảng nhỏ trong thẻ lý thuyết ---------- */
+.th-tb { margin: 12px 0 4px; }
+.th-tb > b { display: block; font-size: 14px; margin-bottom: 6px; color: var(--navy); }
+.th-tb .th-mx td:first-child, .th-tb .th-mx th:first-child { font-weight: 800; white-space: nowrap; }
+.th-tb .th-mx td { text-align: left; }
+.th-tbn { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.45; }

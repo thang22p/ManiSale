@@ -675,7 +675,7 @@
       var m = /^Học · ([\w-]+) · (.+)$/.exec(x.g || ''); if (!m) return;
       var id = 'hoc-' + m[1], q = HOC_Q[m[1]] || ['{front} là gì?', null];
       var d = by[id] || (by[id] = { id: id, title: m[2], group: 'Bài học nội bộ', desc: '', q: q[0], rq: q[1], tf: '{front}: {back}', cards: [], hoc: true });
-      var c = { front: x.t, back: f['Nghĩa'] || '', detail: f['Chi tiết'] || '', en: f['Tiếng Anh'] || '', src: f['Căn cứ'] || '' };
+      var c = { front: x.t, back: f['Nghĩa'] || '', detail: f['Chi tiết'] || '', en: f['Tiếng Anh'] || '', src: f['Căn cứ'] || '', tbl: [f['Bảng'], f['Bảng 2']].filter(Boolean) };
       if (f['Vị trí']) c.parts = f['Vị trí'].split(/\s*,\s*/);
       if (f['Hình']) c.img = f['Hình'];
       if (f['Sai']) c.wrong = f['Sai'].split(/\s*\|\s*/).filter(Boolean);
@@ -762,8 +762,19 @@
       '<div class="th-kick">' + esc(d.title) + '</div><h2 class="th-front">' + esc(c.front) + '</h2>' +
       (c.en ? '<div class="th-en">' + esc(c.en) + '</div>' : '') +
       '<div class="th-back">' + esc(c.back) + '</div>' +
-      detailHTML(c.detail) +
+      detailHTML(c.detail) + (c.tbl || []).map(tableHTML).join('') +
       (c.src ? '<div class="th-src">Căn cứ: ' + esc(c.src) + '</div>' : '');
+  }
+  /* "Bảng: Tiêu đề :: cột A | cột B ; ô | ô ; ... :: Nguồn: ..." → bảng nhỏ trong thẻ lý thuyết */
+  function tableHTML(t) {
+    var seg = String(t).split(/\s*::\s*/), cap = '', note = '', body = seg[0];
+    if (seg.length >= 2) { cap = seg[0]; body = seg[1]; note = seg.slice(2).join(' · '); }
+    var rows = body.split(/\s*;\s*/).filter(Boolean).map(function (r) { return r.split(/\s*\|\s*/); });
+    if (rows.length < 2) return '';
+    return '<div class="th-tb">' + (cap ? '<b>' + esc(cap) + '</b>' : '') + '<div class="th-mx"><table><thead><tr>' +
+      rows[0].map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.slice(1).map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + esc(x) + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></div>' + (note ? '<div class="th-tbn">' + esc(note) + '</div>' : '') + '</div>';
   }
   /* Chi tiết dạng "1) ... 2) ..." hiện thành các bước đánh số cho dễ đọc */
   function detailHTML(t) {
