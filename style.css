@@ -793,3 +793,13 @@ body.gated .q-btn { display: none !important; }
 .sim-pulse-soft { transform-origin: center; animation: simSoft 2.4s ease-in-out infinite; }
 @keyframes simSoft { 50% { transform: scale(1.06); } }
 .sim-lbl.still, .sim svg .still { animation: none; }
+
+.sim-gone { animation: simGone 3s ease .8s forwards; }
+@keyframes simGone { to { opacity: .15; } }
+.sim-gas { transform-origin: 50% 0; animation: simGas 2.4s ease-out .6s both; }
+@keyframes simGas { from { transform: scaleY(0); } }
+
+.th-facts dd ul { margin: 2px 0 0; padding-left: 18px; }
+.th-facts dd li { margin: 2px 0; }
+.th-facts .warn { background: #FFF6E5; border-radius: 8px; }
+.th-facts .ask dd { font-style: italic; }
