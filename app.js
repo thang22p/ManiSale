@@ -19,13 +19,14 @@
      Bài có hoc: true lấy nội dung từ thẻ NoiBo (nhóm "Học · <id> · <tên>"), chỉ hiện với người được cấp quyền. */
   var LAYOUT = {
     mat: { title: 'Giải phẫu và phẫu thuật mắt', sub: 'Cấu trúc nhãn cầu, các ca mổ và nơi từng sản phẩm MANI làm việc',
-      ids: ['mat-1', 'mat-2', 'mat-truoc', 'mat-sau', 'mat-3', 'mat-4', 'mat-ca', 'mat-map', 'mat-pt'] },
+      ids: ['mat-1', 'mat-2', 'mat-truoc', 'mat-sau', 'mat-g', 'mat-3', 'mat-4', 'mat-ca', 'mat-map', 'mat-pt'] },
     dao: { sub: 'Mã → cấu tạo → chức năng → nhìn hình nhận dao → câu hỏi',
       ids: ['dao-1', 'dao-ct', 'dao-2', 'dao-4', 'dao-nho', 'dao-5', 'dao-3', 'dao-6', 'dao-7'] }
   };
   var EXTRA_L = {
     'mat-truoc': { title: 'Phần trước nhãn cầu', decks: ['hoc-mat-truoc'], types: ['mcq', 'tf'], hoc: true },
     'mat-sau': { title: 'Phần sau nhãn cầu', decks: ['hoc-mat-sau'], types: ['mcq', 'tf'], hoc: true },
+    'mat-g': { title: 'Cỡ G và thông số', decks: ['hoc-mat-gd', 'hoc-mat-g'], types: ['mcq', 'tf', 'match'], hoc: true, n: 15 },
     'mat-ca': { title: 'Các ca mổ MANI tham gia', decks: ['hoc-mat-ca'], types: ['mcq', 'tf', 'match'], hoc: true },
     'mat-map': { title: 'Sản phẩm theo vùng mắt', decks: ['hoc-mat-map'], types: ['mcq', 'tf', 'match'], hoc: true, n: 8 },
     'mat-pt': { title: 'Sản phẩm theo ca mổ', decks: ['hoc-mat-pt'], types: ['mcq', 'tf', 'match'], hoc: true, n: 8 },
@@ -390,7 +391,7 @@
       var backs = {}, fronts = {};
       deck.cards.forEach(function (c) { backs[c.back] = (backs[c.back] || 0) + 1; fronts[c.front] = (fronts[c.front] || 0) + 1; });
       var rev = deck.rq && !card.wrong && backs[card.back] === 1 && fronts[card.front] === 1 && Math.random() < 0.35;
-      ex.text = fill(rev ? deck.rq : deck.q, card.front, card.back);
+      ex.text = !rev && card.ask ? card.ask : fill(rev ? deck.rq : deck.q, card.front, card.back);
       ex.answer = rev ? card.front : card.back;
       ex.options = shuffle([ex.answer].concat(distractors(deck, card, rev ? 'front' : 'back', pool)));
     } else if (type === 'pic') {
@@ -410,7 +411,7 @@
       if (!wrongs.length) truth = true;
       ex.shown = truth ? card.back : rnd(wrongs);
       ex.truth = truth;
-      ex.text = fill(deck.tf || '{front}: {back}', card.front, ex.shown);
+      ex.text = fill(deck.tf || '{front}: {back}', card.ask || card.front, ex.shown);
       ex.answer = truth ? 'Đúng' : 'Sai';
     } else if (type === 'type') {
       ex.text = 'Gõ mã của: ' + card.back;
@@ -656,7 +657,9 @@
   var HOC_Q = {
     'mat-truoc': ['{front} là gì?', 'Cấu trúc nào là: {back}?'], 'mat-sau': ['{front} là gì?', 'Cấu trúc nào là: {back}?'],
     'mat-ca': ['{front} là gì?', 'Ca mổ nào: {back}?'], 'mat-map': ['{front} làm việc ở vùng nào của mắt?', 'Sản phẩm nào dùng ở: {back}?'],
-    'mat-pt': ['Ca {front} dùng những nhóm sản phẩm MANI nào?', null], 'dao-ct': ['{front} là gì?', null]
+    'mat-pt': ['Ca {front} dùng những nhóm sản phẩm MANI nào?', null], 'dao-ct': ['{front} là gì?', null],
+    'mat-gd': ['{front}', null, '{front} → {back}'],
+    'mat-g': ['Cỡ {front} có đường kính khoảng bao nhiêu?', 'Cỡ nào có đường kính khoảng {back}?', 'Cỡ {front} có đường kính khoảng {back}']
   };
   function hocDecks(rows) {
     var by = {};
@@ -675,9 +678,11 @@
       var m = /^Học · ([\w-]+) · (.+)$/.exec(x.g || ''); if (!m) return;
       var id = 'hoc-' + m[1], q = HOC_Q[m[1]] || ['{front} là gì?', null];
       var d = by[id] || (by[id] = { id: id, title: m[2], group: 'Bài học nội bộ', desc: '', q: q[0], rq: q[1], tf: '{front}: {back}', cards: [], hoc: true });
+      if (q[2]) d.tf = q[2];
       var c = { front: x.t, back: f['Nghĩa'] || '', detail: f['Chi tiết'] || '', en: f['Tiếng Anh'] || '', src: f['Căn cứ'] || '', tbl: [f['Bảng'], f['Bảng 2']].filter(Boolean) };
       if (f['Vị trí']) c.parts = f['Vị trí'].split(/\s*,\s*/);
       if (f['Hình']) c.img = f['Hình'];
+      if (f['Hỏi']) c.ask = f['Hỏi'];
       if (f['Sai']) c.wrong = f['Sai'].split(/\s*\|\s*/).filter(Boolean);
       if (c.front && c.back) d.cards.push(c);
     });
