@@ -783,3 +783,13 @@ body.gated .q-btn { display: none !important; }
 .sim-iol { transform-origin: center; animation: simIol 2.6s ease-out 1.2s both; }
 @keyframes simIol { 0% { transform: translateX(-62px) scale(.15) rotate(-40deg); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(0) scale(1) rotate(0); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .sim svg * { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
+
+.sim-flow { stroke-dasharray: 5 6; animation: simFlow 1s linear infinite; }
+@keyframes simFlow { to { stroke-dashoffset: -22; } }
+.sim-lift { transform-origin: 50% 0; animation: simLift 1.6s ease-out 1.2s both; }
+@keyframes simLift { from { transform: scaleY(0); opacity: .3; } }
+.sim-mmc { animation: simMmc 3.4s ease-in-out .3s both; }
+@keyframes simMmc { 0% { opacity: 0; } 15%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.sim-pulse-soft { transform-origin: center; animation: simSoft 2.4s ease-in-out infinite; }
+@keyframes simSoft { 50% { transform: scale(1.06); } }
+.sim-lbl.still, .sim svg .still { animation: none; }

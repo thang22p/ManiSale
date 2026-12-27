@@ -18,8 +18,8 @@
   /* Lộ trình: mỗi bài Lý thuyết → Kiểm tra; cuối chặng Ôn tập → Kiểm tra chặng.
      Bài có hoc: true lấy nội dung từ thẻ NoiBo (nhóm "Học · <id> · <tên>"), chỉ hiện với người được cấp quyền. */
   var LAYOUT = {
-    mat: { title: 'Giải phẫu và phẫu thuật mắt', sub: 'Cấu trúc nhãn cầu, các ca mổ và nơi từng sản phẩm MANI làm việc',
-      ids: ['mat-1', 'gp-tq', 'gp-vo', 'gp-khoang', 'gp-goc', 'gp-ttt', 'gp-sau', 'gp-phu', 'gp-benh', 'ca-phaco', 'mat-g', 'mat-ca', 'mat-map', 'mat-pt', 'mat-2', 'mat-3', 'mat-4'] },
+    mat: { free: true, title: 'Giải phẫu và phẫu thuật mắt', sub: 'Cấu trúc nhãn cầu, các ca mổ và nơi từng sản phẩm MANI làm việc',
+      ids: ['mat-1', 'gp-tq', 'gp-vo', 'gp-khoang', 'gp-goc', 'gp-ttt', 'gp-sau', 'gp-phu', 'gp-benh', 'ca-phaco', 'ca-glau', 'mat-g', 'mat-ca', 'mat-map', 'mat-pt', 'mat-2', 'mat-3', 'mat-4'] },
     dao: { sub: 'Mã → cấu tạo → chức năng → nhìn hình nhận dao → câu hỏi',
       ids: ['dao-1', 'dao-ct', 'dao-2', 'dao-4', 'dao-nho', 'dao-5', 'dao-3', 'dao-6', 'dao-7'] }
   };
@@ -32,6 +32,7 @@
     'gp-sau': { title: 'Dịch kính, võng mạc, hoàng điểm', decks: ['hoc-gp-sau'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
     'gp-phu': { title: 'Cơ vận nhãn và mi mắt', decks: ['hoc-gp-phu'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
     'gp-benh': { title: 'Bệnh lý và ca mổ tương ứng', decks: ['hoc-gp-benh'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
+    'ca-glau': { title: 'Ca mổ mô phỏng: Glôcôm', decks: ['hoc-ca-glau'], types: ['mcq', 'tf'], hoc: true, sim: 'glau', n: 12 },
     'ca-phaco': { title: 'Ca mổ mô phỏng: Phaco', decks: ['hoc-ca-phaco'], types: ['mcq', 'tf'], hoc: true, sim: 'phaco', n: 12 },
     'mat-g': { title: 'Cỡ G và thông số', decks: ['hoc-mat-gd', 'hoc-mat-g'], types: ['mcq', 'tf', 'match'], hoc: true, n: 15 },
     'mat-ca': { title: 'Các ca mổ MANI tham gia', decks: ['hoc-mat-ca'], types: ['mcq', 'tf', 'match'], hoc: true },
@@ -52,6 +53,7 @@
       if (lay) {
         if (lay.title) ch.title = lay.title;
         if (lay.sub) ch.sub = lay.sub;
+        if (lay.free) ch.free = true;
         var all = lay.ids.map(function (id) { return BASE_L[id] || EXTRA_L[id]; }).filter(Boolean);
         ch.lessons = all.filter(function (l) { return dk(l).length; });
         ch.hidden = all.filter(function (l) { return l.hoc && !dk(l).length; }).length;
@@ -580,7 +582,7 @@
     }
     return null;
   }
-  function unlocked(l) { return l.index === 0 || !!store.stars[l.id] || (store.stars[l.chapter.lessons[l.index - 1].id] || 0) > 0; }
+  function unlocked(l) { return l.index === 0 || !!l.chapter.free || !!store.stars[l.id] || (store.stars[l.chapter.lessons[l.index - 1].id] || 0) > 0; }
   function starsHTML(n, size) {
     var s = '';
     for (var i = 1; i <= 3; i++) s += '<span class="st' + (i <= n ? ' on' : '') + '">' + icon('star', size || 14) + '</span>';
@@ -818,7 +820,7 @@
   var SIM = {};
   var SIM_IMG = [[/^MSP/, 'img/dao/msp-knife.webp'], [/^MST/, 'img/dao/mst-knife.webp'], [/SH\b/, 'img/dao/msl-sh.webp'], [/AB\b/, 'img/dao/msl-ab.webp'],
     [/^MSL/, 'img/dao/msl-knife.webp'], [/^MRS/, 'img/dao/mrs-knife.webp'], [/^MCU|^MCD|^MCS/, 'img/dao/mcu-knife.webp'], [/^MDP/, 'img/dao/mdp.webp'],
-    [/^MTH|^Móc/, 'img/nhan-khoa/hook-product.webp'], [/^14\d\d|^20\d\d|Nylon/, 'img/chi/p-nylon.webp']];
+    [/^MTH|^Móc/, 'img/nhan-khoa/hook-product.webp'], [/^MGL/, 'img/dao/mgl-knife.webp'], [/^MCB/, 'img/dao/mcb.webp'], [/^28\d\d|^38\d\d|Lụa/, 'img/chi/p-silk.webp'], [/^14\d\d|^20\d\d|Nylon/, 'img/chi/p-nylon.webp']];
   function simImg(code) { for (var i = 0; i < SIM_IMG.length; i++) if (SIM_IMG[i][0].test(code)) return SIM_IMG[i][1]; return ''; }
   var C0 = { x: 160, y: 110 }, PT = { side: [124, 48, 60], main: [88, 110, 0] };
   function tool(kind, at, cls, from) {
@@ -830,6 +832,10 @@
     else if (kind === 'chop') body = '<path d="M0 0 l2 5" stroke="#7d8894" stroke-width="2" stroke-linecap="round"/><rect x="-62" y="-1.1" width="62" height="2.2" fill="#9aa5b1"/><rect x="-94" y="-3.5" width="32" height="7" rx="3" fill="#7a8796"/>';
     else if (kind === 'ia') body = '<rect x="-66" y="-2.6" width="66" height="5.2" rx="2.4" fill="#d7dde3" stroke="#7d8894" stroke-width=".6"/><circle cx="-4" cy="0" r="1.2" fill="#5d6b7a"/><rect x="-100" y="-6" width="36" height="12" rx="5" fill="#6f8aa3"/>';
     else if (kind === 'inj') body = '<path d="M0 -3 L-10 -5 L-10 5 L0 3 Z" fill="#e7ebef" stroke="#7d8894" stroke-width=".6"/><rect x="-80" y="-6" width="70" height="12" rx="4" fill="#eef2f6" stroke="#9aa5b1"/><rect x="-104" y="-3" width="26" height="6" rx="2" fill="#9aa5b1"/>';
+    else if (kind === 'mdp') body = '<path d="M0 0 L-9 -3 L-9 3 Z" fill="#cfd6de" stroke="#7d8894" stroke-width=".8"/><rect x="-12" y="-5" width="3" height="10" rx="1" fill="#5d6b7a"/><rect x="-44" y="-1.2" width="32" height="2.4" fill="#9aa5b1"/><rect x="-96" y="-4" width="52" height="8" rx="3" fill="#5d6b7a"/>';
+    else if (kind === 'mcu') body = '<path d="M0 0 Q-4 -7 -12 -7 L-12 7 Q-4 7 0 0 Z" fill="#cfd6de" stroke="#7d8894" stroke-width=".8"/><rect x="-44" y="-1.4" width="32" height="2.8" fill="#9aa5b1"/><rect x="-96" y="-4" width="52" height="8" rx="3" fill="#5d6b7a"/>';
+    else if (kind === 'mgl') body = '<circle cx="-5" cy="0" r="5.5" fill="#cfd6de" stroke="#7d8894" stroke-width=".8"/><rect x="-40" y="-1.4" width="30" height="2.8" fill="#9aa5b1"/><rect x="-92" y="-4" width="52" height="8" rx="3" fill="#7a5a3c"/>';
+    else if (kind === 'needle') body = '<path d="M0 0 A12 12 0 0 1 -20 -4" fill="none" stroke="#7d8894" stroke-width="1.8" stroke-linecap="round"/><path d="M-20 -4 q-30 -20 -70 -10" fill="none" stroke="#1f2733" stroke-width="1"/><rect x="-60" y="2" width="44" height="5" rx="2" fill="#9aa5b1" transform="rotate(-20)"/>';
     else if (kind === 'hook') body = '<path d="M-8 0 q8 0 8 6" fill="none" stroke="#5d6b7a" stroke-width="1.8" stroke-linecap="round"/><rect x="-140" y="-1.1" width="132" height="2.2" fill="#9aa5b1"/><rect x="-172" y="-3.5" width="32" height="7" rx="3" fill="#7a8796"/>';
     return '<g transform="translate(' + p[0] + ',' + p[1] + ') rotate(' + (p[2] || 0) + ')"><g class="' + cls + '" style="--from:' + (from || -70) + 'px">' + body + '</g></g>';
   }
@@ -859,6 +865,45 @@
       '<path d="M0 112 Q14 104 26 100 L40 150 L0 150 Z" fill="#efe9e1" stroke="#cdbfae"/>' +
       '<rect x="200" y="132" width="120" height="8" rx="4" fill="#7b5a3d"/>' +
       lbl(250, 16, 'Mặt ngoài giác mạc', 'middle') + lbl(232, 44, 'Nhu mô', 'middle', 'mut') + lbl(268, 104, 'Tiền phòng', 'middle', 'mut') + lbl(4, 88, 'Vùng rìa', 'start', 'mut') + lbl(316, 147, 'Mống mắt', 'end', 'mut');
+  }
+  function vtool(kind, at, cls, from) { return tool(kind, at, cls, from).replace('<g transform=', '<g style="transform-box:view-box" transform='); }
+  function supBase(o) {
+    o = o || {};
+    var s = '<rect width="320" height="220" fill="#1f2733"/><clipPath id="sbc"><circle cx="160" cy="110" r="104"/></clipPath><g clip-path="url(#sbc)"><rect width="320" height="220" fill="#f5f0ea"/>' +
+      '<g opacity=".4" stroke="#d98a8a" stroke-width=".9" fill="none"><path d="M60 30 q30 30 40 70"/><path d="M250 26 q-24 40 -36 72"/><path d="M110 12 q20 30 18 60"/></g>';
+    if (o.conj !== 'off') s += '<path class="' + (o.conjCls || '') + '" fill-rule="evenodd" d="M0 0H320V220H0Z M30 250a130 130 0 1 0 260 0a130 130 0 1 0 -260 0Z" fill="#e8a7a7" opacity=".28"/>';
+    if (o.open) s += '<path class="' + (o.openCls || '') + '" d="M104 40 H216 V130 H104 Z" fill="#f5f0ea"/><path class="' + (o.openCls || '') + '" d="M100 30 Q160 18 220 30 L218 42 Q160 32 102 42 Z" fill="#e8a7a7"/>';
+    if (o.mmc) s += '<g class="sim-mmc"><rect x="126" y="62" width="30" height="16" rx="3" fill="#fff" stroke="#cbd5df"/><rect x="164" y="60" width="30" height="16" rx="3" fill="#fff" stroke="#cbd5df"/></g>';
+    s += '<circle cx="160" cy="250" r="130" fill="#e9f3f8" stroke="#c4b4a0" stroke-width="2"/><circle cx="160" cy="250" r="118" fill="#7b5a3d"/><circle cx="160" cy="250" r="44" fill="#121417"/>';
+    if (o.pi) s += '<path class="' + (o.piCls || '') + '" d="M151 132 L169 132 L160 148 Z" fill="#121417"/>';
+    if (o.flap === 'outline') s += '<path class="sim-draw d2" pathLength="1" d="M128 124 V72 H192 V124" fill="none" stroke="#d6453d" stroke-width="2.4"/>';
+    if (o.flap === 'up' || o.flap === 'lift') s += '<rect x="128" y="72" width="64" height="52" fill="#e6d9c8"/>' + (o.ostomy ? '<rect class="' + (o.ostCls || '') + '" x="150" y="108" width="20" height="14" rx="2" fill="#121417"/>' : '') +
+      '<g class="' + (o.flap === 'lift' ? 'sim-lift' : '') + '"><rect x="128" y="124" width="64" height="44" fill="#efe7dc" stroke="#bfae98" stroke-width="1.2"/></g>';
+    if (o.flap === 'down') s += '<rect x="128" y="72" width="64" height="52" fill="#efe7dc" stroke="#bfae98" stroke-width="1.2"/>';
+    if (o.sut) s += '<g class="' + (o.sutCls || '') + '" stroke="#1f2733" stroke-width="1.6"><path d="M127 70 l8 8 M135 70 l-8 8"/><path d="M185 70 l8 8 M193 70 l-8 8"/></g>';
+    if (o.seep) s += '<g class="sim-fade d3" fill="#5aa9e6"><circle cx="124" cy="96" r="2.6"/><circle cx="196" cy="100" r="2.6"/><circle cx="160" cy="66" r="2.6"/></g>';
+    if (o.conjSut) s += '<path class="sim-draw slow" pathLength="1" d="M104 130.6 A131 131 0 0 1 216 130.6" fill="none" stroke="#1f2733" stroke-width="1.6" stroke-dasharray="1 0"/><path class="sim-fade d3" d="M104 130.6 A131 131 0 0 1 216 130.6" fill="none" stroke="#1f2733" stroke-width="2" stroke-dasharray="3 5"/>';
+    if (o.bleb) s += '<ellipse class="' + (o.blebCls || 'sim-grow') + '" cx="160" cy="88" rx="58" ry="34" fill="#9fd0f2" opacity=".45" stroke="#5aa9e6" stroke-width="1.5"/>';
+    if (o.ctrl) s += '<path class="sim-draw" pathLength="1" d="M160 122 q0 10 0 20" stroke="#1f2733" stroke-width="1.6" fill="none"/><path class="sim-draw slow" pathLength="1" d="M160 142 Q172 180 168 230" stroke="#1f2733" stroke-width="1.2" fill="none"/>' +
+      '<g class="sim-fade d3" fill="#ffd166" stroke="#ffd166" stroke-width="2.2"><path d="M196 150 v40"/><path d="M190 184 l6 10 l6 -10 z"/></g>';
+    return s + '</g>';
+  }
+  function crossG(o) {
+    o = o || {};
+    var s = '<rect width="320" height="150" fill="#f1f8fc"/>' +
+      '<rect x="0" y="40" width="140" height="44" fill="#efe9e1" stroke="#cdbfae"/><path d="M140 41 L320 50 L320 72 L140 83 Z" fill="#d8e9f3" stroke="#93b3c6"/>' +
+      '<rect x="150" y="104" width="170" height="7" rx="3" fill="#7b5a3d"/>' +
+      '<rect x="126" y="84" width="14" height="14" fill="#d9b38c" opacity=".8"/><path d="M126 88 h14 M126 92 h14 M126 96 h14 M130 84 v14 M135 84 v14" stroke="#b18758" stroke-width=".7"/>' +
+      '<ellipse cx="116" cy="79" rx="8" ry="3.2" fill="#8fb3d6" stroke="#6a93b8"/>';
+    if (!o.noConj) s += '<rect x="0" y="34" width="140" height="6" fill="#f2c9c9" stroke="#e3a9a9" stroke-width=".6"/>';
+    if (o.groove) s += '<path class="sim-draw d2" pathLength="1" d="M70 40 V62" stroke="#d6453d" stroke-width="2.6"/>';
+    if (o.dissect) s += '<path class="sim-draw d2" pathLength="1" d="M70 62 H126" stroke="#d6453d" stroke-width="2.6"/>';
+    if (o.ostomy) s += '<rect class="sim-fade d1" x="122" y="62" width="20" height="38" fill="#f1f8fc"/>';
+    if (o.natural) s += '<path class="sim-flow" d="M230 128 Q160 120 134 92 L118 80" fill="none" stroke="#5aa9e6" stroke-width="2.4"/><g stroke="#d6453d" stroke-width="3" stroke-linecap="round"><path d="M122 86 l10 10 M132 86 l-10 10"/></g>';
+    if (o.flow) s += '<path class="sim-flow" d="M232 130 Q170 124 134 96 L134 66 L80 66 L64 40 L60 28" fill="none" stroke="#5aa9e6" stroke-width="2.4"/>';
+    if (o.bleb) s += '<path class="' + (o.blebCls || 'sim-fade d2') + '" d="M8 34 Q56 -2 120 34 Z" fill="#9fd0f2" opacity=".6" stroke="#5aa9e6"/>';
+    if (o.knife) s += o.knife;
+    return s + lbl(40, 66, 'Củng mạc', 'start', 'mut') + lbl(258, 64, 'Giác mạc', 'middle', 'mut') + lbl(4, 30, 'Kết mạc', 'start', 'mut') + lbl(150, 96, 'Vùng bè', 'start', 'mut') + lbl(60, 98, 'Ống Schlemm', 'start', 'mut') + lbl(250, 140, 'Tiền phòng', 'middle', 'mut');
   }
   function simScene(key) {
     var top = '', cross = '';
@@ -899,6 +944,32 @@
       lbl(6, 140, 'Bơm phù mép rạch', 'start') + lbl(160, 214, 'Kiểm tra rò; rò thì khâu 10-0', 'middle');
     else if (key === 'glau') top = eyeTop({ dil: false }) + cut('side', 7, 'still') + tool('hook', [222, 136, 42], 'sim-enter', -100) +
       '<path class="sim-draw d2" pathLength="1" d="M226 132 A74 74 0 0 1 206 168" fill="none" stroke="#d6453d" stroke-width="3" stroke-linecap="round"/>' + lbl(240, 186, 'Mở vùng bè ở góc tiền phòng', 'middle');
+    else if (key === 'g-over') {
+      top = supBase({ flap: 'down', sut: 1, bleb: 1, blebCls: 'sim-pulse-soft' }) + lbl(160, 58, 'Bọng thấm', 'middle') + lbl(160, 104, 'Vạt củng mạc', 'middle') + lbl(160, 178, 'Giác mạc', 'middle', 'mut') + lbl(6, 24, 'Nhìn phía trên nhãn cầu', 'start');
+      cross = crossG({ natural: 1, flow: 1, ostomy: 1, bleb: 1, blebCls: 'still' }) + lbl(316, 24, 'Đường cũ tắc ✕ · đường mới ra bọng thấm', 'end', 'ok');
+    } else if (key === 'g-ctrl') top = supBase({ ctrl: 1 }) + lbl(206, 176, 'Kéo nhãn cầu xuống', 'start') + lbl(160, 104, 'Bộc lộ củng mạc phía trên', 'middle');
+    else if (key === 'g-conj') top = supBase({ open: 1, openCls: 'sim-fade d2' }) + '<path class="sim-draw" pathLength="1" d="M104 130.6 A131 131 0 0 1 216 130.6" fill="none" stroke="#d6453d" stroke-width="2.4"/>' + lbl(160, 24, 'Kết mạc, bao Tenon lật lên', 'middle') + lbl(160, 90, 'Củng mạc lộ ra', 'middle', 'mut');
+    else if (key === 'g-mmc') top = supBase({ open: 1, mmc: 1 }) + lbl(160, 24, 'Miếng thấm thuốc chống xơ hoá', 'middle') + lbl(160, 104, 'Đặt rồi lấy ra, rửa sạch', 'middle', 'mut');
+    else if (key === 'g-outline') {
+      top = supBase({ open: 1, flap: 'outline' }) + vtool('mdp', [128, 72, 90], 'sim-stab', -60) + lbl(160, 24, 'Rạch 3 cạnh vạt, đáy ở vùng rìa', 'middle');
+      cross = crossG({ noConj: 1, groove: 1, knife: '<g style="transform-box:view-box" transform="translate(70,62) rotate(90)"><g class="sim-stab" style="--from:-60px"><path d="M0 0 L-9 -3 L-9 3 Z" fill="#cfd6de" stroke="#7d8894" stroke-width=".8"/><rect x="-24" y="-7" width="3" height="14" rx="1" fill="#5d6b7a"/><rect x="-60" y="-1.4" width="36" height="2.8" fill="#9aa5b1"/></g></g>' }) +
+        lbl(316, 20, 'Chặn quanh lưỡi: dừng đúng 300 hoặc 350 µm', 'end', 'ok d3');
+    } else if (key === 'g-flap') {
+      top = supBase({ open: 1, flap: 'lift' }) + vtool('mcu', [160, 132, -90], 'sim-enter', -60) + lbl(160, 24, 'Tách vạt về phía giác mạc', 'middle') + lbl(200, 160, 'Vạt lật lên', 'start');
+      cross = crossG({ noConj: 1, groove: 1, dissect: 1, knife: '<g style="transform-box:view-box" transform="translate(126,62)"><g class="sim-stab" style="--from:-56px"><path d="M0 0 Q-4 -6 -11 -6 L-11 6 Q-4 6 0 0 Z" fill="#cfd6de" stroke="#7d8894" stroke-width=".8"/><rect x="-60" y="-1.4" width="49" height="2.8" fill="#9aa5b1"/></g></g>' }) +
+        lbl(316, 20, 'Lưỡi đi ở nửa chiều dày, song song bề mặt', 'end', 'ok d3');
+    } else if (key === 'g-para') top = supBase({ open: 1, flap: 'up' }) + vtool('msp', [236, 151, 128], 'sim-stab', -70) +
+      '<path class="sim-draw d2" pathLength="1" d="M233 146 L244 154" stroke="#d6453d" stroke-width="3" stroke-linecap="round"/>' + lbl(314, 136, 'Cổng bên', 'end');
+    else if (key === 'g-ostomy') {
+      top = supBase({ open: 1, flap: 'up', ostomy: 1, ostCls: 'sim-fade d1' }) + lbl(160, 24, 'Cắt khối mô bè dưới vạt', 'middle') + lbl(176, 100, 'Lỗ thoát', 'start');
+      cross = crossG({ noConj: 1, groove: 1, dissect: 1, ostomy: 1, flow: 1 }) + lbl(150, 20, 'Thủy dịch có đường thoát mới', 'start', 'ok d3');
+    } else if (key === 'g-pi') top = supBase({ open: 1, flap: 'up', ostomy: 1, pi: 1, piCls: 'sim-fade d1' }) + lbl(160, 24, 'Cắt một mẩu chân mống mắt', 'middle') + lbl(176, 150, 'Mống mắt không bít lỗ thoát', 'start');
+    else if (key === 'g-sut') top = supBase({ open: 1, flap: 'down', sut: 1, sutCls: 'sim-fade d1', seep: 1 }) + lbl(160, 24, 'Khâu vạt bằng Nylon 10-0', 'middle') + lbl(6, 140, 'Thủy dịch rỉ ở mép vạt', 'start');
+    else if (key === 'g-conjsut') top = supBase({ flap: 'down', sut: 1, conjSut: 1, conjCls: 'sim-fade d1' }) + lbl(160, 24, 'Khâu kín kết mạc bằng kim tròn', 'middle');
+    else if (key === 'g-bleb') {
+      top = supBase({ flap: 'down', sut: 1, bleb: 1 }) + vtool('can', [236, 151, 128], 'sim-enter', -60) + lbl(160, 58, 'Bọng thấm phồng lên', 'middle') + lbl(314, 136, 'Bơm qua cổng bên', 'end');
+      cross = crossG({ flow: 1, ostomy: 1, bleb: 1 }) + lbl(316, 24, 'Thủy dịch đọng dưới kết mạc', 'end', 'ok');
+    }
     else top = eyeTop({ dil: true, cat: true });
     return '<svg class="sim-top" viewBox="0 0 320 220" role="img" aria-label="Nhìn qua kính hiển vi">' + top + '</svg>' +
       (cross ? '<div class="sim-cap">Mặt cắt</div><svg class="sim-cross" viewBox="0 0 320 150" role="img" aria-label="Mặt cắt giác mạc">' + cross + '</svg>' : '');
@@ -921,7 +992,7 @@
     var body = '<div class="th-kick">' + esc(S.sim.title) + (s.no ? ' · Bước ' + esc(s.no) + '/' + esc(S.sim.max) : '') + '</div><h2 class="th-front">' + esc(s.title) + '</h2>' +
       '<div class="sim-stage" id="sim-stage"><div class="sim-cap">Nhìn qua kính hiển vi</div>' + simScene(s.scene) + '</div>' +
       '<div class="sim-bar"><button class="btn ghost small" data-replay>' + icon('play', 14) + ' Xem lại</button><span>Sơ đồ minh hoạ, đơn giản hoá, không theo tỷ lệ</span></div>';
-    if (s.img) body += '<figure class="sim-real"><img src="' + esc(s.img) + '" alt="" loading="lazy"><figcaption>Hình 3D ca mổ · MMH Wiki</figcaption></figure>';
+    if (s.img) body += '<figure class="sim-real"><img src="' + esc(s.img) + '" alt="" loading="lazy"><figcaption>' + esc(s.cap || 'Hình 3D ca mổ') + ' · MMH Wiki</figcaption></figure>';
     if (s.doing) body += '<div class="sim-blk"><h3>Bác sĩ làm gì</h3><p>' + esc(s.doing) + '</p></div>';
     if (s.why) body += '<div class="sim-blk"><h3>Vì sao làm vậy</h3><p>' + esc(s.why) + '</p></div>';
     if (s.how) body += '<div class="sim-blk"><h3>Đường rạch được tạo thế nào</h3><p>' + esc(s.how) + '</p></div>';
@@ -977,7 +1048,7 @@
     var sim = (by.__sim || (by.__sim = {}))[m[1]] || (by.__sim[m[1]] = { id: m[1], title: m[2], steps: [], max: 0 });
     var no = String(f['Bước'] || '').trim();
     var step = { no: /^\d+$/.test(no) ? no : '', title: x.t, short: f['Ngắn'] || '', scene: f['Cảnh'] || '', doing: f['Làm gì'] || '', why: f['Vì sao'] || '', how: f['Đường rạch'] || '',
-      img: f['Hình'] || '', ask: f['Hỏi bác sĩ'] || '', sell: f['Điểm bán'] || '', link: f['Liên hệ'] || '', src: f['Căn cứ'] || '', map: /^có$/i.test(f['Bản đồ'] || ''),
+      img: String(f['Hình'] || '').split(/\s*::\s*/)[0], cap: String(f['Hình'] || '').split(/\s*::\s*/)[1] || '', ask: f['Hỏi bác sĩ'] || '', sell: f['Điểm bán'] || '', link: f['Liên hệ'] || '', src: f['Căn cứ'] || '', map: /^có$/i.test(f['Bản đồ'] || ''),
       mani: String(f['MANI'] || '').split(/\s*\|\s*/).filter(Boolean).map(function (t) { var p = t.split(/\s*::\s*/); return { code: p[0], why: p[1] || '' }; }),
       cases: String(f['Tình huống'] || '').split(/\s*\|\s*/).filter(Boolean),
       q: f['Câu hỏi'] || '', right: f['Đúng'] || '', wrong: String(f['Sai'] || '').split(/\s*\|\s*/).filter(Boolean), expl: f['Giải thích'] || '' };
