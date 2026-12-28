@@ -1265,13 +1265,13 @@
       cross = crossG({ flow: 1, ostomy: 1, bleb: 1 }) + lbl(316, 24, 'Thủy dịch đọng dưới kết mạc', 'end', 'ok');
     }
     else if (key === 'v-over' || key === 'v-cut') {
-      var cut = key === 'v-cut';
-      top = sideBase({ gelCls: cut ? 'sim-gone' : '' }) + sideHub(-126) + sideHub(126) + sideHub(142) +
+      var vCut = key === 'v-cut';
+      top = sideBase({ gelCls: vCut ? 'sim-gone' : '' }) + sideHub(-126) + sideHub(126) + sideHub(142) +
         '<path d="M200 128 L252 80 L270 122 Z" fill="#ffe9a8" opacity=".5"/>' +
-        vtool('vit', [222, 84, 26.6], cut ? 'sim-enter' : '', -60) + vtool('light', [200, 128, -35.7], cut ? 'sim-enter' : '', -60) +
+        vtool('vit', [222, 84, 26.6], vCut ? 'sim-enter' : '', -60) + vtool('light', [200, 128, -35.7], vCut ? 'sim-enter' : '', -60) +
         '<path class="sim-flow" d="M112 162 Q138 150 158 140" fill="none" stroke="#5aa9e6" stroke-width="2.2"/>' +
-        lbl(316, 24, cut ? 'Đầu cắt vừa hút vừa cắt gel' : 'Mặt cắt dọc nhãn cầu', 'end') + lbl(112, 44, 'Cổng dụng cụ', 'end', 'mut') + lbl(6, 206, 'Cổng truyền dịch', 'start', 'mut') + lbl(150, 208, 'Cổng đèn', 'start', 'mut') +
-        lbl(286, 104, 'Hoàng điểm', 'end', 'mut') + (cut ? lbl(206, 160, 'Gel dịch kính mờ dần', 'middle', 'ok d3') : lbl(214, 160, 'Buồng dịch kính', 'middle', 'mut'));
+        lbl(316, 24, vCut ? 'Đầu cắt vừa hút vừa cắt gel' : 'Mặt cắt dọc nhãn cầu', 'end') + lbl(112, 44, 'Cổng dụng cụ', 'end', 'mut') + lbl(6, 206, 'Cổng truyền dịch', 'start', 'mut') + lbl(150, 208, 'Cổng đèn', 'start', 'mut') +
+        lbl(286, 104, 'Hoàng điểm', 'end', 'mut') + (vCut ? lbl(206, 160, 'Gel dịch kính mờ dần', 'middle', 'ok d3') : lbl(214, 160, 'Buồng dịch kính', 'middle', 'mut'));
     } else if (key === 'v-troc') {
       top = eyeTop({}) + frontHubs('sim-fade d2') + vtool('msp', [227.4, 53.4, 140], 'sim-stab', -50) +
         '<path d="M216.7 62.4 L227.4 53.4" stroke="#ffd166" stroke-width="3"/>' + lbl(314, 40, 'Thước 3,0 / 4,0 mm trên cán', 'end') + lbl(6, 24, '3 cổng ở pars plana', 'start');
