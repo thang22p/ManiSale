@@ -19,7 +19,7 @@
      Bài có hoc: true lấy nội dung từ thẻ NoiBo (nhóm "Học · <id> · <tên>"), chỉ hiện với người được cấp quyền. */
   var LAYOUT = {
     mat: { free: true, title: 'Giải phẫu và phẫu thuật mắt', sub: 'Cấu trúc nhãn cầu, các ca mổ và nơi từng sản phẩm MANI làm việc',
-      ids: ['mat-1', 'gp-tq', 'gp-vo', 'gp-khoang', 'gp-goc', 'gp-ttt', 'gp-sau', 'gp-phu', 'gp-benh', 'ca-phaco', 'ca-glau', 'ca-vit', 'ca-pter', 'ca-kera', 'ca-lri', 'ca-stra', 'mat-g', 'mat-ca', 'mat-map', 'mat-pt', 'mat-2', 'mat-3', 'mat-4'] },
+      ids: ['mat-1', 'gp-tq', 'gp-vo', 'gp-khoang', 'gp-goc', 'gp-ttt', 'gp-sau', 'gp-phu', 'gp-benh', 'ca-phaco', 'ca-glau', 'ca-vit', 'ca-pter', 'ca-kera', 'ca-lri', 'ca-stra', 'ca-buck', 'mat-g', 'mat-ca', 'mat-map', 'mat-pt', 'mat-2', 'mat-3', 'mat-4'] },
     dao: { sub: 'Mã → cấu tạo → chức năng → nhìn hình nhận dao → câu hỏi',
       ids: ['dao-1', 'dao-ct', 'dao-vs', 'dao-2', 'dao-4', 'dao-nho', 'dao-5', 'dao-3', 'dao-6', 'dao-7'] },
     chi: { ids: ['chi-1', 'chi-2', 'chi-3', 'chi-vs', 'chi-4', 'chi-5', 'chi-6', 'chi-7'] },
@@ -34,6 +34,7 @@
     'gp-sau': { title: 'Dịch kính, võng mạc, hoàng điểm', decks: ['hoc-gp-sau'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
     'gp-phu': { title: 'Cơ vận nhãn và mi mắt', decks: ['hoc-gp-phu'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
     'gp-benh': { title: 'Bệnh lý và ca mổ tương ứng', decks: ['hoc-gp-benh'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
+    'ca-buck': { title: 'Ca mổ mô phỏng: Độn củng mạc', decks: ['hoc-ca-buck'], types: ['mcq', 'tf'], hoc: true, sim: 'buck', n: 12 },
     'ca-stra': { title: 'Ca mổ mô phỏng: Phẫu thuật lác', decks: ['hoc-ca-stra'], types: ['mcq', 'tf'], hoc: true, sim: 'stra', n: 12 },
     'ca-lri': { title: 'Ca mổ mô phỏng: Rạch giảm loạn thị (LRI)', decks: ['hoc-ca-lri'], types: ['mcq', 'tf'], hoc: true, sim: 'lri', n: 12 },
     'ca-kera': { title: 'Ca mổ mô phỏng: Ghép giác mạc', decks: ['hoc-ca-kera'], types: ['mcq', 'tf'], hoc: true, sim: 'kera', n: 12 },
@@ -832,7 +833,7 @@
   var SIM = {};
   var SIM_IMG = [[/^MLR/, 'img/dao/mlr-knife.webp'], [/^MSP/, 'img/dao/msp-knife.webp'], [/^MST/, 'img/dao/mst-knife.webp'], [/SH\b/, 'img/dao/msl-sh.webp'], [/AB\b/, 'img/dao/msl-ab.webp'],
     [/^MSL/, 'img/dao/msl-knife.webp'], [/^MRS/, 'img/dao/mrs-knife.webp'], [/^MCU|^MCD|^MCS/, 'img/dao/mcu-knife.webp'], [/^MDP/, 'img/dao/mdp.webp'],
-    [/^MTH|^Móc/, 'img/nhan-khoa/hook-product.webp'], [/^MGL/, 'img/dao/mgl-knife.webp'], [/^Trocar/, 'img/dao/trocar.webp'], [/^MVR/, 'img/dao/mvr-knife.webp'], [/^MRD|^MSQ|^MIL|^Kìm/, 'img/nhan-khoa/forceps-product.webp'], [/^2090|^1490|PGA/, 'img/chi/p-pga.webp'], [/^3370/, 'img/chi/p-pes.webp'], [/^MCB/, 'img/dao/mcb.webp'], [/^2890|^3391/, 'img/chi/p-pga.webp'], [/^28\d\d|^38\d\d|^4359|Lụa/, 'img/chi/p-silk.webp'], [/^14\d\d|^20\d\d|Nylon/, 'img/chi/p-nylon.webp']];
+    [/^MTH|^Móc/, 'img/nhan-khoa/hook-product.webp'], [/^MGL/, 'img/dao/mgl-knife.webp'], [/^Trocar/, 'img/dao/trocar.webp'], [/^MVR/, 'img/dao/mvr-knife.webp'], [/^MRD|^MSQ|^MIL|^Kìm/, 'img/nhan-khoa/forceps-product.webp'], [/^2090|^1490|PGA/, 'img/chi/p-pga.webp'], [/^3370|Polyester/, 'img/chi/p-pes.webp'], [/^MCB/, 'img/dao/mcb.webp'], [/^2890|^3391/, 'img/chi/p-pga.webp'], [/^28\d\d|^38\d\d|^4359|Lụa/, 'img/chi/p-silk.webp'], [/^14\d\d|^20\d\d|Nylon/, 'img/chi/p-nylon.webp']];
   function simImg(code) { for (var i = 0; i < SIM_IMG.length; i++) if (SIM_IMG[i][0].test(code)) return SIM_IMG[i][1]; return ''; }
   var C0 = { x: 160, y: 110 }, PT = { side: [124, 48, 60], main: [88, 110, 0] };
   function tool(kind, at, cls, from) {
@@ -1092,6 +1093,32 @@
     [[95, 0], [225, dev]].forEach(function (e) { s += '<ellipse cx="' + e[0] + '" cy="110" rx="62" ry="36" fill="#f5f0ea"/><circle cx="' + (e[0] + e[1]) + '" cy="110" r="24" fill="#7b5a3d"/><circle cx="' + (e[0] + e[1]) + '" cy="110" r="10" fill="#121417"/>'; });
     return s;
   }
+  /* Độn củng mạc: nhìn thẳng có đai quanh chu vi, mặt cắt thành nhãn cầu */
+  function bTop(o) {
+    o = o || {};
+    var s = sTop({ conj: o.conj, conjCls: o.conjCls, ctrl: o.ctrl, ctrlCls: o.ctrlCls });
+    if (o.ring) s += '<circle class="' + (o.ringCls || 'sim-fade') + '" cx="160" cy="110" r="90" fill="none" stroke="#d6453d" stroke-width="2" stroke-dasharray="5 4"/>';
+    if (o.tear) s += '<g class="' + (o.tearCls || 'sim-fade d1') + '"><path d="M232 52 q8 6 4 14" fill="none" stroke="#d6453d" stroke-width="3" stroke-linecap="round"/></g>';
+    if (o.mark) s += '<g class="' + (o.markCls || 'sim-fade d2') + '" stroke="#1f2733" stroke-width="2"><path d="M246 42 l8 8 M254 42 l-8 8"/></g>';
+    if (o.cryo) s += '<g class="sim-fade d2"><circle cx="242" cy="58" r="13" fill="#7fc8ef" opacity=".55"/><path d="M242 50 v16 M234 58 h16 M236 52 l12 12 M248 52 l-12 12" stroke="#1f6fa6" stroke-width="1.4"/></g>';
+    if (o.band) s += '<circle class="' + (o.bandCls || 'sim-draw slow') + '" pathLength="1" cx="160" cy="110" r="96" fill="none" stroke="#cfd6dd" stroke-width="9" opacity=".95"/>';
+    if (o.sut) s += '<g class="' + (o.sutCls || 'sim-fade d2') + '" stroke="#f5f5f5" stroke-width="2.2" stroke-linecap="round">' + [-60, 30, 120, 210].map(function (a) { var r = a * Math.PI / 180, x = 160 + 96 * Math.cos(r), y = 110 + 96 * Math.sin(r), dx = 9 * Math.cos(r), dy = 9 * Math.sin(r); return '<path d="M' + (x - dx).toFixed(1) + ' ' + (y - dy).toFixed(1) + ' L' + (x + dx).toFixed(1) + ' ' + (y + dy).toFixed(1) + '"/>'; }).join('') + '</g>';
+    if (o.close) s += '<path class="sim-fade d2" d="' + lArc(0, 359, 82) + '" fill="none" stroke="#7b3fa0" stroke-width="1.6" stroke-dasharray="2 5"/>';
+    return s;
+  }
+  function bCross(o) {
+    o = o || {};
+    var s = '<rect width="320" height="150" fill="#f1f8fc"/>';
+    var dip = o.buck ? 'M10 60 H110 Q180 88 250 60 H310 V80 H250 Q180 108 110 80 H10 Z' : 'M10 60 H310 V80 H10 Z';
+    s += '<path d="' + dip + '" fill="#efe9e1" stroke="#c4b4a0"/>' + lbl(306, 74, 'Củng mạc 1 mm', 'end', 'mut');
+    if (o.buck) s += '<path class="sim-enter" d="M120 44 H240 Q240 60 232 62 Q180 82 128 62 Q120 60 120 44 Z" fill="#cfd6dd" stroke="#8b96a1"/>' + lbl(180, 56, 'Đai silicone', 'middle');
+    var rp = o.att ? (o.buck ? 'M10 86 H110 Q180 114 250 86 H310' : 'M10 86 H310') : 'M10 86 H120 Q150 86 162 120 M190 120 Q210 86 240 86 H310';
+    s += '<path class="' + (o.att ? 'sim-fade d2' : '') + '" d="' + rp + '" fill="none" stroke="#d6453d" stroke-width="3"/>';
+    if (!o.att) s += lbl(176, 136, 'Vết rách: dịch lọt qua, võng mạc bong', 'middle', 'mut') + '<path d="M162 120 Q176 130 190 120" fill="none" stroke="#7fc8ef" stroke-width="5" opacity=".7"/>';
+    else s += lbl(176, 136, 'Võng mạc áp lại trên gờ độn', 'middle', 'ok d3');
+    if (o.k) s += '<path class="sim-draw slow" pathLength="1" d="M60 60 A80 80 0 0 0 100 60" fill="none" stroke="#1f2733" stroke-width="2.6"/>' + lbl(14, 40, 'Kim 1/4 vòng', 'start', 'ok d3');
+    return s;
+  }
   function simScene(key) {
     var top = '', cross = '';
     if (key === 'overview') top = eyeTop({ dil: true, cat: true }) + cut('side', 7, 'still') + cut('main', 16, 'still') +
@@ -1284,6 +1311,29 @@
     else if (key === 's-needle') {
       top = sTop({ mus: 1, ins: 46, sut: 1, sutCls: 'still' }) + lbl(6, 24, 'Kim lục giác X, cong 1/4 vòng K', 'start');
       cross = sCross({ k: 1, e: 1 }) + lbl(6, 14, 'Đen: 1/4 vòng đi nông · Đỏ: 3/8 vòng đi sâu hơn', 'start', 'ok d3');
+    }
+    else if (key === 'b-over') {
+      top = bTop({ tear: 1, tearCls: 'still' }) + lbl(6, 24, 'Vết rách võng mạc chu biên (đỏ)', 'start') + lbl(6, 212, 'Đai độn sẽ khâu ngoài củng mạc', 'start', 'ok d3');
+      cross = bCross({}) + lbl(6, 14, 'Mặt cắt thành nhãn cầu: võng mạc bong', 'start', 'ok');
+    } else if (key === 'b-conj') top = bTop({ conj: 1, ring: 1, ringCls: 'sim-draw slow' }) + lbl(6, 24, 'Mở kết mạc quanh vùng rìa', 'start') + lbl(6, 212, 'Tách bao Tenon, bộc lộ củng mạc', 'start', 'ok d3');
+    else if (key === 'b-ctrl') top = sTop({ conj: 1, conjCls: 'still', mus: 1, musCls: 'sim-fade', ctrl: 1, ctrlCls: 'sim-fade d2' }) + lbl(6, 24, 'Mũi khâu kiểm soát qua cơ trực', 'start') + lbl(6, 212, 'Lụa 4-0, kim tròn không cắt cơ', 'start', 'ok d3');
+    else if (key === 'b-locate') top = bTop({ tear: 1, mark: 1 }) + lbl(6, 24, 'Soi đáy mắt, ấn củng mạc tìm vết rách', 'start') + lbl(6, 212, 'Đánh dấu (X) lên mặt ngoài củng mạc', 'start', 'ok d3');
+    else if (key === 'b-cryo') top = bTop({ tear: 1, tearCls: 'still', mark: 1, markCls: 'still', cryo: 1 }) + lbl(6, 24, 'Đông lạnh qua củng mạc quanh vết rách', 'start') + lbl(6, 212, 'Tạo sẹo dính võng mạc', 'start', 'ok d3');
+    else if (key === 'b-band') {
+      top = bTop({ tear: 1, tearCls: 'still', band: 1 }) + lbl(6, 24, 'Luồn đai silicone dưới các cơ trực', 'start') + lbl(6, 212, 'Đai quanh chu vi nhãn cầu', 'start', 'ok d3');
+      cross = bCross({ buck: 1 }) + lbl(6, 14, 'Đai ấn thành nhãn cầu vào phía vết rách', 'start', 'ok');
+    } else if (key === 'b-suture') {
+      top = bTop({ band: 1, bandCls: 'still', sut: 1 }) + lbl(6, 24, 'Khâu cố định đai vào củng mạc', 'start') + lbl(6, 212, 'Chỉ polyester bện trắng 5-0', 'start', 'ok d3');
+      cross = bCross({ buck: 1, k: 1 }) + lbl(6, 14, 'Kim xúc nông trong củng mạc, không thủng', 'start', 'ok');
+    } else if (key === 'b-check') {
+      top = bTop({ band: 1, bandCls: 'still', sut: 1, sutCls: 'still' }) + lbl(6, 24, 'Soi đáy mắt: vết rách nằm trên gờ độn', 'start') + lbl(6, 212, 'Kiểm tra tưới máu đĩa thị, nhãn áp', 'start', 'ok d3');
+      cross = bCross({ buck: 1, att: 1 }) + lbl(6, 14, 'Võng mạc áp lại', 'start', 'ok');
+    } else if (key === 'b-close') top = bTop({ band: 1, bandCls: 'still', sut: 1, sutCls: 'still', close: 1 }) + lbl(6, 24, 'Đóng kết mạc', 'start') + lbl(6, 212, 'Chỉ 2090 PGA 8-0 tự tiêu', 'start', 'ok d3');
+    else if (key === 'b-needle') {
+      top = '<rect width="320" height="220" fill="#f1f8fc"/>' + lbl(160, 24, 'Tiết diện đầu kim', 'middle') +
+        '<g class="sim-fade"><path d="M50 110 l30 -22 h40 l30 22 l-30 22 h-40 Z" fill="#ffd166" stroke="#8a6d1f" stroke-width="2"/><path d="M50 110 H150" stroke="#d6453d" stroke-width="3"/></g>' + lbl(100, 160, 'Lục giác X', 'middle', 'ok') + lbl(100, 178, 'Cạnh cắt ở giữa', 'middle', 'mut') + lbl(100, 196, 'Ít lệch hướng', 'middle', 'mut') +
+        '<g class="sim-fade d2"><path d="M190 96 h80 l-12 28 h-56 Z" fill="#ffd166" stroke="#8a6d1f" stroke-width="2"/><path d="M202 124 H258" stroke="#d6453d" stroke-width="3"/></g>' + lbl(230, 160, 'Hình thang Z', 'middle', 'ok d2') + lbl(230, 178, 'Cạnh cắt mặt dưới', 'middle', 'mut d2') + lbl(230, 196, 'Dễ lệch hướng hơn', 'middle', 'mut d2');
+      cross = bCross({ buck: 1, att: 1, k: 1 }) + lbl(6, 14, 'XK08-33: lục giác · 1/4 vòng · 8 mm · Ø 0,33', 'start', 'ok');
     }
     else top = eyeTop({ dil: true, cat: true });
     return '<svg class="sim-top" viewBox="0 0 320 220" role="img" aria-label="Nhìn qua kính hiển vi">' + top + '</svg>' +
