@@ -19,7 +19,7 @@
      Bài có hoc: true lấy nội dung từ thẻ NoiBo (nhóm "Học · <id> · <tên>"), chỉ hiện với người được cấp quyền. */
   var LAYOUT = {
     mat: { free: true, title: 'Giải phẫu và phẫu thuật mắt', sub: 'Cấu trúc nhãn cầu, các ca mổ và nơi từng sản phẩm MANI làm việc',
-      ids: ['mat-1', 'gp-tq', 'gp-vo', 'gp-khoang', 'gp-goc', 'gp-ttt', 'gp-sau', 'gp-phu', 'gp-benh', 'ca-phaco', 'ca-glau', 'ca-vit', 'ca-pter', 'ca-kera', 'ca-lri', 'ca-stra', 'ca-buck', 'ca-iol', 'ca-lid', 'mat-g', 'mat-ca', 'mat-map', 'mat-pt', 'mat-2', 'mat-3', 'mat-4'] },
+      ids: ['mat-1', 'gp-tq', 'gp-vo', 'gp-khoang', 'gp-goc', 'gp-ttt', 'gp-sau', 'gp-phu', 'gp-benh', 'ca-phaco', 'ca-glau', 'ca-vit', 'ca-pter', 'ca-kera', 'ca-lri', 'ca-stra', 'ca-buck', 'ca-iol', 'ca-lid', 'ca-ma', 'mat-g', 'mat-ca', 'mat-map', 'mat-pt', 'mat-2', 'mat-3', 'mat-4'] },
     dao: { sub: 'Mã → cấu tạo → chức năng → nhìn hình nhận dao → câu hỏi',
       ids: ['dao-1', 'dao-ct', 'dao-vs', 'dao-2', 'dao-4', 'dao-nho', 'dao-5', 'dao-3', 'dao-6', 'dao-7'] },
     chi: { ids: ['chi-1', 'chi-2', 'chi-3', 'chi-vs', 'chi-4', 'chi-5', 'chi-6', 'chi-7'] },
@@ -34,6 +34,7 @@
     'gp-sau': { title: 'Dịch kính, võng mạc, hoàng điểm', decks: ['hoc-gp-sau'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
     'gp-phu': { title: 'Cơ vận nhãn và mi mắt', decks: ['hoc-gp-phu'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
     'gp-benh': { title: 'Bệnh lý và ca mổ tương ứng', decks: ['hoc-gp-benh'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
+    'ca-ma': { title: 'Tra mã theo ca mổ', decks: ['hoc-ca-ma'], types: ['mcq'], hoc: true, tra: true, n: 12 },
     'ca-lid': { title: 'Ca mổ mô phỏng: Mi mắt (quặm mi, sụp mi)', decks: ['hoc-ca-lid'], types: ['mcq', 'tf'], hoc: true, sim: 'lid', n: 12 },
     'ca-iol': { title: 'Ca mổ mô phỏng: Treo IOL vào củng mạc', decks: ['hoc-ca-iol'], types: ['mcq', 'tf'], hoc: true, sim: 'iol', n: 12 },
     'ca-buck': { title: 'Ca mổ mô phỏng: Độn củng mạc', decks: ['hoc-ca-buck'], types: ['mcq', 'tf'], hoc: true, sim: 'buck', n: 12 },
@@ -813,6 +814,7 @@
       delete by.__seq;
       Object.keys(by.__sim || {}).forEach(function (k) { SIM[k] = by.__sim[k]; });
       delete by.__sim;
+      traBuild(by);
       Object.keys(by).forEach(function (id) {
         if (!by[id].cards.length) return;
         if (by[id].on) { BY_ID[id] = by[id]; return; }
@@ -1558,6 +1560,101 @@
       d.cards.push({ front: step.q, ask: step.q, back: step.right, wrong: step.wrong, detail: step.expl, src: step.src, quizOnly: true, facts: [], tbl: [] });
     }
     return true;
+  }
+
+
+  /* ================= Tra mã theo ca mổ: dựng từ dữ liệu 10 ca mổ mô phỏng ================= */
+  var TRA = { codes: [] };
+  function traParse(label) {
+    var codes = [], desc = [];
+    String(label).split(/\s*,\s*|\s+đến\s+/).forEach(function (t) {
+      var core = t.replace(/\s*\([^)]*\)\s*/g, ' ').trim(), par = (/\(([^)]*)\)/.exec(t) || [])[1], m;
+      if (/^\d{4}[A-Z]?$/.test(core)) codes.push(core);
+      else if (/^Trocar Kit/.test(core)) codes.push('Trocar Kit');
+      else if ((m = /^(M[A-Z]{1,3})(-[A-Z]+)?/.exec(core))) codes.push(m[1] + (m[2] || ''));
+      else if (core) desc.push(core);
+      if (par) desc.push(par);
+    });
+    return { codes: codes.filter(function (c, i) { return codes.indexOf(c) === i; }), name: codes.length === 1 ? desc.join(', ') : '' };
+  }
+  function traBuild(by) {
+    var map = {}, simOf = {};
+    Object.keys(SIM).forEach(function (k) {
+      var sim = SIM[k];
+      sim.steps.forEach(function (st, i) {
+        (st.mani || []).forEach(function (m) {
+          var pr = traParse(m.code);
+          pr.codes.forEach(function (key) {
+            var e = map[key] || (map[key] = { code: key, name: '', uses: [] });
+            if (pr.name.length > e.name.length) e.name = pr.name;
+            if (e.uses.some(function (u) { return u.sim === k && u.i === i; })) return;
+            e.uses.push({ sim: k, ca: sim.title, i: i, label: m.code, step: st.no ? 'Bước ' + st.no + ' · ' + (st.short || st.title) : (st.short || st.title), why: m.why });
+          });
+        });
+      });
+    });
+    TRA.codes = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+      var da = /^\d/.test(a.code), db = /^\d/.test(b.code);
+      return da !== db ? (da ? 1 : -1) : a.code.localeCompare(b.code, 'vi', { numeric: true });
+    });
+    var cas = Object.keys(SIM).map(function (k) { return SIM[k].title; });
+    var cards = [];
+    TRA.codes.forEach(function (e) {
+      var mine = {}; e.uses.forEach(function (u) { mine[u.ca] = 1; });
+      var other = cas.filter(function (c) { return !mine[c]; });
+      if (other.length >= 3) cards.push({ front: 'Mã ' + e.code + (e.name ? ' (' + e.name + ')' : '') + ' được dùng trong ca mổ nào?', ask: 'Mã ' + e.code + (e.name ? ' (' + e.name + ')' : '') + ' được dùng trong ca mổ nào?', back: e.uses[0].ca, wrong: shuffle(other).slice(0, 3),
+        detail: e.uses.map(function (u) { return u.ca + ' · ' + u.step; }).join('; '), src: 'Các bài Ca mổ mô phỏng', quizOnly: true, facts: [], tbl: [] });
+    });
+    if (cards.length) by['hoc-ca-ma'] = { id: 'hoc-ca-ma', title: 'Tra mã theo ca mổ', group: 'Bài học nội bộ', desc: '', q: '{front}', rq: null, tf: '{front}: {back}', cards: cards, hoc: true };
+  }
+  function traStart(l) {
+    S = null; T = null;
+    store.seen[l.id] = store.seen[l.id] || Date.now(); saveLocal();
+    var q = '', grp = 'all';
+    document.body.classList.add('in-lesson');
+    function lessonOf(k) { var r = null; Object.keys(LESSON_BY).forEach(function (id) { if (LESSON_BY[id].sim === k) r = LESSON_BY[id]; }); return r; }
+    function list() {
+      var nq = q.toLowerCase().trim();
+      var rows = TRA.codes.filter(function (e) {
+        var g = /^\d/.test(e.code) ? 'chi' : 'dao';
+        if (grp !== 'all' && grp !== g) return false;
+        if (!nq) return true;
+        return (e.code + ' ' + e.name + ' ' + e.uses.map(function (u) { return u.ca; }).join(' ')).toLowerCase().indexOf(nq) >= 0;
+      });
+      if (!rows.length) return '<p class="tra-none">Không có mã nào khớp. Thử gõ số mã (ví dụ 1404) hoặc tên ca (ví dụ Phaco).</p>';
+      return rows.map(function (e) {
+        var im = simImg(e.code), cs = {};
+        e.uses.forEach(function (u) { cs[u.ca] = 1; });
+        return '<details class="tra-item"><summary>' + (im ? '<img src="' + im + '" alt="" loading="lazy">' : '<span class="tra-noimg"></span>') +
+          '<span class="tra-h"><b>' + esc(e.code) + '</b>' + (e.name ? '<em>' + esc(e.name) + '</em>' : '') + '<small>' + Object.keys(cs).length + ' ca mổ · ' + e.uses.length + ' bước</small></span></summary>' +
+          '<ul>' + e.uses.map(function (u) {
+            return '<li><button data-go="' + esc(u.sim) + '" data-gi="' + u.i + '"><b>' + esc(u.ca) + '</b><span>' + esc(u.step) + (u.label !== e.code ? ' · ' + esc(u.label) : '') + '</span>' + (u.why ? '<p>' + esc(u.why) + '</p>' : '') + '<i>Xem bước này ›</i></button></li>';
+          }).join('') + '</ul></details>';
+      }).join('');
+    }
+    function draw() { var b = document.getElementById('tra-list'); b.innerHTML = list(); bind(); }
+    function bind() {
+      app.querySelectorAll('[data-go]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var ls = lessonOf(b.getAttribute('data-go')); if (!ls) return;
+          history.replaceState(null, '', '#/ly-thuyet/' + ls.id); simStart(ls); S.i = +b.getAttribute('data-gi'); simRender();
+        });
+      });
+    }
+    var nChi = TRA.codes.filter(function (e) { return /^\d/.test(e.code); }).length;
+    app.innerHTML = '<div class="lesson th tra" style="--c:' + l.chapter.color + '">' +
+      '<div class="ls-top"><button class="icon-btn" data-tq aria-label="Thoát">' + icon('x', 22) + '</button><div class="ls-bar"><i style="width:100%"></i></div></div>' +
+      '<div class="th-card"><div class="th-kick">Tra mã theo ca mổ</div><h2 class="th-front">Mã này dùng ở ca nào, bước nào?</h2>' +
+      '<p class="tra-sub">' + TRA.codes.length + ' mã từ ' + Object.keys(SIM).length + ' ca mổ mô phỏng. Chạm một mã để xem ca, bước và lý do chọn; chạm tiếp để mở đúng bước đó.</p>' +
+      '<input class="tra-q" id="tra-q" type="search" placeholder="Gõ mã hoặc tên ca, ví dụ 1404, MVR, Phaco" autocomplete="off">' +
+      '<div class="tra-tabs"><button class="on" data-tg="all">Tất cả · ' + TRA.codes.length + '</button><button data-tg="chi">Chỉ khâu · ' + nChi + '</button><button data-tg="dao">Dao, dụng cụ · ' + (TRA.codes.length - nChi) + '</button></div>' +
+      '<div id="tra-list">' + list() + '</div></div>' +
+      '<div class="ls-foot"><div class="ls-foot-in th-nav"><button class="btn big" data-tt>Luyện: mã này dùng ca nào? · ' + (l.n || 12) + ' câu</button></div></div></div>';
+    window.scrollTo(0, 0); bind();
+    document.getElementById('tra-q').addEventListener('input', function (ev) { q = ev.target.value; draw(); });
+    app.querySelectorAll('[data-tg]').forEach(function (b) { b.addEventListener('click', function () { grp = b.getAttribute('data-tg'); app.querySelectorAll('[data-tg]').forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }); });
+    app.querySelector('[data-tq]').addEventListener('click', function () { history.replaceState(null, '', '#/'); home(l.chapter.id); });
+    app.querySelector('[data-tt]').addEventListener('click', function () { history.replaceState(null, '', '#/bai/' + l.id); startLesson(l, buildLesson(l)); });
   }
 
   /* ================= Lý thuyết: thẻ vuốt trước khi kiểm tra ================= */
@@ -2766,6 +2863,7 @@
       if (path[0] === 'ly-thuyet' || !seen(l)) {
         if (path[0] === 'bai') { toast('Xem lý thuyết trước, rồi làm bài kiểm tra'); history.replaceState(null, '', '#/ly-thuyet/' + l.id); }
         if (l.sim && SIM[l.sim]) return simStart(l);
+        if (l.tra) return traStart(l);
         return theoryStart(l);
       }
       return startLesson(l, buildLesson(l));
