@@ -40,7 +40,7 @@
 
   /* ---------- Nội dung nội bộ: tải từ máy chủ theo quyền, chỉ giữ trong bộ nhớ (không lưu xuống máy) ---------- */
   var STEP_COL = ['#23956A', '#0E9AA7', '#2F78B7', '#6A55CF', '#D9822B', '#C2410C', '#E0483E'];
-  var TRAIN = /^(Ôn · |Học · |Thầu · |Quy trình 7 bước|Nhóm ra quyết định|Kỹ năng|Tình huống|Cơ hội|Hướng bán|Luyện tập|Nhập vai|Nói như thật)/;
+  var TRAIN = /^(Ôn · |Học · |Ca mổ · |Thứ tự · |Thầu · |Sơ đồ · |Quy trình 7 bước|Nhóm ra quyết định|Kỹ năng|Tình huống|Cơ hội|Hướng bán|Luyện tập|Nhập vai|Nói như thật)/;
   var cache = null;
   function loadInt(me) {
     if (cache && cache.email === me.email && Date.now() - cache.at < 600000) return Promise.resolve(cache.r);
@@ -808,8 +808,8 @@
   function nbRps(r) { return roleplays(r).filter(function (m) { return m.grp === NB_G && m.order.length; }); }
   function internalPage() {
     groupPage('Công ty và nội bộ', noiboRows, 'Chỉ dành cho người được quản lý cấp quyền. Không chụp màn hình, không chuyển tiếp.', function (r) {
-      var n = nbRps(r).length;
-      return n ? '<a class="bh-rp-cta" href="#/ban-hang/nhap-vai?n=' + encodeURIComponent(NB_G) + '">' + ic('chat', 22) + '<span><b>Nhập vai ' + n + ' tình huống nội bộ</b><small>Quản lý, RA, kế toán, kho, Product Team, NPP: chọn câu nói, xem hệ quả</small></span></a>' : '';
+      var n = nbRps(r).length, no = orgPeople(r).filter(function (p) { return !/^Vị trí trống/.test(p.n); }).length;
+      return (no ? '<a class="bh-rp-cta og-cta" href="#/ban-hang/noi-bo/so-do">' + ic('ppl', 22) + '<span><b>Sơ đồ tổ chức · ' + no + ' người</b><small>Ai phụ trách gì, cần gì hỏi ai, luyện nhanh</small></span></a>' : '') + (n ? '<a class="bh-rp-cta" href="#/ban-hang/nhap-vai?n=' + encodeURIComponent(NB_G) + '">' + ic('chat', 22) + '<span><b>Nhập vai ' + n + ' tình huống nội bộ</b><small>Quản lý, RA, kế toán, kho, Product Team, NPP: chọn câu nói, xem hệ quả</small></span></a>' : '');
     }, function (X, r) {
       var no = (String(X.name).match(/^(\d+)\./) || [])[1], L = no === undefined ? [] : nbRps(r).filter(function (m) { return String(m.ctx['Phần'] || '').trim() === no; });
       return L.length ? '<div class="bh-nb-rp"><small>Thử ngay</small>' + L.map(function (m) { return '<a href="#/ban-hang/nhap-vai/' + m.k + '">' + ic('chat', 16) + ' ' + esc(m.name) + '</a>'; }).join('') + '</div>' : '';
@@ -1166,6 +1166,80 @@
     });
   }
 
+  /* ---------- Sơ đồ tổ chức: dựng lại từ thẻ NoiBo (nhóm "Sơ đồ tổ chức"), không dùng ảnh chụp ---------- */
+  var ORG_G = /Sơ đồ tổ chức/, ORG_ASK = /^Sơ đồ · Hỏi ai/, OG = null;
+  var KCOL = ['#1F3864', '#2F78B7', '#23956A', '#8A6BD1', '#D9822B', '#0E9AA7'];
+  function orgPeople(r) {
+    return r.rows.filter(function (x) { return ORG_G.test(x.g || '') && field(x.c, 'Khối'); }).map(function (x) {
+      return { n: x.t, c: x.c, khoi: field(x.c, 'Khối'), bp: field(x.c, 'Bộ phận'), cd: field(x.c, 'Chức danh'), id: hid('o|' + x.t) };
+    });
+  }
+  function orgAsk(r) {
+    return r.rows.filter(function (x) { return ORG_ASK.test(x.g || ''); }).map(function (x) {
+      return { t: x.t, who: field(x.c, 'Người').split(/\s*;\s*/).filter(Boolean), vs: field(x.c, 'Vì sao'), can: field(x.c, 'Căn cứ') };
+    });
+  }
+  function ini(n) { var w = String(n).trim().split(/\s+/); return w.length < 2 ? w[0].slice(0, 2).toUpperCase() : (w[0].charAt(0) + w[w.length - 1].charAt(0)).toUpperCase(); }
+  function ogNode(p, big) {
+    var vac = /^Vị trí trống/.test(p.n);
+    return '<button type="button" class="og-p' + (big ? ' big' : '') + (vac ? ' vac' : '') + '" data-id="' + p.id + '"><i>' + (vac ? '?' : esc(ini(p.n))) + '</i><span><b>' + esc(p.n) + '</b><small>' + esc(p.cd) + '</small></span></button>';
+  }
+  function ogSheet(p) {
+    var F = parse(p.c), get = function (k) { var f = F.filter(function (x) { return x.k === k; })[0]; return f ? f.v : ''; };
+    var row = function (k, v) { return v ? '<div class="og-f"><small>' + esc(k) + '</small>' + v + '</div>' : ''; };
+    var mail = get('Liên hệ'), asks = (OG ? OG.ask : []).filter(function (a) { return a.who.indexOf(p.n) >= 0; });
+    var sl = get('Sale liên hệ khi').split(/\s*;\s*/).filter(Boolean);
+    return '<div class="og-sh-h" style="--c:' + p.col + '"><i>' + esc(ini(p.n)) + '</i><span><b>' + esc(p.n) + '</b><small>' + esc(p.cd) + '</small><em>' + esc(p.khoi + (p.bp && p.bp !== 'Trưởng khối' ? ' · ' + p.bp : '')) + '</em></span>' +
+      '<button type="button" class="og-x" aria-label="Đóng">' + ic('x', 18) + '</button></div><div class="og-sh-b">' +
+      row('Báo cáo cho', esc(get('Báo cáo cho'))) + row('Phụ trách', esc(cap(get('Phụ trách')))) +
+      (sl.length ? row('Sale liên hệ khi', '<ul>' + sl.map(function (s) { return '<li>' + esc(cap(s)) + '</li>'; }).join('') + '</ul>') : '') +
+      (asks.length ? row('Việc nên hỏi người này', '<ul>' + asks.map(function (a) { return '<li>' + esc(a.t) + '</li>'; }).join('') + '</ul>') : '') +
+      row('Ví dụ', esc(cap(get('Ví dụ')))) +
+      row('Liên hệ', /@/.test(mail) ? '<a href="mailto:' + esc(mail) + '">' + esc(mail) + '</a>' : esc(mail)) +
+      row('Lưu ý', esc(cap(get('Lưu ý')))) + (get('Căn cứ') ? '<p class="og-can">Căn cứ: ' + esc(get('Căn cứ')) + '</p>' : '') + '</div>';
+  }
+  function orgPage() {
+    intPage('Sơ đồ tổ chức', '#/ban-hang/noi-bo', function (r) {
+      var P = orgPeople(r), A = orgAsk(r);
+      if (!P.length) return EMPTY;
+      var K = [], by = {};
+      P.forEach(function (p) { if (!by[p.khoi]) { by[p.khoi] = []; K.push(p.khoi); } by[p.khoi].push(p); });
+      K.forEach(function (k, i) { by[k].forEach(function (p) { p.col = KCOL[i % KCOL.length]; }); });
+      OG = { P: P, ask: A };
+      var top = by[K[0]], rest = K.slice(1), real = P.filter(function (p) { return !/^Vị trí trống/.test(p.n); }).length;
+      var chart = '<div class="og"><div class="og-top" style="--c:' + KCOL[0] + '"><small>' + esc(K[0]) + '</small>' + top.map(function (p) { return ogNode(p, 1); }).join('') + '</div><div class="og-stem"></div>' +
+        rest.map(function (k) {
+          var L = by[k], hod = L.filter(function (p) { return p.bp === 'Trưởng khối'; }), T = [], tm = {};
+          L.forEach(function (p) { if (p.bp === 'Trưởng khối') return; p.bp.split(/\s*\+\s*/).forEach(function (t) { if (!tm[t]) { tm[t] = []; T.push(t); } tm[t].push(p); }); });
+          return '<details class="og-k" style="--c:' + L[0].col + '" open><summary><b>' + esc(k) + '</b><em>' + L.filter(function (p) { return !/^Vị trí trống/.test(p.n); }).length + ' người</em></summary>' +
+            hod.map(function (p) { return ogNode(p, 1); }).join('') +
+            '<div class="og-ts">' + T.map(function (t) { return '<div class="og-t"><h4>' + esc(t) + '</h4>' + tm[t].map(function (p) { return ogNode(p); }).join('') + '</div>'; }).join('') + '</div></details>';
+        }).join('') + '</div>';
+      var ask = A.length ? '<h3 class="og-h">Cần gì, hỏi ai</h3><div class="og-ask">' + A.map(function (a, i) {
+        return '<details><summary>' + esc(a.t) + '</summary><div class="og-aw">' + a.who.map(function (w) {
+          var p = P.filter(function (x) { return x.n === w; })[0]; return p ? ogNode(p) : '<b>' + esc(w) + '</b>'; }).join('') +
+          '<p>' + esc(a.vs) + '</p><p class="og-can">Căn cứ: ' + esc(a.can) + '</p></div></details>'; }).join('') + '</div>' : '';
+      var pool = P.filter(function (p) { return !/^Vị trí trống/.test(p.n) && !/Thái Lan/.test(p.khoi); }).map(function (p) { return p.n; });
+      var Q = shuffle(A.slice()).slice(0, 8).map(function (a) {
+        var bad = shuffle(pool.filter(function (n) { return a.who.indexOf(n) < 0; })).slice(0, 3);
+        return { q: a.t, ok: a.who[0], bad: bad, why: a.vs };
+      });
+      var quiz = Q.length ? '<h3 class="og-h">Luyện nhanh: việc này hỏi ai?</h3><p class="og-sc" id="og-sc">Đúng 0 / ' + Q.length + '</p>' + Q.map(function (q, i) { return miniQ(q, 'ogq' + i); }).join('') +
+        '<div class="quick"><button class="btn ghost" id="og-again">' + ic('redo', 16) + ' Đổi câu hỏi</button></div>' : '';
+      return '<p class="lead">Sơ đồ bản 2026.12.21, dựng lại cho dễ đọc: ' + real + ' người, ' + rest.length + ' khối. Chạm vào một người để xem họ phụ trách gì và khi nào sale cần liên hệ. Không chụp màn hình, không chuyển ra ngoài.</p>' +
+        chart + ask + quiz + '<div class="og-sheet" id="og-sheet" hidden><div class="og-bg"></div><div class="og-card" role="dialog"></div></div>';
+    }, function () {
+      var sh = document.getElementById('og-sheet'); if (!sh) return;
+      var open = function (id) { var p = OG.P.filter(function (x) { return x.id === id; })[0]; if (!p) return; sh.querySelector('.og-card').innerHTML = ogSheet(p); sh.hidden = false; sh.querySelector('.og-x').onclick = close; };
+      var close = function () { sh.hidden = true; };
+      sh.querySelector('.og-bg').onclick = close;
+      Array.prototype.forEach.call(document.querySelectorAll('.og-p'), function (b) { b.onclick = function () { open(b.getAttribute('data-id')); }; });
+      var n = 0, sc = document.getElementById('og-sc');
+      bindMini(app, function (ok) { if (ok) n++; if (sc) sc.textContent = 'Đúng ' + n + ' / ' + document.querySelectorAll('.th-q').length; });
+      var ag = document.getElementById('og-again'); if (ag) ag.onclick = function () { orgPage(); };
+    });
+  }
+
   function route(h) {
     closeSheet(); ROAD = null; intTried = '';
     var path = h.split('?')[0].split('/');
@@ -1185,6 +1259,7 @@
     if (path[0] === 'nhap-vai') return rpList();
     if (path[0] === 'on-sai') return practice('wrong', 0);
     if (path[0] === 'the-nho') return flashcards(+qp('b') || 0, !!qp('sp'));
+    if (path[0] === 'noi-bo' && path[1] === 'so-do') return orgPage();
     if (path[0] === 'noi-bo') return internalPage();
     if (path[0] === 'thau' && path[1] === 'hanh-trinh') return journeyPage();
     if (path[0] === 'thau' && path[1] === 'ma-so') return codePage();
