@@ -19,7 +19,7 @@
      Bài có hoc: true lấy nội dung từ thẻ NoiBo (nhóm "Học · <id> · <tên>"), chỉ hiện với người được cấp quyền. */
   var LAYOUT = {
     mat: { free: true, title: 'Giải phẫu và phẫu thuật mắt', sub: 'Cấu trúc nhãn cầu, các ca mổ và nơi từng sản phẩm MANI làm việc',
-      ids: ['mat-1', 'gp-tq', 'gp-vo', 'gp-khoang', 'gp-goc', 'gp-ttt', 'gp-sau', 'gp-phu', 'gp-benh', 'ca-phaco', 'ca-glau', 'ca-vit', 'ca-pter', 'ca-kera', 'ca-lri', 'ca-stra', 'ca-buck', 'ca-iol', 'mat-g', 'mat-ca', 'mat-map', 'mat-pt', 'mat-2', 'mat-3', 'mat-4'] },
+      ids: ['mat-1', 'gp-tq', 'gp-vo', 'gp-khoang', 'gp-goc', 'gp-ttt', 'gp-sau', 'gp-phu', 'gp-benh', 'ca-phaco', 'ca-glau', 'ca-vit', 'ca-pter', 'ca-kera', 'ca-lri', 'ca-stra', 'ca-buck', 'ca-iol', 'ca-lid', 'mat-g', 'mat-ca', 'mat-map', 'mat-pt', 'mat-2', 'mat-3', 'mat-4'] },
     dao: { sub: 'Mã → cấu tạo → chức năng → nhìn hình nhận dao → câu hỏi',
       ids: ['dao-1', 'dao-ct', 'dao-vs', 'dao-2', 'dao-4', 'dao-nho', 'dao-5', 'dao-3', 'dao-6', 'dao-7'] },
     chi: { ids: ['chi-1', 'chi-2', 'chi-3', 'chi-vs', 'chi-4', 'chi-5', 'chi-6', 'chi-7'] },
@@ -34,6 +34,7 @@
     'gp-sau': { title: 'Dịch kính, võng mạc, hoàng điểm', decks: ['hoc-gp-sau'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
     'gp-phu': { title: 'Cơ vận nhãn và mi mắt', decks: ['hoc-gp-phu'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
     'gp-benh': { title: 'Bệnh lý và ca mổ tương ứng', decks: ['hoc-gp-benh'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
+    'ca-lid': { title: 'Ca mổ mô phỏng: Mi mắt (quặm mi, sụp mi)', decks: ['hoc-ca-lid'], types: ['mcq', 'tf'], hoc: true, sim: 'lid', n: 12 },
     'ca-iol': { title: 'Ca mổ mô phỏng: Treo IOL vào củng mạc', decks: ['hoc-ca-iol'], types: ['mcq', 'tf'], hoc: true, sim: 'iol', n: 12 },
     'ca-buck': { title: 'Ca mổ mô phỏng: Độn củng mạc', decks: ['hoc-ca-buck'], types: ['mcq', 'tf'], hoc: true, sim: 'buck', n: 12 },
     'ca-stra': { title: 'Ca mổ mô phỏng: Phẫu thuật lác', decks: ['hoc-ca-stra'], types: ['mcq', 'tf'], hoc: true, sim: 'stra', n: 12 },
@@ -832,7 +833,7 @@
   /* ================= Ca mổ mô phỏng: xem từng bước như đứng cạnh bác sĩ =================
      Nội dung từng bước lấy từ thẻ NoiBo (nhóm "Ca mổ · <id> · <tên>"). Ở đây chỉ có hình vẽ và khung hiển thị. */
   var SIM = {};
-  var SIM_IMG = [[/^MLR/, 'img/dao/mlr-knife.webp'], [/^MSP/, 'img/dao/msp-knife.webp'], [/^MST/, 'img/dao/mst-knife.webp'], [/SH\b/, 'img/dao/msl-sh.webp'], [/AB\b/, 'img/dao/msl-ab.webp'],
+  var SIM_IMG = [[/^33(09|1[2-7])/, 'img/chi/p-pp.webp'], [/^33[68]\d/, 'img/chi/p-nylon-lid.webp'], [/^MLR/, 'img/dao/mlr-knife.webp'], [/^MSP/, 'img/dao/msp-knife.webp'], [/^MST/, 'img/dao/mst-knife.webp'], [/SH\b/, 'img/dao/msl-sh.webp'], [/AB\b/, 'img/dao/msl-ab.webp'],
     [/^MSL/, 'img/dao/msl-knife.webp'], [/^MRS/, 'img/dao/mrs-knife.webp'], [/^MCU|^MCD|^MCS/, 'img/dao/mcu-knife.webp'], [/^MDP/, 'img/dao/mdp.webp'],
     [/^MTH|^Móc/, 'img/nhan-khoa/hook-product.webp'], [/^MGL/, 'img/dao/mgl-knife.webp'], [/^Trocar/, 'img/dao/trocar.webp'], [/^MVR/, 'img/dao/mvr-knife.webp'], [/^MRD|^MSQ|^MIL|^Kìm/, 'img/nhan-khoa/forceps-product.webp'], [/^2090|^1490|PGA/, 'img/chi/p-pga.webp'], [/^3370|Polyester/, 'img/chi/p-pes.webp'], [/^MCB/, 'img/dao/mcb.webp'], [/^2890|^3391/, 'img/chi/p-pga.webp'], [/^14[5-9]\dP|^24[5-9]\dL|^1470|^2450|Polypropylene/, 'img/chi/p-pp.webp'], [/^28\d\d|^38\d\d|^4359|Lụa/, 'img/chi/p-silk.webp'], [/^14\d\d|^20\d\d|Nylon/, 'img/chi/p-nylon.webp']];
   function simImg(code) { for (var i = 0; i < SIM_IMG.length; i++) if (SIM_IMG[i][0].test(code)) return SIM_IMG[i][1]; return ''; }
@@ -1149,6 +1150,53 @@
     if (o.yam) s += '<g class="sim-enter"><path d="M134 68 L12 64 M186 68 L308 64" stroke="#e8d36a" stroke-width="2.4"/><ellipse cx="160" cy="68" rx="28" ry="5" fill="#cfe8f6" stroke="#7fb0cc"/><circle cx="12" cy="64" r="3" fill="#e8d36a"/><circle cx="308" cy="64" r="3" fill="#e8d36a"/></g>' + lbl(160, 98, 'Càng cài trong củng mạc, không chỉ', 'middle', 'ok d2');
     return s;
   }
+  /* Phẫu thuật mi mắt: nhìn thẳng mắt và mặt cắt dọc mi trên */
+  function mLash(pts, dir) {
+    return '<g stroke="#2b211b" stroke-width="1.6" stroke-linecap="round">' + pts.map(function (p) { return '<path d="M' + p[0] + ' ' + p[1] + ' l' + (dir * 3) + ' ' + (dir > 0 ? 9 : -9) + '"/>'; }).join('') + '</g>';
+  }
+  function mTop(o) {
+    o = o || {};
+    var s = '<rect width="320" height="220" fill="#e7c3a5"/><path d="M40 52 Q160 14 280 52" fill="none" stroke="#7a5a44" stroke-width="6" stroke-linecap="round" opacity=".55"/>' +
+      '<path d="M64 124 Q160 54 256 124 Q160 172 64 124 Z" fill="#f5f0ea" stroke="#b98b6d" stroke-width="1.5"/>' +
+      '<circle cx="160" cy="118" r="32" fill="#7b5a3d"/><circle cx="160" cy="118" r="13" fill="#1d1a18"/><circle cx="150" cy="108" r="4" fill="#fff" opacity=".7"/>';
+    var up = [[90, 100], [110, 88], [130, 81], [150, 78], [170, 78], [190, 81], [210, 88], [230, 100]];
+    if (o.ptos) {
+      s += '<path class="' + (o.ptosCls || 'sim-fade') + '" d="M60 124 Q160 54 260 124 Q160 98 60 124 Z" fill="#dfb697" stroke="#b98b6d" stroke-width="1.5"/>';
+      s += mLash([[96, 118], [120, 112], [145, 110], [175, 110], [200, 112], [224, 118]], o.entro ? 1 : -1);
+    } else if (o.entro) {
+      s += '<g class="sim-fade">' + mLash(up, 1) + '</g><g class="sim-pulse" stroke="#d6453d" stroke-width="1.4"><path d="M132 100 l10 4"/><path d="M168 98 l10 3"/><path d="M150 132 l12 2"/></g>';
+    } else s += mLash(up, -1);
+    if (o.mark) s += '<path class="' + (o.markCls || 'sim-draw') + '" pathLength="1" d="M78 92 Q160 34 242 92" fill="none" stroke="#7b3fa0" stroke-width="2" stroke-dasharray="5 4"/>';
+    if (o.inj) s += '<g class="sim-enter"><path d="M262 40 L230 70" stroke="#9aa5b1" stroke-width="2.4"/><rect x="258" y="22" width="34" height="12" rx="3" transform="rotate(-42 275 28)" fill="#dfe6ec" stroke="#7d8894"/></g>';
+    if (o.cut) s += '<path class="' + (o.cutCls || 'sim-draw slow') + '" pathLength="1" d="M78 92 Q160 34 242 92" fill="none" stroke="#d6453d" stroke-width="2.6"/>';
+    if (o.open) s += '<path class="sim-fade d1" d="M100 82 Q160 46 220 82 Q160 64 100 82 Z" fill="#f2d7a2" stroke="#c9a46a"/>';
+    if (o.sut) s += '<g class="' + (o.sutCls || 'sim-fade d2') + '" fill="none" stroke="#2f6fd0" stroke-width="2">' + [[120, 70], [160, 60], [200, 70]].map(function (p) { return '<path d="M' + (p[0] - 5) + ' ' + (p[1] - 6) + ' v8 q5 6 10 0 v-8"/>'; }).join('') + '</g>';
+    if (o.skin) s += '<g class="sim-fade d2" stroke="#1d1a18" stroke-width="1.6">' + [96, 120, 144, 168, 192, 216].map(function (x) { var y = 92 - (1 - Math.pow((x - 160) / 82, 2)) * 29; return '<path d="M' + (x - 3) + ' ' + (y - 4).toFixed(1) + ' l6 8"/>'; }).join('') + '</g>';
+    return s;
+  }
+  function mCross(o) {
+    o = o || {};
+    var lashIn = o.entro ? 1 : -1;
+    var s = '<rect width="320" height="150" fill="#f1f8fc"/>' +
+      '<circle cx="262" cy="72" r="112" fill="#f5f0ea" stroke="#c4b4a0" stroke-width="2"/><path d="M150 40 Q142 72 150 104" fill="none" stroke="#7fb0cc" stroke-width="3"/>' +
+      '<path d="M40 6 V132" stroke="#e7b48f" stroke-width="5"/>' +
+      '<path d="M46 6 V128" stroke="#c7605a" stroke-width="7" opacity=".7"/>' +
+      '<path d="M60 6 V66" stroke="#9aa5b1" stroke-width="1.4" stroke-dasharray="3 2"/>' +
+      '<g fill="#f2d7a2" stroke="#c9a46a"><ellipse cx="74" cy="22" rx="10" ry="12"/><ellipse cx="76" cy="48" rx="11" ry="12"/></g>' +
+      '<path d="M100 72 V112" stroke="#e6b3b0" stroke-width="5" opacity=".8"/>' +
+      '<rect x="104" y="74" width="20" height="56" rx="4" fill="#d9c3a2" stroke="#a2876a"/>' +
+      '<path d="M128 6 V132" stroke="#e8a0a8" stroke-width="2.4"/>' +
+      '<g stroke="#2b211b" stroke-width="1.8" stroke-linecap="round">' + [52, 66, 80].map(function (x) { return '<path d="M' + x + ' 134 l' + (lashIn * 12) + ' 8"/>'; }).join('') + '</g>';
+    if (o.ptos) s += '<path class="' + (o.apoCls || 'sim-fade') + '" d="M96 6 V60" stroke="#b44a3c" stroke-width="4"/><path class="sim-pulse" d="M96 62 V72" stroke="#d6453d" stroke-width="1.6" stroke-dasharray="2 2"/>' + lbl(136, 92, 'Cân cơ tách', 'start', 'bad') + lbl(136, 106, 'khỏi sụn mi', 'start', 'bad');
+    else s += '<path class="' + (o.apoCls || 'still') + '" d="M96 6 V78 Q98 84 104 86" fill="none" stroke="#b44a3c" stroke-width="4"/>';
+    if (o.entro) s += '<g class="sim-pulse" stroke="#d6453d" stroke-width="1.6"><path d="M148 136 l8 -4"/></g>' + lbl(166, 144, 'Lông mi cọ giác mạc', 'start', 'bad');
+    if (o.cut) s += '<path class="sim-draw" pathLength="1" d="M28 66 H52" stroke="#d6453d" stroke-width="3" stroke-linecap="round"/>';
+    if (o.hi) s += '<g class="sim-pulse" fill="none" stroke="#ffd166" stroke-width="2.4"><rect x="88" y="20" width="16" height="66" rx="5"/><rect x="100" y="70" width="28" height="64" rx="6"/></g>';
+    if (o.adv) s += '<path class="' + (o.advCls || 'sim-draw') + '" pathLength="1" d="M96 62 Q90 80 104 92 Q118 100 112 84" fill="none" stroke="#2f6fd0" stroke-width="2.2"/>';
+    if (o.u) s += '<path class="sim-draw slow" pathLength="1" d="M128 118 Q112 120 104 104 Q80 84 42 74 M42 64 Q80 72 104 92" fill="none" stroke="#2f6fd0" stroke-width="2"/>';
+    if (o.skin) s += '<g class="sim-fade d2" stroke="#1d1a18" stroke-width="1.6"><path d="M34 62 l10 8"/><path d="M34 70 l10 -8"/></g>';
+    return s;
+  }
   function simScene(key) {
     var top = '', cross = '';
     if (key === 'overview') top = eyeTop({ dil: true, cat: true }) + cut('side', 7, 'still') + cut('main', 16, 'still') +
@@ -1388,6 +1436,37 @@
       top = '<rect width="320" height="220" fill="#f1f8fc"/>' + lbl(160, 24, 'Hai kỹ thuật khâu, hai nhóm mã', 'middle') +
         '<g class="sim-fade"><path d="M40 70 H120" stroke="#5d6b7a" stroke-width="3"/><path d="M40 70 q-10 30 10 50" fill="none" stroke="#5d6b7a" stroke-width="3"/><path d="M120 70 Q150 100 190 90" fill="none" stroke="#2f6fd0" stroke-width="2"/></g>' + lbl(80, 140, 'Cặp chỉ 2 đầu kim', 'middle', 'ok') + lbl(80, 158, '1455P (10-0) · 1465P (9-0)', 'middle', 'mut') + lbl(80, 176, 'Kim thẳng + kim cong 7/16', 'middle', 'mut') +
         '<g class="sim-fade d2"><path d="M220 70 H280" stroke="#5d6b7a" stroke-width="3"/><path d="M220 70 Q200 70 200 90 Q200 108 222 104 Q236 96 222 86" fill="none" stroke="#2f6fd0" stroke-width="2"/></g>' + lbl(240, 140, 'Chỉ có vòng sẵn', 'middle', 'ok d2') + lbl(240, 158, '2451L (10-0) · 2452L (9-0)', 'middle', 'mut d2') + lbl(240, 176, 'Kim VK15-24', 'middle', 'mut d2');
+    }
+    else if (key === 'm-over') {
+      top = mTop({ mark: 1, markCls: 'still' }) + lbl(6, 24, 'Mi trên bình thường', 'start') + lbl(240, 34, 'Nếp mi', 'start', 'mut') + lbl(6, 212, 'Lông mi hướng ra ngoài, không chạm giác mạc', 'start', 'ok d3');
+      cross = mCross({}) + lbl(36, 146, 'Da', 'end', 'mut') + lbl(54, 18, 'Cơ vòng mi', 'start', 'mut') + lbl(90, 100, 'Cân cơ', 'end', 'mut') + lbl(128, 70, 'Sụn mi', 'start', 'ok') + lbl(134, 20, 'Kết mạc mi', 'start', 'mut');
+    } else if (key === 'm-ptos') {
+      top = mTop({ ptos: 1 }) + lbl(6, 24, 'Sụp mi: mi trên sa che đồng tử', 'start') + lbl(6, 212, 'Thường do cân cơ nâng mi giãn hoặc tách', 'start', 'ok d3');
+      cross = mCross({ ptos: 1 }) + lbl(6, 14, 'Mặt cắt dọc mi trên', 'start', 'ok');
+    } else if (key === 'm-mark') top = mTop({ ptos: 1, ptosCls: 'still', mark: 1, inj: 1 }) + lbl(6, 24, 'Đánh dấu nếp mi khi ngồi, tiêm tê', 'start') + lbl(6, 212, 'Bệnh nhân vẫn mở, nhắm mắt được', 'start', 'ok d3');
+    else if (key === 'm-incise') {
+      top = mTop({ ptos: 1, ptosCls: 'still', mark: 1, markCls: 'still', cut: 1 }) + lbl(6, 24, 'Rạch da theo nếp mi', 'start') + lbl(6, 212, 'Tách cơ vòng mi bên dưới', 'start', 'ok d3');
+      cross = mCross({ ptos: 1, apoCls: 'still', cut: 1 }) + lbl(6, 14, 'Đường rạch qua da và cơ vòng mi', 'start', 'ok');
+    } else if (key === 'm-expose') {
+      top = mTop({ ptos: 1, ptosCls: 'still', cut: 1, cutCls: 'still', open: 1 }) + lbl(6, 24, 'Mở vách hốc mắt', 'start') + lbl(6, 212, 'Bộc lộ cân cơ nâng mi và sụn mi', 'start', 'ok d3');
+      cross = mCross({ ptos: 1, apoCls: 'still', hi: 1 }) + lbl(6, 14, 'Vàng: cân cơ nâng mi và sụn mi', 'start', 'ok');
+    } else if (key === 'm-adv') {
+      top = mTop({ ptos: 1, ptosCls: 'still', cut: 1, cutCls: 'still', open: 1, sut: 1 }) + lbl(6, 24, 'Khâu cân cơ nâng mi vào sụn mi', 'start') + lbl(6, 212, 'Chỉ không tiêu: Nylon hoặc PP', 'start', 'ok d3');
+      cross = mCross({ adv: 1 }) + lbl(6, 14, 'Mũi khâu kéo cân cơ về sụn mi', 'start', 'ok');
+    } else if (key === 'm-adjust') top = mTop({ cut: 1, cutCls: 'still', sut: 1, sutCls: 'still' }) + lbl(6, 24, 'Bệnh nhân mở mắt, kiểm tra', 'start') + lbl(6, 212, 'Chỉnh chiều cao và độ cong bờ mi', 'start', 'ok d3');
+    else if (key === 'm-skin') {
+      top = mTop({ skin: 1 }) + lbl(6, 24, 'Tái tạo nếp mi, khâu da', 'start') + lbl(6, 212, 'Chỉ Nylon mảnh, sẹo ít lộ', 'start', 'ok d3');
+      cross = mCross({ adv: 1, advCls: 'still', skin: 1 }) + lbl(6, 14, 'Đóng da theo nếp mi', 'start', 'ok');
+    } else if (key === 'm-entro') {
+      top = mTop({ entro: 1, mark: 1, markCls: 'still' }) + lbl(6, 24, 'Quặm mi: lông mi quay vào trong', 'start') + lbl(6, 212, 'Cọ giác mạc mỗi lần chớp mắt', 'start', 'ok d3');
+      cross = mCross({ entro: 1, u: 1 }) + lbl(6, 14, 'Khâu chữ U: mặt sau mi ra da nếp mi', 'start', 'ok');
+    } else if (key === 'm-tie') {
+      top = mTop({ mark: 1, markCls: 'still', sut: 1 }) + lbl(6, 24, 'Thắt chỉ: bờ mi lật ra ngoài', 'start') + lbl(6, 212, 'Lông mi không còn chạm giác mạc', 'start', 'ok d3');
+      cross = mCross({}) + lbl(6, 14, 'Lông mi hướng ra ngoài trở lại', 'start', 'ok');
+    } else if (key === 'm-needle') {
+      top = '<rect width="320" height="220" fill="#f1f8fc"/>' + lbl(160, 24, 'Hai bộ mã chỉ cho mi mắt', 'middle') +
+        '<g class="sim-fade" fill="none" stroke="#5d6b7a" stroke-width="3"><path d="M30 110 A50 50 0 0 1 130 110"/></g>' + lbl(80, 70, '15 mm', 'middle', 'mut') + lbl(80, 136, 'Quặm mi, tạo mí đôi', 'middle', 'ok') + lbl(80, 154, 'Kim tròn đầu cắt', 'middle', 'mut') + lbl(80, 170, 'YE15-33', 'middle', 'mut') + lbl(80, 190, '3365 · 3388 · 3386', 'middle', 'mut') + lbl(80, 206, '3309 · 3312', 'middle', 'mut') +
+        '<g class="sim-fade d2" fill="none" stroke="#5d6b7a" stroke-width="3"><path d="M206 110 A34 34 0 0 1 274 110"/></g>' + lbl(240, 70, '8–11 mm', 'middle', 'mut d2') + lbl(240, 136, 'Sụp mi', 'middle', 'ok d2') + lbl(240, 154, 'Kim chích PE hoặc', 'middle', 'mut d2') + lbl(240, 170, 'tròn đầu cắt Y5E', 'middle', 'mut d2') + lbl(240, 190, '3361 · 3364 · 3382', 'middle', 'mut d2') + lbl(240, 206, '3314 · 3317', 'middle', 'mut d2');
     }
     else top = eyeTop({ dil: true, cat: true });
     return '<svg class="sim-top" viewBox="0 0 320 220" role="img" aria-label="Nhìn qua kính hiển vi">' + top + '</svg>' +
