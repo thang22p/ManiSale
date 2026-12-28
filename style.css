@@ -825,3 +825,13 @@ body.gated .q-btn { display: none !important; }
 .tra-item li p { font-size: 13.5px; line-height: 1.4; margin: 3px 0 0; color: #3b4652; }
 .tra-item li i { display: block; font-style: normal; font-size: 12.5px; font-weight: 700; color: #B83229; margin-top: 4px; }
 .tra-none { font-size: 14px; color: #6b7785; padding: 12px 0; }
+
+.sim-fig .sim-figsvg { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 6px; }
+.sim-fig svg { display: block; }
+.sim-field p { background: #F3F0FF; border-left: 4px solid #7C6BD6; border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-height: 1.5; margin: 0; }
+.sim-faq details { border: 2px solid var(--line); border-radius: 12px; background: #fff; margin-top: 6px; }
+.sim-faq summary { cursor: pointer; padding: 10px 12px; font-weight: 700; font-size: 14.5px; line-height: 1.4; list-style: none; }
+.sim-faq summary::-webkit-details-marker { display: none; }
+.sim-faq summary::before { content: '+'; display: inline-block; width: 18px; color: var(--c, #2F78B7); font-weight: 800; }
+.sim-faq details[open] summary::before { content: '–'; }
+.sim-faq details p { margin: 0; padding: 0 12px 11px 30px; font-size: 14.5px; line-height: 1.55; color: #33424f; }

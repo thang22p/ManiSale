@@ -1199,6 +1199,50 @@
     if (o.skin) s += '<g class="sim-fade d2" stroke="#1d1a18" stroke-width="1.6"><path d="M34 62 l10 8"/><path d="M34 70 l10 -8"/></g>';
     return s;
   }
+
+  /* Hình minh hoạ thêm cho bài ca mổ (sơ đồ, không theo tỷ lệ) */
+  function figT(x, y, t, a, c, sz) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + (a || 'start') + '" font-size="' + (sz || 11) + '" font-weight="700" fill="' + (c || '#3b4a57') + '">' + esc(t) + '</text>'; }
+  function figCornea(y0, path, ok, label, note) {
+    var g = '<g transform="translate(0,' + y0 + ')">' + '<rect x="0" y="0" width="320" height="92" rx="10" fill="#f1f8fc"/>' +
+      '<rect x="20" y="18" width="180" height="40" fill="#d8e9f3" stroke="#93b3c6"/>' + figT(26, 14, 'Ngoài', 'start', '#7b8a96', 10) + figT(26, 72, 'Tiền phòng (trong mắt)', 'start', '#7b8a96', 10) +
+      '<path d="' + path + '" fill="none" stroke="' + (ok ? '#2f855a' : '#d6453d') + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
+    if (ok) g += '<g stroke="#2f855a" fill="#2f855a" stroke-width="1.6"><path d="M130 76 l0 -14"/><path d="M130 60 l-3 5 h6 z"/><path d="M165 76 l0 -14"/><path d="M165 60 l-3 5 h6 z"/></g>';
+    else g += '<g fill="#d6453d"><circle cx="66" cy="12" r="3"/><circle cx="74" cy="6" r="2.4"/><circle cx="58" cy="5" r="2"/></g>';
+    return g + figT(210, 30, label, 'start', ok ? '#2f855a' : '#c53030', 12) + note.split('|').map(function (t, i) { return figT(210, 48 + i * 14, t, 'start', '#3b4a57', 10); }).join('') + '</g>';
+  }
+  var SIM_FIG = {
+    'incision-why': { t: 'Vì sao dao đi chéo, không đâm thẳng', n: 'Đường xanh: nhãn áp đẩy thành trong áp vào thành ngoài như một cái van. Đường đỏ: không có van, dịch dễ rò ra và dịch bẩn bên ngoài dễ lọt vào.', svg: function () {
+      return '<svg viewBox="0 0 320 300" width="100%" role="img" aria-label="So sánh ba kiểu đường rạch">' +
+        figCornea(0, 'M70 18 L70 58', false, 'Đâm thẳng', 'Không có van|Hở khi rút dao') +
+        figCornea(102, 'M48 18 L60 26 L170 58', true, 'Đi chéo', '2 mặt phẳng|Có van, tự đóng') +
+        figCornea(204, 'M40 18 L40 30 L146 46 L170 58', true, 'Nhiều mặt', '3 mặt phẳng|Kín tốt nhất') + '</svg>'; } },
+    'incision-len': { t: 'Đường hầm dài bao nhiêu là vừa', n: 'Theo EyeWiki (AAO): đường hầm ngắn dưới khoảng 1,75 mm ít gây loạn thị nhưng dễ rò; dài quá thì dụng cụ bị kẹt, khó xoay và miệng trong tiến gần trục nhìn.', svg: function () {
+      var b = function (x, w, c, t1, t2) { return '<rect x="' + x + '" y="40" width="' + w + '" height="26" rx="6" fill="' + c + '"/>' + figT(x + w / 2, 30, t1, 'middle', '#3b4a57', 11) + figT(x + w / 2, 84, t2, 'middle', '#5a6a77', 10); };
+      return '<svg viewBox="0 0 320 100" width="100%" role="img" aria-label="Chiều dài đường hầm">' + '<rect width="320" height="100" rx="10" fill="#f1f8fc"/>' +
+        b(14, 70, '#f6c7c3', 'Quá ngắn', 'dễ rò') + b(110, 100, '#c6ead5', 'Vừa', 'kín, dễ thao tác') + b(236, 70, '#f6dfb6', 'Quá dài', 'kẹt dụng cụ') + '</svg>'; } },
+    'sideport-tips': { t: 'So sánh đầu dao dùng mở cổng bên', n: 'Theo catalogue dao MANI 11/2025. Lưỡi MSP rộng đúng 1,0 mm nên đâm vào là ra cổng 1,0 mm; mũi MSL thuôn dần tới bề rộng 2,0 đến 3,0 mm, nên cổng to hay nhỏ phụ thuộc mũi dao đi vào sâu bao nhiêu (suy ra từ hình dạng lưỡi).', svg: function () {
+      var tip = function (x, w, h, c, name, l1, l2) { return '<path d="M' + x + ' 30 L' + (x + w / 2) + ' 30 L' + (x + w / 2) + ' ' + (30 + h) + ' L' + (x - w / 2) + ' ' + (30 + h) + ' L' + (x - w / 2) + ' 30 Z" fill="none"/>' +
+        '<path d="M' + x + ' 26 L' + (x + w / 2) + ' ' + (26 + h * 0.45) + ' L' + (x + w / 2) + ' ' + (26 + h) + ' L' + (x - w / 2) + ' ' + (26 + h) + ' L' + (x - w / 2) + ' ' + (26 + h * 0.45) + ' Z" fill="#dfe5ea" stroke="#7d8894"/>' +
+        '<rect x="' + (x - 5) + '" y="' + (26 + h) + '" width="10" height="34" fill="' + c + '"/>' + figT(x, 14, name, 'middle', '#22313d', 12) + figT(x, 26 + h + 50, l1, 'middle', '#3b4a57', 10) + figT(x, 26 + h + 63, l2, 'middle', '#5a6a77', 10); };
+      return '<svg viewBox="0 0 320 170" width="100%" role="img" aria-label="Đầu dao MSP, MST, MSL">' + '<rect width="320" height="170" rx="10" fill="#f1f8fc"/>' +
+        tip(55, 16, 48, '#7CC3E8', 'MSP10', 'Rộng đúng 1,0 mm', 'Đầu ngắn 3,5 mm') + tip(160, 18, 52, '#b6c2cc', 'MST15 · 22', 'Góc 15° hoặc 22,5°', 'Bản MK có vạch') + tip(265, 46, 52, '#e2b443', 'MSL22 · 24', 'Rộng 2,2 · 2,4 mm', 'Dao rạch chính') + '</svg>'; } },
+    'ccc-iol': { t: 'Mép bao trước phủ lên mép IOL', n: 'Cửa sổ xé bao khoảng 5,0 đến 5,2 mm, phần quang học IOL 6,0 mm, nên mép bao trước chồng lên mép IOL một vòng quanh (EyeWiki AAO, Capsulorhexis Technique). Không có gì đóng cửa sổ lại: phần giữa để mở cho ánh sáng đi qua IOL.', svg: function () {
+      return '<svg viewBox="0 0 320 170" width="100%" role="img" aria-label="Mép bao trước và IOL">' + '<rect width="320" height="170" rx="10" fill="#f1f8fc"/>' +
+        '<circle cx="90" cy="86" r="66" fill="#efe3bf" stroke="#cdb57a"/>' + figT(90, 14, 'Nhìn từ trước', 'middle', '#22313d', 11) +
+        '<path d="M30 70 C10 40 40 20 60 36" fill="none" stroke="#6a9fcb" stroke-width="3"/><path d="M150 102 C170 132 140 152 120 136" fill="none" stroke="#6a9fcb" stroke-width="3"/>' +
+        '<circle cx="90" cy="86" r="44" fill="#d9ecfa" stroke="#6a9fcb" stroke-width="2"/>' +
+        '<circle cx="90" cy="86" r="36" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>' +
+        '<path d="M90 86 m-44 0 a44 44 0 1 0 88 0 a44 44 0 1 0 -88 0 M90 86 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" fill="#cdb57a" fill-opacity=".55" fill-rule="evenodd"/>' +
+        figT(176, 40, 'Nét trắng: mép cửa sổ', 'start', '#3b4a57', 10) + figT(176, 54, 'xé bao 5,0–5,2 mm', 'start', '#3b4a57', 10) +
+        figT(176, 78, 'Vòng xanh: IOL 6,0 mm', 'start', '#2b6cb0', 10) + figT(176, 102, 'Vành vàng đậm: chỗ', 'start', '#8a6d1f', 10) + figT(176, 116, 'bao trước phủ lên IOL', 'start', '#8a6d1f', 10) +
+        figT(176, 140, 'Nét cong: càng IOL', 'start', '#2b6cb0', 10) + '</svg>'; } },
+    'wound-size': { t: 'Bề rộng các đường rạch trong một ca', n: 'Bề rộng đường rạch chính chọn vừa đầu Phaco, đầu rửa hút và súng bơm IOL. IOL gấp đi qua vết nhỏ nên ít loạn thị; IOL lớn hoặc cứng mới cần mở rộng, chấp nhận loạn thị nhiều hơn (EyeWiki AAO). Dao MRS chỉ mở rộng đường rạch có sẵn.', svg: function () {
+      var r = function (y, w, c, t, v) { return '<rect x="96" y="' + y + '" width="' + w + '" height="16" rx="5" fill="' + c + '"/>' + figT(90, y + 12, t, 'end', '#22313d', 10.5) + figT(100 + w, y + 12, v, 'start', '#3b4a57', 10); };
+      var u = 34;
+      return '<svg viewBox="0 0 320 150" width="100%" role="img" aria-label="Bề rộng đường rạch">' + '<rect width="320" height="150" rx="10" fill="#f1f8fc"/>' +
+        r(14, 1.0 * u, '#7CC3E8', 'Cổng bên MSP', '1,0 mm') + r(42, 2.2 * u, '#e2b443', 'Rạch chính MSL', '2,2–2,4 mm') + r(70, 2.6 * u, '#c9a3e0', 'MRS nhỏ nhất', '2,6 mm') + r(98, 5.5 * u * 0.62, '#b48ad1', 'MRS lớn nhất', '5,5 mm (IOL cứng)') +
+        figT(160, 140, 'Thanh MRS 5,5 mm thu nhỏ cho vừa khung', 'middle', '#7b8a96', 9) + '</svg>'; } }
+  };
   function simScene(key) {
     var top = '', cross = '';
     if (key === 'overview') top = eyeTop({ dil: true, cat: true }) + cut('side', 7, 'still') + cut('main', 16, 'still') +
@@ -1496,6 +1540,7 @@
     if (s.doing) body += '<div class="sim-blk"><h3>Bác sĩ làm gì</h3><p>' + esc(s.doing) + '</p></div>';
     if (s.why) body += '<div class="sim-blk"><h3>Vì sao làm vậy</h3><p>' + esc(s.why) + '</p></div>';
     if (s.how) body += '<div class="sim-blk"><h3>Đường rạch được tạo thế nào</h3><p>' + esc(s.how) + '</p></div>';
+    if (s.figs && s.figs.length) body += s.figs.map(function (k) { var f = SIM_FIG[k]; return f ? '<div class="sim-blk sim-fig"><h3>' + esc(f.t) + '</h3><div class="sim-figsvg">' + f.svg() + '</div>' + (f.n ? '<p class="sim-note">' + esc(f.n) + '</p>' : '') + '</div>' : ''; }).join('');
     if (s.mani && s.mani.length) body += '<div class="sim-blk"><h3>Sản phẩm MANI ở bước này</h3><div class="sim-prods">' + s.mani.map(function (m) {
       var im = simImg(m.code);
       return '<div class="sim-prod' + (im ? '' : ' noimg') + '">' + (im ? '<img src="' + im + '" alt="" loading="lazy">' : '') + '<div><b>' + esc(m.code) + '</b><p>' + esc(m.why) + '</p></div></div>';
@@ -1505,6 +1550,8 @@
       var p = c.split(/\s*→\s*/);
       return '<div class="sim-case"><div class="sim-dr">' + esc(p[0]) + '</div>' + (p[1] ? '<div class="sim-you">' + icon('check', 14) + ' ' + esc(p.slice(1).join(' → ')) + '</div>' : '') + '</div>';
     }).join('') + '</div>';
+    if (s.field) body += '<div class="sim-blk sim-field"><h3>Ghi nhận khi đi tuyến</h3><p>' + esc(s.field) + '</p></div>';
+    if (s.faq && s.faq.length) body += '<div class="sim-blk sim-faq"><h3>Câu hỏi hay gặp · chạm để xem</h3>' + s.faq.map(function (x) { return '<details><summary>' + esc(x.q) + '</summary><p>' + esc(x.a) + '</p></details>'; }).join('') + '</div>';
     if (s.ask) body += '<div class="sim-blk sim-ask"><h3>Hỏi bác sĩ</h3><p>“' + esc(s.ask) + '”</p></div>';
     if (s.sell) body += '<div class="sim-sell">' + list(s.sell).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
     if (s.map && S.i === 0) body += '<div class="sim-blk"><h3>Các bước của ca mổ</h3><ol class="sim-map">' + st.slice(1).map(function (x, k) {
@@ -1551,6 +1598,8 @@
       img: String(f['Hình'] || '').split(/\s*::\s*/)[0], cap: String(f['Hình'] || '').split(/\s*::\s*/)[1] || '', ask: f['Hỏi bác sĩ'] || '', sell: f['Điểm bán'] || '', link: f['Liên hệ'] || '', src: f['Căn cứ'] || '', map: /^có$/i.test(f['Bản đồ'] || ''),
       mani: String(f['MANI'] || '').split(/\s*\|\s*/).filter(Boolean).map(function (t) { var p = t.split(/\s*::\s*/); return { code: p[0], why: p[1] || '' }; }),
       cases: String(f['Tình huống'] || '').split(/\s*\|\s*/).filter(Boolean),
+      faq: String(f['Hỏi đáp'] || '').split(/\s*\|\s*/).filter(Boolean).map(function (t) { var p = t.split(/\s*::\s*/); return { q: p[0], a: p.slice(1).join(' :: ') }; }),
+      field: f['Ghi nhận'] || '', figs: String(f['Hình thêm'] || '').split(/\s*,\s*/).filter(Boolean),
       q: f['Câu hỏi'] || '', right: f['Đúng'] || '', wrong: String(f['Sai'] || '').split(/\s*\|\s*/).filter(Boolean), expl: f['Giải thích'] || '' };
     if (step.no) sim.max = Math.max(sim.max, +step.no);
     if (!(step.q && step.right && step.wrong.length)) step.q = '';
