@@ -728,6 +728,7 @@ body.gated .q-btn { display: none !important; }
 .sim-none p { font-size: 14px; color: var(--muted); background: #F6F8FA; border-radius: 12px; padding: 10px 12px; }
 .sim-prods { display: grid; gap: 8px; }
 .sim-prod { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; background: #FFF7F6; border: 2px solid #F6D3D0; border-radius: 14px; padding: 8px 10px; }
+.sim-prod.noimg { grid-template-columns: 1fr; }
 .sim-prod img { width: 92px; height: 64px; object-fit: contain; background: #fff; border-radius: 10px; }
 .sim-prod b { font-size: 15px; color: #B83229; }
 .sim-prod p { font-size: 14px; line-height: 1.45; margin-top: 2px; }

@@ -19,7 +19,7 @@
      Bài có hoc: true lấy nội dung từ thẻ NoiBo (nhóm "Học · <id> · <tên>"), chỉ hiện với người được cấp quyền. */
   var LAYOUT = {
     mat: { free: true, title: 'Giải phẫu và phẫu thuật mắt', sub: 'Cấu trúc nhãn cầu, các ca mổ và nơi từng sản phẩm MANI làm việc',
-      ids: ['mat-1', 'gp-tq', 'gp-vo', 'gp-khoang', 'gp-goc', 'gp-ttt', 'gp-sau', 'gp-phu', 'gp-benh', 'ca-phaco', 'ca-glau', 'ca-vit', 'ca-pter', 'ca-kera', 'mat-g', 'mat-ca', 'mat-map', 'mat-pt', 'mat-2', 'mat-3', 'mat-4'] },
+      ids: ['mat-1', 'gp-tq', 'gp-vo', 'gp-khoang', 'gp-goc', 'gp-ttt', 'gp-sau', 'gp-phu', 'gp-benh', 'ca-phaco', 'ca-glau', 'ca-vit', 'ca-pter', 'ca-kera', 'ca-lri', 'mat-g', 'mat-ca', 'mat-map', 'mat-pt', 'mat-2', 'mat-3', 'mat-4'] },
     dao: { sub: 'Mã → cấu tạo → chức năng → nhìn hình nhận dao → câu hỏi',
       ids: ['dao-1', 'dao-ct', 'dao-vs', 'dao-2', 'dao-4', 'dao-nho', 'dao-5', 'dao-3', 'dao-6', 'dao-7'] },
     chi: { ids: ['chi-1', 'chi-2', 'chi-3', 'chi-vs', 'chi-4', 'chi-5', 'chi-6', 'chi-7'] },
@@ -34,6 +34,7 @@
     'gp-sau': { title: 'Dịch kính, võng mạc, hoàng điểm', decks: ['hoc-gp-sau'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
     'gp-phu': { title: 'Cơ vận nhãn và mi mắt', decks: ['hoc-gp-phu'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
     'gp-benh': { title: 'Bệnh lý và ca mổ tương ứng', decks: ['hoc-gp-benh'], types: ['mcq', 'tf'], hoc: true, diagram: true, n: 12 },
+    'ca-lri': { title: 'Ca mổ mô phỏng: Rạch giảm loạn thị (LRI)', decks: ['hoc-ca-lri'], types: ['mcq', 'tf'], hoc: true, sim: 'lri', n: 12 },
     'ca-kera': { title: 'Ca mổ mô phỏng: Ghép giác mạc', decks: ['hoc-ca-kera'], types: ['mcq', 'tf'], hoc: true, sim: 'kera', n: 12 },
     'ca-pter': { title: 'Ca mổ mô phỏng: Mộng thịt', decks: ['hoc-ca-pter'], types: ['mcq', 'tf'], hoc: true, sim: 'pter', n: 12 },
     'ca-vit': { title: 'Ca mổ mô phỏng: Cắt dịch kính', decks: ['hoc-ca-vit'], types: ['mcq', 'tf'], hoc: true, sim: 'vit', n: 12 },
@@ -828,7 +829,7 @@
   /* ================= Ca mổ mô phỏng: xem từng bước như đứng cạnh bác sĩ =================
      Nội dung từng bước lấy từ thẻ NoiBo (nhóm "Ca mổ · <id> · <tên>"). Ở đây chỉ có hình vẽ và khung hiển thị. */
   var SIM = {};
-  var SIM_IMG = [[/^MSP/, 'img/dao/msp-knife.webp'], [/^MST/, 'img/dao/mst-knife.webp'], [/SH\b/, 'img/dao/msl-sh.webp'], [/AB\b/, 'img/dao/msl-ab.webp'],
+  var SIM_IMG = [[/^MLR/, 'img/dao/mlr-knife.webp'], [/^MSP/, 'img/dao/msp-knife.webp'], [/^MST/, 'img/dao/mst-knife.webp'], [/SH\b/, 'img/dao/msl-sh.webp'], [/AB\b/, 'img/dao/msl-ab.webp'],
     [/^MSL/, 'img/dao/msl-knife.webp'], [/^MRS/, 'img/dao/mrs-knife.webp'], [/^MCU|^MCD|^MCS/, 'img/dao/mcu-knife.webp'], [/^MDP/, 'img/dao/mdp.webp'],
     [/^MTH|^Móc/, 'img/nhan-khoa/hook-product.webp'], [/^MGL/, 'img/dao/mgl-knife.webp'], [/^Trocar/, 'img/dao/trocar.webp'], [/^MVR/, 'img/dao/mvr-knife.webp'], [/^MRD|^MSQ|^MIL|^Kìm/, 'img/nhan-khoa/forceps-product.webp'], [/^2090|^1490|PGA/, 'img/chi/p-pga.webp'], [/^3370/, 'img/chi/p-pes.webp'], [/^MCB/, 'img/dao/mcb.webp'], [/^28\d\d|^38\d\d|Lụa/, 'img/chi/p-silk.webp'], [/^14\d\d|^20\d\d|Nylon/, 'img/chi/p-nylon.webp']];
   function simImg(code) { for (var i = 0; i < SIM_IMG.length; i++) if (SIM_IMG[i][0].test(code)) return SIM_IMG[i][1]; return ''; }
@@ -842,6 +843,7 @@
     else if (kind === 'chop') body = '<path d="M0 0 l2 5" stroke="#7d8894" stroke-width="2" stroke-linecap="round"/><rect x="-62" y="-1.1" width="62" height="2.2" fill="#9aa5b1"/><rect x="-94" y="-3.5" width="32" height="7" rx="3" fill="#7a8796"/>';
     else if (kind === 'ia') body = '<rect x="-66" y="-2.6" width="66" height="5.2" rx="2.4" fill="#d7dde3" stroke="#7d8894" stroke-width=".6"/><circle cx="-4" cy="0" r="1.2" fill="#5d6b7a"/><rect x="-100" y="-6" width="36" height="12" rx="5" fill="#6f8aa3"/>';
     else if (kind === 'inj') body = '<path d="M0 -3 L-10 -5 L-10 5 L0 3 Z" fill="#e7ebef" stroke="#7d8894" stroke-width=".6"/><rect x="-80" y="-6" width="70" height="12" rx="4" fill="#eef2f6" stroke="#9aa5b1"/><rect x="-104" y="-3" width="26" height="6" rx="2" fill="#9aa5b1"/>';
+    else if (kind === 'mlr') body = '<path d="M0 0 L-6 -2 L-6 2 Z" fill="#cfd6de" stroke="#7d8894" stroke-width=".8"/><path d="M-6 -5 L-30 -6 L-30 6 L-6 5 Z" fill="#f4f6f8" stroke="#9aa5b1" stroke-width=".8"/><rect x="-104" y="-4" width="76" height="8" rx="3" fill="#f4f6f8" stroke="#9aa5b1" stroke-width=".8"/>';
     else if (kind === 'mdp') body = '<path d="M0 0 L-9 -3 L-9 3 Z" fill="#cfd6de" stroke="#7d8894" stroke-width=".8"/><rect x="-12" y="-5" width="3" height="10" rx="1" fill="#5d6b7a"/><rect x="-44" y="-1.2" width="32" height="2.4" fill="#9aa5b1"/><rect x="-96" y="-4" width="52" height="8" rx="3" fill="#5d6b7a"/>';
     else if (kind === 'mcu') body = '<path d="M0 0 Q-4 -7 -12 -7 L-12 7 Q-4 7 0 0 Z" fill="#cfd6de" stroke="#7d8894" stroke-width=".8"/><rect x="-44" y="-1.4" width="32" height="2.8" fill="#9aa5b1"/><rect x="-96" y="-4" width="52" height="8" rx="3" fill="#5d6b7a"/>';
     else if (kind === 'mgl') body = '<circle cx="-5" cy="0" r="5.5" fill="#cfd6de" stroke="#7d8894" stroke-width=".8"/><rect x="-40" y="-1.4" width="30" height="2.8" fill="#9aa5b1"/><rect x="-92" y="-4" width="52" height="8" rx="3" fill="#7a5a3c"/>';
@@ -1027,6 +1029,40 @@
     if (o.needle2) s += '<path class="sim-draw slow" pathLength="1" d="' + o.needle2 + '" fill="none" stroke="#d6453d" stroke-width="2.2" stroke-dasharray="4 3"/>';
     return s;
   }
+  /* LRI: cung rạch ở vùng rìa theo kinh tuyến dốc (dọc) */
+  function lArc(a1, a2, r) { var p = function (a) { var t = a * Math.PI / 180; return (160 + r * Math.cos(t)).toFixed(1) + ' ' + (110 + r * Math.sin(t)).toFixed(1); }; return 'M' + p(a1) + ' A' + r + ' ' + r + ' 0 0 1 ' + p(a2); }
+  function lTop(o) {
+    o = o || {};
+    var s = eyeTop({}), rot = o.rot || 0;
+    if (o.topo) s += '<g class="sim-fade" opacity=".8"><ellipse cx="160" cy="80" rx="20" ry="30" fill="#e2643c"/><ellipse cx="160" cy="140" rx="20" ry="30" fill="#e2643c"/><ellipse cx="160" cy="110" rx="34" ry="14" fill="#5aa9e6"/></g>';
+    if (o.axis) s += '<g class="' + (o.axisCls || '') + '"><path d="M160 30 V190" stroke="#d6453d" stroke-width="2" stroke-dasharray="5 4"/><path d="M80 110 H240" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="3 4"/></g>';
+    if (o.marks) s += '<g class="' + (o.marksCls || '') + '" stroke="#1f2733" stroke-width="3" stroke-linecap="round"><path d="M84 110 h10"/><path d="M226 110 h10"/></g>';
+    if (o.ring) { var t = ''; for (var a = 0; a < 360; a += 10) { var r = a * Math.PI / 180, r1 = a % 30 ? 80 : 77; t += '<path d="M' + (160 + r1 * Math.cos(r)).toFixed(1) + ' ' + (110 + r1 * Math.sin(r)).toFixed(1) + ' L' + (160 + 84 * Math.cos(r)).toFixed(1) + ' ' + (110 + 84 * Math.sin(r)).toFixed(1) + '"/>'; } s += '<g class="sim-fade" stroke="#ffd166" stroke-width="1.4">' + t + '</g>'; }
+    if (o.plan) s += '<g class="' + (o.planCls || 'sim-fade d2') + '" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-dasharray="4 3"><path d="' + lArc(-130 + rot, -50 + rot, 73) + '"/><path d="' + lArc(50 + rot, 130 + rot, 73) + '"/></g>';
+    if (o.arcs) s += '<g class="' + (o.arcsCls || 'sim-draw slow') + '" fill="none" stroke="#d6453d" stroke-width="2.6"><path pathLength="1" d="' + lArc(-130 + rot, -50 + rot, 73) + '"/><path pathLength="1" d="' + lArc(50 + rot, 130 + rot, 73) + '"/></g>';
+    return s;
+  }
+  function lRays(two) {
+    var s = '<rect width="320" height="150" fill="#f1f8fc"/><path d="M60 20 Q84 75 60 130 Q36 75 60 20 Z" fill="#cfe6f3" stroke="#7fb2d1"/>' + lbl(60, 146, 'Giác mạc', 'middle', 'mut');
+    [-40, -20, 0, 20, 40].forEach(function (d, i) {
+      var tx = two ? (i % 2 ? 200 : 250) : 225;
+      s += '<path class="sim-draw" pathLength="1" d="M8 ' + (75 + d) + ' H60 L' + tx + ' 75" fill="none" stroke="' + (two && i % 2 ? '#d6453d' : '#1d4ed8') + '" stroke-width="1.4"/>';
+    });
+    if (two) s += '<circle cx="200" cy="75" r="4" fill="#d6453d"/><circle cx="250" cy="75" r="4" fill="#1d4ed8"/>' + lbl(225, 108, 'Hai tiêu điểm: ảnh nhòe, méo', 'middle', 'ok d3');
+    else s += '<circle class="sim-pulse" cx="225" cy="75" r="5" fill="#2f855a"/>' + lbl(225, 108, 'Gần về một tiêu điểm', 'middle', 'ok d3');
+    return s;
+  }
+  function lCross(o) {
+    o = o || {};
+    var s = '<rect width="320" height="150" fill="#f1f8fc"/><path d="M10 50 Q160 30 310 50 L310 104 Q160 86 10 104 Z" fill="#d8e9f3" stroke="#93b3c6"/>' + lbl(316, 122, 'Giác mạc ngoại vi', 'end', 'mut') + lbl(160, 138, 'Tiền phòng', 'middle', 'mut');
+    if (o.cut) s += '<path class="sim-draw slow" pathLength="1" d="M160 37 V' + (37 + o.cut) + '" stroke="#d6453d" stroke-width="2.4"/>';
+    if (o.knife) s += '<g class="sim-enter"><rect x="140" y="20" width="40" height="17" rx="3" fill="#f4f6f8" stroke="#9aa5b1"/><path d="M158 37 L160 ' + (37 + o.cut) + ' L162 37 Z" fill="#7d8894"/></g>' + lbl(186, 18, 'Chặn tựa trên bề mặt', 'start', 'ok') + lbl(166, 37 + o.cut / 2 + 4, 'Lưỡi lộ ra cố định', 'start', 'ok d3');
+    if (o.depths) [[500, 60, 'MLR50'], [550, 120, 'MLR55'], [600, 180, 'MLR60'], [650, 240, 'MLR65']].forEach(function (d, i) {
+      var h = d[0] / 25;
+      s += '<g class="sim-fade d' + Math.min(3, i + 1) + '"><rect x="' + (d[1] - 14) + '" y="18" width="28" height="12" rx="3" fill="#f4f6f8" stroke="#9aa5b1"/><path d="M' + (d[1] - 2) + ' 30 L' + d[1] + ' ' + (30 + h) + ' L' + (d[1] + 2) + ' 30 Z" fill="#7d8894"/>' + lbl(d[1], 14, d[2], 'middle', 'ok') + lbl(d[1], 30 + h + 12, d[0] + ' µm', 'middle', 'mut') + '</g>';
+    });
+    return s;
+  }
   function simScene(key) {
     var top = '', cross = '';
     if (key === 'overview') top = eyeTop({ dil: true, cat: true }) + cut('side', 7, 'still') + cut('main', 16, 'still') +
@@ -1180,6 +1216,27 @@
       top = kTop({ cloud: 1, graft: 1, run: 1, runCls: 'still' }) + lbl(6, 24, 'Một kim đi hết vòng khâu', 'start');
       cross = kCross({ junction: 1, needle: 'M110 40 A26 26 0 0 0 160 40', needle2: 'M106 40 A40 40 0 0 0 164 40' }) + lbl(316, 14, 'Đen: 7/16 vòng (G) · Đỏ: 3/8 vòng (E)', 'end', 'ok d3');
     }
+    else if (key === 'l-over') {
+      top = lTop({ axis: 1 }) + lbl(6, 24, 'Kinh tuyến dốc (đỏ) cong hơn kinh tuyến phẳng', 'start') + lbl(160, 212, 'Loạn thị giác mạc', 'middle', 'mut');
+      cross = lRays(1) + lbl(316, 14, 'Ánh sáng không hội tụ về một điểm', 'end', 'ok');
+    } else if (key === 'l-measure') top = lTop({ topo: 1 }) + lbl(6, 24, 'Bản đồ giác mạc: vùng đỏ là kinh tuyến dốc', 'start') + lbl(6, 212, 'Đo trục, độ loạn thị, độ dày ngoại vi', 'start', 'ok d3');
+    else if (key === 'l-mark') {
+      top = lTop({ marks: 1 }) + '<g class="sim-fade d2" stroke="#d6453d" stroke-width="2" fill="none" opacity=".8"><path d="M84 ' + 98 + ' l10 3"/><path d="M226 119 l10 3"/><path d="M118 40 q42 -20 84 0" marker-end=""/></g>' + lbl(6, 24, 'Đánh dấu trục ngang khi bệnh nhân ngồi', 'start') + lbl(6, 212, 'Nằm xuống, nhãn cầu xoay nhẹ (vạch đỏ)', 'start', 'ok d3');
+      cross = '<rect width="320" height="150" fill="#f1f8fc"/>' + lbl(10, 30, 'Đúng trục', 'start') + '<rect x="110" y="18" width="180" height="16" rx="4" fill="#2f855a"/>' + lbl(296, 31, '100%', 'start', 'mut') +
+        lbl(10, 70, 'Lệch 10°', 'start') + '<rect x="110" y="58" width="180" height="16" rx="4" fill="#e4e8ec"/><rect class="sim-grow" x="110" y="58" width="126" height="16" rx="4" fill="#d6453d"/>' + lbl(242, 71, 'khoảng 70%', 'start', 'mut') +
+        lbl(316, 112, 'Lệch 10° mất khoảng 30% hiệu quả', 'end', 'ok d3') + lbl(316, 134, 'Minami, Miyata 2011', 'end', 'mut');
+    } else if (key === 'l-ring') top = lTop({ marks: 1, ring: 1, plan: 1, axis: 1, axisCls: 'sim-fade' }) + lbl(6, 24, 'Vòng chia độ: đánh dấu vị trí, độ dài cung', 'start') + lbl(6, 212, 'Hai cung trên kinh tuyến dốc', 'start', 'ok d3');
+    else if (key === 'l-cut') {
+      top = lTop({ marks: 1, plan: 1, planCls: 'still', arcs: 1 }) + vtool('mlr', [206, 53, -40], 'sim-enter') + lbl(6, 24, 'Rạch hai đường cung ở vùng rìa', 'start') + lbl(6, 212, 'Dao vuông góc bề mặt, lực ổn định', 'start', 'ok d3');
+      cross = lCross({ cut: 22, knife: 1 }) + lbl(6, 14, 'Độ sâu đều suốt chiều dài cung', 'start', 'ok');
+    } else if (key === 'l-flat') {
+      top = lTop({ arcs: 1, arcsCls: 'still', axis: 1, axisCls: 'sim-out late' }) + lbl(6, 24, 'Kinh tuyến dốc được làm phẳng', 'start') + lbl(6, 212, 'Chênh lệch hai kinh tuyến giảm', 'start', 'ok d3');
+      cross = lRays(0) + lbl(316, 14, 'Sau LRI', 'end', 'ok');
+    } else if (key === 'l-end') top = lTop({ arcs: 1, arcsCls: 'still' }) + '<g class="sim-fade d2" fill="#5aa9e6"><circle cx="150" cy="50" r="3"/><circle cx="170" cy="56" r="2.4"/><circle cx="160" cy="44" r="2"/></g>' + lbl(6, 24, 'Rửa BSS, kiểm tra không thủng', 'start') + lbl(6, 212, 'Kháng sinh nhỏ', 'start', 'ok d3');
+    else if (key === 'l-choose') {
+      top = lTop({ arcs: 1, arcsCls: 'still' }) + lbl(6, 24, 'Bốn mã MLR, mỗi mã một độ sâu', 'start');
+      cross = lCross({ depths: 1 }) + lbl(316, 146, 'Dung sai ± 20 µm', 'end', 'ok d3');
+    }
     else top = eyeTop({ dil: true, cat: true });
     return '<svg class="sim-top" viewBox="0 0 320 220" role="img" aria-label="Nhìn qua kính hiển vi">' + top + '</svg>' +
       (cross ? '<div class="sim-cap">Mặt cắt</div><svg class="sim-cross" viewBox="0 0 320 150" role="img" aria-label="Mặt cắt giác mạc">' + cross + '</svg>' : '');
@@ -1208,7 +1265,7 @@
     if (s.how) body += '<div class="sim-blk"><h3>Đường rạch được tạo thế nào</h3><p>' + esc(s.how) + '</p></div>';
     if (s.mani && s.mani.length) body += '<div class="sim-blk"><h3>Sản phẩm MANI ở bước này</h3><div class="sim-prods">' + s.mani.map(function (m) {
       var im = simImg(m.code);
-      return '<div class="sim-prod">' + (im ? '<img src="' + im + '" alt="" loading="lazy">' : '') + '<div><b>' + esc(m.code) + '</b><p>' + esc(m.why) + '</p></div></div>';
+      return '<div class="sim-prod' + (im ? '' : ' noimg') + '">' + (im ? '<img src="' + im + '" alt="" loading="lazy">' : '') + '<div><b>' + esc(m.code) + '</b><p>' + esc(m.why) + '</p></div></div>';
     }).join('') + '</div></div>';
     else if (s.no) body += '<div class="sim-blk sim-none"><p>Bước này chưa dùng sản phẩm MANI. ' + esc(s.link || '') + '</p></div>';
     if (s.cases && s.cases.length) body += '<div class="sim-blk"><h3>Khi đi tuyến</h3>' + s.cases.map(function (c) {
