@@ -85,7 +85,7 @@ function serve() {
   await wait(dataPath ? 2500 : 1500);
 
   const BH = (fs.readFileSync(path.join(ROOT, 'ban-hang.js'), 'utf8').match(/#\/ban-hang\/[a-z-]+(?:\/[a-z0-9-]+)?/g) || []);
-  const ROOTS = ['#/', '#/tra-cuu', '#/ban-hang', '#/on-tap', '#/ho-so', '#/so-do-mat', '#/giao-tiep', '#/giao-tiep/kho', '#/giao-tiep/quy-tac', '#/giao-tiep/nhanh', '#/giao-tiep/truyen/s1', '#/chi-khau', '#/chi-khau/bang', '#/chi-khau/choi', '#/chi-khau/kiem-tra', '#/chi-khau/b/1', '#/chi-khau/b/2', '#/chi-khau/b/3', '#/chi-khau/b/4', '#/chi-khau/b/5', '#/chi-khau/b/6'].concat(['d1','d2','d3','d4','d5','d6','d7','d8'].map((d) => '#/giao-tiep/hoi-thoai/' + d)).concat([...new Set(BH)].filter((h) => !/\/$/.test(h)));
+  const ROOTS = ['#/', '#/tra-cuu', '#/ban-hang', '#/on-tap', '#/ho-so', '#/so-do-mat', '#/giao-tiep', '#/giao-tiep/kho', '#/giao-tiep/quy-tac', '#/giao-tiep/nhanh', '#/giao-tiep/truyen/s1', '#/chi-khau', '#/chi-khau/bang', '#/chi-khau/choi', '#/chi-khau/kiem-tra', '#/chi-khau/b/1', '#/chi-khau/b/2', '#/chi-khau/b/3', '#/chi-khau/b/4', '#/chi-khau/b/5', '#/chi-khau/b/6', '#/chi-khau/the', '#/chi-khau/the/all', '#/chi-khau/the/code'].concat(['d1','d2','d3','d4','d5','d6','d7','d8'].map((d) => '#/giao-tiep/hoi-thoai/' + d)).concat([...new Set(BH)].filter((h) => !/\/$/.test(h)));
   const seen = new Set(), queue = ROOTS.map((h) => [h, 0]);
   while (queue.length && seen.size < 800) {
     const [h, d] = queue.shift();

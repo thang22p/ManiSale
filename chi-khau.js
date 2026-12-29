@@ -23,13 +23,14 @@
   ];
   var SIZES = [['4-0', 0.15, 'Mũi khâu kiểm soát'], ['5-0', 0.10, 'Đai độn, cơ vận nhãn'], ['6-0', 0.07, 'Da mi, cơ vận nhãn'], ['7-0', 0.05, 'Da mi, vòng Flieringa'], ['8-0', 0.04, 'Kết mạc, cổng củng mạc'], ['9-0', 0.03, 'Kết mạc, treo IOL'], ['10-0', 0.02, 'Giác mạc, vạt củng mạc, treo IOL'], ['11-0', 0.01, 'Giác mạc']];
   var TIPS = [
-    { k: 'Z', n: 'Kim hình thang', like: 'Lưỡi thìa dẹt', how: 'Lướt phẳng giữa các lớp mô, không đâm thủng xuống dưới', use: 'Giác mạc, củng mạc, kết mạc', note: 'Phổ biến nhất: 79/187 mã', cut: true },
-    { k: 'T', n: 'Kim tròn', like: 'Cái dùi', how: 'Chỉ tách mô, không cắt, nên lỗ kim tự khép', use: 'Kết mạc, mô mềm', note: 'Ít rò thủy dịch', cut: false },
-    { k: 'OV', n: 'Kim tròn thân chữ nhật', like: 'Cái dùi có cán dẹt', how: 'Đầu tròn như kim T, thân dẹt nên chắc tay, không xoay trong kìm', use: 'Kết mạc trong mổ glôcôm', note: 'Chịu uốn gấp 1,6 lần kim tròn thường', cut: false },
-    { k: 'X', n: 'Kim lục giác', like: 'Cái xẻng', how: 'Cạnh cắt ở giữa thân, đi đều trong mô dày', use: 'Củng mạc, cơ vận nhãn', note: 'Dùng khi mổ lác, bong võng mạc', cut: true },
-    { k: 'R', n: 'Kim tam giác ngược', like: 'Mũi khoan', how: 'Cạnh cắt hướng ra ngoài, xuyên được mô cứng', use: 'Da mi, cơ quanh mắt', note: '', cut: true },
-    { k: 'Y', n: 'Kim tròn đầu cắt', like: 'Cái dùi có ba lưỡi nhỏ ở mũi', how: 'Ba cạnh cắt nhỏ ở mũi giúp qua mô dai, vết kim khép nhanh', use: 'Da mi, sụn mi', note: '', cut: true },
-    { k: 'V', n: 'Kim hình thang cạnh cắt', like: 'Lưỡi thìa có mép sắc', how: 'Dẹt như kim Z, thêm cạnh cắt', use: 'Treo IOL, mống mắt', note: '', cut: true }
+    { k: 'Z', wound: 'Vạch dẹt nằm ngang, có vạch nhỏ ở giữa', n: 'Kim hình thang', like: 'Lưỡi thìa dẹt', how: 'Lướt phẳng giữa các lớp mô, không đâm thủng xuống dưới', use: 'Giác mạc, củng mạc, kết mạc', note: 'Phổ biến nhất: 79/187 mã', cut: true },
+    { k: 'T', wound: 'Một chấm tròn', n: 'Kim tròn', like: 'Cái dùi', how: 'Chỉ tách mô, không cắt, nên lỗ kim tự khép', use: 'Kết mạc, mô mềm', note: 'Ít rò thủy dịch', cut: false },
+    { k: 'OV', wound: 'Một chấm tròn', n: 'Kim tròn thân chữ nhật', like: 'Cái dùi có cán dẹt', how: 'Đầu tròn như kim T, thân dẹt nên chắc tay, không xoay trong kìm', use: 'Kết mạc trong mổ glôcôm', note: 'Chịu uốn gấp 1,6 lần kim tròn thường', cut: false },
+    { k: 'X', wound: 'Vạch dẹt, có vạch ngắn ở giữa', n: 'Kim lục giác', like: 'Cái xẻng', how: 'Cạnh cắt ở giữa thân, đi đều trong mô dày', use: 'Củng mạc, cơ vận nhãn', note: 'Dùng khi mổ lác, bong võng mạc', cut: true },
+    { k: 'R', wound: 'Ba vạch tỏa ra như chữ Y', n: 'Kim tam giác ngược', like: 'Mũi khoan', how: 'Cạnh cắt hướng ra ngoài, xuyên được mô cứng', use: 'Da mi, cơ quanh mắt', note: '', cut: true },
+    { k: 'Y', wound: 'Ba vạch rất ngắn chụm lại', n: 'Kim tròn đầu cắt', like: 'Cái dùi có ba lưỡi nhỏ ở mũi', how: 'Ba cạnh cắt nhỏ ở mũi giúp qua mô dai, vết kim khép nhanh', use: 'Da mi, sụn mi', note: '', cut: true },
+    { k: 'V', wound: 'Vạch dẹt, ba vạch nhỏ', n: 'Kim hình thang cạnh cắt', like: 'Lưỡi thìa có mép sắc', how: 'Dẹt như kim Z, thêm cạnh cắt', use: 'Treo IOL, mống mắt', note: '', cut: true },
+    { k: 'P', wound: 'Vạch dẹt ngắn', n: 'Kim chích', like: 'Mũi giùi nhỏ', how: 'Đầu chích nhỏ, đi qua mô dai mà ít tổn thương hơn kim R', use: 'Da mi, sụn mi', note: '', cut: true }
   ];
   var CURVES = [
     { k: 'S', n: 'Thẳng', f: 0, use: 'Xuyên ngang tiền phòng: treo IOL', ex: '1470' },
@@ -137,16 +138,13 @@
       { q: 'Khâu giác mạc thường dùng cỡ nào?', a: ['10-0', '4-0', '6-0'], why: 'Giác mạc cần chỉ mảnh nhất hay dùng: 10-0.' },
       { q: 'Mũi khâu kiểm soát (kéo giữ nhãn cầu) dùng cỡ nào?', a: ['4-0 (ví dụ 3801)', '10-0', '11-0'], why: 'Cần chỉ to, chắc để kéo: 4-0.' }
     ] },
-    { t: 'Mũi kim hình gì?', ic: '📍', cards: function () { return [
-      '<h3>Quy tắc vàng</h3><div class="ck-memo"><b>Mô mềm → kim tròn</b> (tách mô, ít rò).<br><b>Mô dai → kim có cạnh cắt</b> (xuyên được).</div><p>Mũi kim ghi bằng <b>chữ đầu tiên</b> trong mã kim, ví dụ <b>Z</b>E06-14.</p>'
-    ].concat(TIPS.map(function (t) {
-      return '<h3><span class="ck-k">' + t.k + '</span> ' + esc(t.n) + ' <small>· giống ' + esc(t.like.toLowerCase()) + '</small></h3><img class="ck-img tip" src="img/chi/tip-' + t.k + '.webp" alt="" loading="lazy" onerror="this.remove()">' +
-        '<p><b>Đi qua mô:</b> ' + esc(t.how) + '.</p><p><b>Dùng cho:</b> ' + esc(t.use) + '.</p>' + (t.note ? '<p class="ck-codes">' + esc(t.note) + '</p>' : '');
-    })); }, quiz: [
+    { t: 'Mũi kim hình gì?', ic: '📍', cards: function () { return tipCards(); }, quiz: [
       { q: 'Khâu kết mạc cần kín nước (mổ glôcôm), chọn mũi kim nào?', a: ['Kim tròn (T, OV)', 'Kim tam giác ngược (R)', 'Kim lục giác (X)'], why: 'Kim tròn chỉ tách mô, lỗ kim tự khép, ít rò.' },
       { q: 'Mũi kim phổ biến nhất trong nhãn khoa?', a: ['Z · hình thang', 'R · tam giác ngược', 'T · tròn'], why: 'Kim hình thang Z: 79/187 mã.' },
       { q: 'Khâu da mi dày, dai, chọn kiểu kim nào?', a: ['Kim có cạnh cắt như R hoặc Y', 'Kim tròn T', 'Kim tròn thân chữ nhật OV'], why: 'Mô dai cần kim có cạnh cắt.' },
-      { q: 'Chữ X trong mã kim nghĩa là?', a: ['Kim lục giác', 'Kim thẳng', 'Kim 1/4 vòng'], why: 'X là kim lục giác, dùng cho củng mạc, cơ vận nhãn.' }
+      { q: 'Chữ X trong mã kim nghĩa là?', a: ['Kim lục giác', 'Kim thẳng', 'Kim 1/4 vòng'], why: 'X là kim lục giác, dùng cho củng mạc, cơ vận nhãn.' },
+      { q: 'Vết kim trên mô chỉ là một chấm tròn. Đó là kim gì?', a: ['Kim tròn (không cạnh cắt)', 'Kim tam giác ngược', 'Kim hình thang'], why: 'Kim tròn chỉ tách mô nên để lại một chấm, rút kim ra lỗ tự khép.' },
+      { q: 'Trên hình mặt cắt, các góc nhọn có ý nghĩa gì?', a: ['Là cạnh cắt của kim', 'Là chỗ nối chỉ', 'Là độ cong của kim'], why: 'Góc nhọn trên lát cắt là cạnh cắt, chỗ kim cắt mô khi đi qua.' }
     ] },
     { t: 'Kim cong bao nhiêu?', ic: '🪝', cards: function () { return [
       '<h3>Giống lưỡi câu</h3><div class="ck-memo"><b>Cong nhiều → đi sâu</b>, vòng lên nhanh.<br><b>Cong ít → đi nông.</b></div><p>Độ cong ghi bằng <b>chữ thứ hai</b> trong mã kim, ví dụ Z<b>E</b>06-14.</p>'
@@ -167,6 +165,74 @@
       { q: 'Mã kim VS16-14 (của 1470) nghĩa là?', a: ['Hình thang cạnh cắt, kim thẳng, dài 16 mm', 'Lục giác, 1/4 vòng, dài 16 mm', 'Kim tròn, 1/2 vòng, dài 14 mm'], why: 'V hình thang cạnh cắt, S thẳng, 16 mm.' }
     ] }
   ];
+
+
+  /* Mặt cắt tự vẽ cho từng kiểu kim; cạnh cắt (class e) sáng lên khi chạm */
+  var XS = {
+    Z: '<path d="M-44 -16 L44 -16 L32 16 L-32 16 Z" class="b"/><line class="e" x1="-44" y1="-16" x2="-32" y2="16"/><line class="e" x1="44" y1="-16" x2="32" y2="16"/>',
+    V: '<path d="M-44 -16 L44 -16 L32 16 L-32 16 Z" class="b"/><line class="e" x1="-44" y1="-16" x2="-32" y2="16"/><line class="e" x1="44" y1="-16" x2="32" y2="16"/><line class="e" x1="0" y1="16" x2="0" y2="2"/>',
+    T: '<circle r="24" class="b"/><circle r="4" class="dot"/>',
+    OV: '<rect x="-30" y="-20" width="60" height="40" rx="12" class="b"/><circle r="4" class="dot"/>',
+    X: '<path d="M-46 0 L-26 -18 L26 -18 L46 0 L26 18 L-26 18 Z" class="b"/><line class="e" x1="-46" y1="0" x2="-26" y2="0"/><line class="e" x1="46" y1="0" x2="26" y2="0"/>',
+    R: '<path d="M-36 -22 L36 -22 L0 28 Z" class="b"/><line class="e" x1="-36" y1="-22" x2="0" y2="0"/><line class="e" x1="36" y1="-22" x2="0" y2="0"/><line class="e" x1="0" y1="28" x2="0" y2="0"/>',
+    Y: '<circle r="24" class="b"/><line class="e" x1="0" y1="0" x2="0" y2="-12"/><line class="e" x1="0" y1="0" x2="10" y2="7"/><line class="e" x1="0" y1="0" x2="-10" y2="7"/>',
+    P: '<rect x="-34" y="-16" width="68" height="32" rx="10" class="b"/><line class="e" x1="-34" y1="0" x2="34" y2="0"/>'
+  };
+  function xsec(k) {
+    var t = TIPS.filter(function (x) { return x.k === k; })[0] || {};
+    return '<div class="ck-xs"><svg viewBox="-60 -36 120 72" class="ck-xsv" role="img" aria-label="Mặt cắt ' + esc(t.n || k) + '">' + (XS[k] || '') + '</svg>' +
+      '<button class="ck-xsb">' + (t.cut ? '👆 Chạm xem cạnh cắt ở đâu' : '👆 Chạm xem: kim này có cạnh cắt không?') + '</button><p class="ck-xsr" hidden>' + (t.cut ? 'Các nét <b style="color:#E0533D">đỏ</b> là cạnh cắt: chỗ kim rạch mô khi đi qua.' : '<b style="color:#2E9E5B">Không có cạnh cắt.</b> Kim chỉ có mũi nhọn ở giữa, đẩy mô sang hai bên.') + '</p></div>';
+  }
+  /* Hình động: kim tròn tách mô (lỗ khép lại) và kim có cạnh cắt rạch mô (để lại vạch) */
+  function animSVG() {
+    return '<div class="ck-anim"><figure><svg viewBox="0 0 140 110"><rect x="0" y="0" width="140" height="110" rx="12" fill="#F6D9D4"/>' +
+      '<g class="am-split"><path class="am-l" d="M0 0 H70 V110 H0 Z" fill="#F0C6BF"/><path class="am-r" d="M70 0 H140 V110 H70 Z" fill="#F0C6BF"/></g>' +
+      '<circle class="am-needle" cx="70" cy="55" r="9" fill="#5F6B78"/><circle class="am-dot" cx="70" cy="55" r="3" fill="#7A3B33"/></svg><figcaption><b style="color:#2E9E5B">Kim tròn</b><br>Đẩy mô ra, rút kim thì mô khép lại, còn một chấm</figcaption></figure>' +
+      '<figure><svg viewBox="0 0 140 110"><rect x="0" y="0" width="140" height="110" rx="12" fill="#F6D9D4"/>' +
+      '<line class="am-cut" x1="40" y1="55" x2="100" y2="55" stroke="#7A3B33" stroke-width="4" stroke-linecap="round"/>' +
+      '<path class="am-blade" d="M58 46 L82 46 L76 64 L64 64 Z" fill="#5F6B78"/></svg><figcaption><b style="color:#C25">Kim có cạnh cắt</b><br>Rạch một đường để đi qua mô dai, để lại một vạch</figcaption></figure></div>';
+  }
+
+  function sliceSVG() {
+    return '<svg class="ck-svg" viewBox="0 0 330 150" role="img" aria-label="Cắt ngang thân kim để thấy mặt cắt">' +
+      '<path d="M20 120 A100 100 0 0 1 170 40" fill="none" stroke="#8A96A3" stroke-width="12" stroke-linecap="round"/>' +
+      '<line x1="96" y1="40" x2="118" y2="92" stroke="#D2556B" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+      '<text x="64" y="30" font-size="12" fill="#D2556B" font-weight="700">cắt ngang ở đây</text>' +
+      '<path d="M140 92 C 170 100, 190 100, 215 92" fill="none" stroke="#556" stroke-width="1.5" marker-end="url(#ar)"/>' +
+      '<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#556"/></marker></defs>' +
+      '<g transform="translate(260 78)"><path d="M-38 -14 L38 -14 L28 14 L-28 14 Z" fill="#E7ECF2" stroke="#1E5E96" stroke-width="2.5"/>' +
+      '<line x1="-38" y1="-14" x2="-28" y2="14" stroke="#D2556B" stroke-width="4"/><line x1="38" y1="-14" x2="28" y2="14" stroke="#D2556B" stroke-width="4"/></g>' +
+      '<text x="220" y="124" font-size="12" fill="#333">Mặt cắt kim hình thang</text><text x="214" y="140" font-size="11" fill="#D2556B">màu đỏ = cạnh cắt</text></svg>';
+  }
+  function woundSVG() {
+    return '<svg class="ck-svg" viewBox="0 0 320 130" role="img" aria-label="Vết kim tròn và vết kim có cạnh cắt trên mô">' +
+      '<rect x="6" y="20" width="140" height="80" rx="12" fill="#F6D9D4"/><rect x="174" y="20" width="140" height="80" rx="12" fill="#F6D9D4"/>' +
+      '<circle cx="76" cy="60" r="7" fill="#7A3B33"/><circle cx="76" cy="60" r="20" fill="none" stroke="#A55" stroke-dasharray="4 4"/>' +
+      '<line x1="214" y1="60" x2="274" y2="60" stroke="#7A3B33" stroke-width="5" stroke-linecap="round"/><line x1="244" y1="60" x2="244" y2="70" stroke="#7A3B33" stroke-width="3"/>' +
+      '<text x="76" y="118" font-size="12" text-anchor="middle" fill="#333">Kim tròn: một chấm</text><text x="244" y="118" font-size="12" text-anchor="middle" fill="#333">Kim có cạnh cắt: một vạch</text>' +
+      '<text x="76" y="14" font-size="11" text-anchor="middle" fill="#2E9E5B" font-weight="700">tách mô, tự khép, ít rò</text><text x="244" y="14" font-size="11" text-anchor="middle" fill="#C25" font-weight="700">cắt mô, xuyên mô dai</text></svg>';
+  }
+  function tipCards() {
+    var cards = [
+      '<h3>Đọc hình mũi kim thế nào?</h3>' + sliceSVG() + '<p>Tưởng tượng <b>thái ngang thân kim như thái dưa chuột</b>. Lát cắt có hình gì thì đó là "mặt cắt" của kim.</p><p>Các <b>góc nhọn</b> trên lát cắt là <b>cạnh cắt</b>: chỗ kim cắt mô khi đi qua.</p>',
+      '<h3>Hai nhóm lớn: tách mô hay cắt mô</h3>' + animSVG() + '<div class="ck-two"><div class="g"><b>Không cạnh cắt</b><span>T, OV</span><small>Như cái dùi: đẩy mô sang hai bên, rút kim ra thì lỗ tự khép. Dùng cho mô mềm, cần kín nước.</small></div><div class="r"><b>Có cạnh cắt</b><span>Z, V, X, R, Y, P</span><small>Như lưỡi dao nhỏ: rạch một đường để đi qua. Dùng cho mô dai.</small></div></div>',
+      '<h3>Cách đọc ảnh catalogue</h3><img class="ck-img" src="img/chi/sym-Z.webp" alt="Ký hiệu và vết rách trên mô của kim hình thang"><p><b>Ô trên "Kí hiệu":</b> mặt cắt thân kim. Các nét bên trong là cạnh cắt.</p><p><b>Ô dưới "Vết rách trên mô":</b> hình vết kim để lại. Vòng tròn đứt nét là mô xung quanh.</p>'
+    ];
+    TIPS.forEach(function (t) {
+      cards.push('<h3><span class="ck-k">' + t.k + '</span> ' + esc(t.n) + ' <small>· giống ' + esc(t.like.toLowerCase()) + '</small></h3>' +
+        '<div class="ck-tippair"><figure><img src="img/chi/tip-' + t.k + '.webp" alt="" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Ảnh đầu kim</figcaption></figure><figure><img src="img/chi/sym-' + t.k + '.webp" alt="" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Mặt cắt và vết trên mô</figcaption></figure></div>' +
+        xsec(t.k) + '<div class="ck-facts"><span><i>Cạnh cắt</i>' + (t.cut ? '<b style="color:#C25">Có</b>' : '<b style="color:#2E9E5B">Không</b>') + '</span><span><i>Vết trên mô</i>' + esc(t.wound) + '</span></div>' +
+        '<p><b>Đi qua mô:</b> ' + esc(t.how) + '.</p><p><b>Dùng cho:</b> ' + esc(t.use) + '.</p>' + (t.note ? '<p class="ck-codes">' + esc(t.note) + '</p>' : ''));
+    });
+    cards.push('<h3>Bảng so sánh 8 kiểu kim</h3><div class="ck-tiptable">' + TIPS.map(function (t, i) {
+      return '<div class="' + (t.cut ? 'cut' : 'rnd') + '" style="--d:' + (i * 0.08) + 's"><img src="img/chi/sym-' + t.k + '.webp" alt="" loading="lazy"><span class="ck-k">' + t.k + '</span><div><b>' + esc(t.n) + '</b><small>Giống ' + esc(t.like.toLowerCase()) + ' · ' + (t.cut ? 'có cạnh cắt' : 'không cắt') + '</small><small><b>' + esc(t.use) + '</b></small></div></div>';
+    }).join('') + '</div>');
+    cards.push('<h3>Mô nào dùng kim nào?</h3><div class="ck-tissue">' + [
+      ['Giác mạc', 'trong suốt, dai', 'Z'], ['Kết mạc', 'mỏng, mềm', 'T · OV · Z'], ['Củng mạc', 'chắc, dày khoảng 1 mm', 'Z · X'], ['Cơ vận nhãn', 'bám vào củng mạc', 'X'], ['Mống mắt', 'nằm sau tiền phòng', 'V (kim thẳng)'], ['Da mi, sụn mi', 'dày, dai', 'R · Y · P']
+    ].map(function (r) { return '<div><b>' + r[0] + '</b><small>' + r[1] + '</small><span>' + r[2] + '</span></div>'; }).join('') + '</div><div class="ck-memo">Mô càng dai, càng cần kim có cạnh cắt.</div>');
+    return cards;
+  }
+
   function matGrid() { return '<div class="ck-matgrid">' + MAT.map(function (m) { return '<div style="--mc:' + m.color + '"><b>' + esc(m.n) + '</b><span>' + esc(m.job) + '</span>' + (m.tieu ? '<em>Tự tiêu</em>' : '') + '</div>'; }).join('') + '</div>'; }
   function decoder(code) {
     var m = code.match(/^(OV|Y5|[A-Z])([A-Z])(\d+)-(\d+)$/); if (!m) return '';
@@ -187,6 +253,7 @@
         return '<a class="ck-step' + (d ? ' done' : '') + (cur ? ' cur' : '') + '" href="#/chi-khau/b/' + (i + 1) + '"><span class="ck-no">' + (d ? '✓' : i + 1) + '</span><span class="ck-st"><b>' + s.ic + ' ' + esc(s.t) + '</b><small>' + (d ? 'Đã học · chạm để xem lại' : cur ? 'Học tiếp' : 'Bước ' + (i + 1)) + '</small></span><span class="ck-go">›</span></a>';
       }).join('') + '</div>' +
       '<h2 class="gt-h2">Luyện và tra</h2>' +
+      '<a class="ck-big fc-entry" href="#/chi-khau/the"><span>🃏</span><span><b>Thẻ ghi nhớ</b><small>Lật thẻ, nhớ rồi thì lâu mới hỏi lại. Đã thuộc ' + fcCards().filter(function (c) { return (st.fc[c.id] || 0) >= 3; }).length + '/' + fcCards().length + ' thẻ</small></span><i>›</i></a>' +
       '<a class="ck-big" href="#/chi-khau/choi"><span>🎯</span><span><b>Chọn mã như thật</b><small>Bác sĩ cần khâu ở đâu → anh trả lời 5 câu → ra mã. ' + (st.play != null ? 'Điểm cao nhất ' + st.play + '%' : '9 ca mổ') + '</small></span><i>›</i></a>' +
       '<a class="ck-big" href="#/chi-khau/kiem-tra"><span>📝</span><span><b>Kiểm tra cuối</b><small>12 câu trộn từ 6 bước. ' + (st.quiz != null ? 'Điểm cao nhất ' + st.quiz + '%' : 'Đạt 80% là làm chủ') + '</small></span><i>›</i></a>' +
       '<a class="ck-big" href="#/chi-khau/bang"><span>🗺️</span><span><b>Bản đồ ca mổ → mã chỉ</b><small>Chạm mã để xem đủ thông số</small></span><i>›</i></a>' +
@@ -210,7 +277,14 @@
     var p = document.getElementById('ck-prev'); if (p) p.addEventListener('click', function () { L.c--; stepCard(); });
     document.getElementById('ck-next').addEventListener('click', function () { if (L.c + 1 < n) { L.c++; stepCard(); } else quizStart(L.s.quiz, 'step'); });
   }
+  function wireXsec() {
+    app.querySelectorAll('.ck-xs').forEach(function (x) {
+      function go() { x.classList.remove('lit'); void x.offsetWidth; x.classList.add('lit'); var r = x.querySelector('.ck-xsr'); if (r) r.hidden = false; }
+      x.querySelector('.ck-xsb').addEventListener('click', go); x.querySelector('svg').addEventListener('click', go);
+    });
+  }
   function wireDecoder() {
+    wireXsec();
     app.querySelectorAll('.ck-part').forEach(function (b) {
       b.addEventListener('click', function () {
         var out = b.parentNode.nextElementSibling; if (!out) return;
@@ -221,22 +295,63 @@
     });
   }
 
+
+  /* ---------- Hiệu ứng: chuỗi đúng, XP bay, pháo giấy, rung khi sai ---------- */
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LET = ['A', 'B', 'C', 'D'];
+  function hud(g) { return '<div class="ck-hud"><span class="ck-fire' + (g.streak >= 3 ? ' hot' : '') + '">🔥 <b>' + g.streak + '</b><small>liên tiếp</small></span><span class="ck-xp">⭐ <b id="ck-xpn">' + g.xp + '</b><small>XP</small></span></div>'; }
+  function optBtn(attr, val, text, i) { return '<button class="gt-opt ck-opt" style="--d:' + (i * 0.06) + 's" ' + attr + '="' + esc(val) + '"><span class="ck-let">' + LET[i] + '</span><span class="ck-ot">' + esc(text) + '</span></button>'; }
+  function confetti(n) {
+    if (RM) return;
+    var box = document.createElement('div'); box.className = 'ck-conf'; var cols = ['#F2C230', '#D2556B', '#2F78B7', '#2E9E5B', '#7B4FBF', '#F57C00'];
+    for (var i = 0; i < (n || 28); i++) { var p = document.createElement('i'); p.style.left = (Math.random() * 100) + '%'; p.style.background = cols[i % cols.length]; p.style.animationDelay = (Math.random() * 0.25) + 's'; p.style.setProperty('--x', (Math.random() * 160 - 80) + 'px'); p.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg'); box.appendChild(p); }
+    document.body.appendChild(box); setTimeout(function () { box.remove(); }, 1800);
+  }
+  function floatXP(btn, txt) {
+    if (!btn) return; var f = document.createElement('span'); f.className = 'ck-fly'; f.textContent = txt; btn.appendChild(f); setTimeout(function () { f.remove(); }, 1000);
+  }
+  function scoreFx(g, ok, btn, right) {
+    if (ok) {
+      g.streak++; g.best = Math.max(g.best || 0, g.streak); var add = 10 + (g.streak >= 3 ? 5 : 0); g.xp += add;
+      if (btn) { btn.classList.add('ck-pop'); floatXP(btn, '+' + add); }
+      if (g.streak >= 3 && g.streak % 3 === 0) confetti(22);
+    } else {
+      g.streak = 0; if (btn) btn.classList.add('ck-shake'); if (right) right.classList.add('ck-glow');
+      if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {}
+    }
+    var hn = document.getElementById('ck-xpn'); if (hn) { hn.textContent = g.xp; hn.parentNode.classList.add('ck-bump'); }
+    var fr = app.querySelector('.ck-fire b'); if (fr) { fr.textContent = g.streak; fr.parentNode.classList.toggle('hot', g.streak >= 3); }
+  }
+  function cheer(ok, g) {
+    var good = ['Chuẩn luôn!', 'Quá đỉnh!', 'Đúng rồi!', 'Nhớ tốt đấy!', 'Chính xác!'], fire = ['Đang vào phom! 🔥', 'Không cản nổi! 🔥', 'Chuỗi đẹp quá! 🔥'];
+    if (!ok) return ['Suýt nữa thôi', 'Chưa đúng, xem lý do nhé', 'Không sao, nhớ lần sau'][Math.floor(Math.random() * 3)];
+    return (g.streak >= 3 ? fire : good)[Math.floor(Math.random() * (g.streak >= 3 ? fire.length : good.length))];
+  }
+  function stars(pc) { var n = pc >= 90 ? 3 : pc >= 70 ? 2 : pc >= 40 ? 1 : 0; return '<div class="ck-stars">' + [0, 1, 2].map(function (i) { return '<span class="' + (i < n ? 'on' : '') + '" style="--d:' + (0.2 + i * 0.25) + 's">★</span>'; }).join('') + '</div>'; }
+  function endBox(pc, big, sub, g) {
+    if (pc >= 80) setTimeout(function () { confetti(40); }, 300);
+    return '<div class="ck-end">' + stars(pc) + '<div class="ck-endbig ' + (pc >= 80 ? 'hi' : pc >= 60 ? 'mid' : 'lo') + '">' + big + '</div><p>' + sub + '</p>' +
+      '<div class="ck-endstats"><span>⭐ <b>' + g.xp + '</b> XP</span><span>🔥 Chuỗi dài nhất <b>' + (g.best || 0) + '</b></span></div></div>';
+  }
+
   /* ---------- Câu hỏi (dùng chung cho bước và kiểm tra cuối) ---------- */
   var Q = null;
-  function quizStart(list, mode) { Q = { list: shuffle(list), i: 0, ok: 0, mode: mode }; quizShow(); }
+  function quizStart(list, mode) { Q = { list: shuffle(list), i: 0, ok: 0, mode: mode, streak: 0, xp: 0, best: 0 }; quizShow(); }
   function quizShow() {
     var q = Q.list[Q.i], back = Q.mode === 'step' ? '#/chi-khau/b/' + L.i : '#/chi-khau';
     var opts = shuffle(q.a.map(function (t, k) { return { t: t, k: k }; }));
     render(head(back, Q.mode === 'step' ? 'Câu hỏi nhanh' : 'Kiểm tra cuối') +
-      '<div class="gt-step">Câu ' + (Q.i + 1) + '/' + Q.list.length + '<span class="gt-bar"><i style="width:' + Math.round(Q.i / Q.list.length * 100) + '%"></i></span></div>' +
-      '<div class="ck-q">' + esc(q.q) + '</div><div class="gt-opts">' + opts.map(function (o) { return '<button class="gt-opt" data-k="' + o.k + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div id="ck-fb"></div>');
+      hud(Q) + '<div class="ck-prog"><i style="width:' + Math.round(Q.i / Q.list.length * 100) + '%"></i><span>' + (Q.i + 1) + '/' + Q.list.length + '</span></div>' +
+      '<div class="ck-qcard"><div class="ck-q">' + esc(q.q) + '</div></div><div class="gt-opts ck-opts">' + opts.map(function (o, i) { return optBtn('data-k', o.k, o.t, i); }).join('') + '</div><div id="ck-fb"></div>');
     app.querySelectorAll('.gt-opt').forEach(function (b) { b.addEventListener('click', function () { quizPick(+b.getAttribute('data-k')); }); });
   }
   function quizPick(k) {
     var q = Q.list[Q.i], ok = k === 0; if (ok) Q.ok++;
-    app.querySelectorAll('.gt-opt').forEach(function (b) { var kk = +b.getAttribute('data-k'); b.disabled = true; if (kk === 0) b.classList.add('k-best'); else if (kk === k) b.classList.add('k-bad'); });
+    var me = null, rt = null;
+    app.querySelectorAll('.gt-opt').forEach(function (b) { var kk = +b.getAttribute('data-k'); b.disabled = true; if (kk === 0) { b.classList.add('k-best'); rt = b; } else if (kk === k) b.classList.add('k-bad'); if (kk === k) me = b; });
+    scoreFx(Q, ok, me, rt);
     var last = Q.i + 1 >= Q.list.length;
-    document.getElementById('ck-fb').innerHTML = '<div class="gt-res ' + (ok ? 'k-best' : 'k-bad') + '">' + (ok ? 'Đúng rồi' : 'Chưa đúng') + '</div><div class="ck-why">' + esc(q.why) + '</div><button class="btn gt-next" id="ck-n">' + (last ? 'Xem kết quả' : 'Câu tiếp') + '</button>';
+    document.getElementById('ck-fb').innerHTML = '<div class="gt-res ck-res ' + (ok ? 'k-best' : 'k-bad') + '">' + cheer(ok, Q) + '</div><div class="ck-why">' + esc(q.why) + '</div><button class="btn gt-next" id="ck-n">' + (last ? 'Xem kết quả' : 'Câu tiếp') + '</button>';
     document.getElementById('ck-n').addEventListener('click', function () { Q.i++; if (!last) quizShow(); else quizEnd(); });
     document.getElementById('ck-fb').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -245,11 +360,11 @@
     if (Q.mode === 'step') {
       if (pc >= 60) { st.done[L.i] = true; save(); }
       var nxt = L.i < STEPS.length;
-      render(head('#/chi-khau', 'Bước ' + L.i + ' xong') + '<div class="gt-end"><div class="gt-big ' + (pc >= 80 ? 'hi' : pc >= 60 ? 'mid' : 'lo') + '">' + Q.ok + '/' + Q.list.length + '</div><p>' + (pc >= 60 ? 'Đã ghi nhận bước này.' : 'Cần đúng ít nhất 60%. Xem lại thẻ rồi làm lại nhé.') + '</p></div>' +
+      render(head('#/chi-khau', 'Bước ' + L.i + ' xong') + endBox(pc, Q.ok + '/' + Q.list.length, pc >= 60 ? 'Đã ghi nhận bước này. Giỏi lắm!' : 'Cần đúng ít nhất 60%. Xem lại thẻ rồi làm lại nhé.', Q) +
         '<div class="gt-actions">' + (pc >= 60 && nxt ? '<a class="btn" href="#/chi-khau/b/' + (L.i + 1) + '">Sang bước ' + (L.i + 1) + ' ›</a>' : pc >= 60 ? '<a class="btn" href="#/chi-khau/choi">Chơi "Chọn mã như thật" ›</a>' : '<a class="btn" href="#/chi-khau/b/' + L.i + '?r=' + Date.now() + '">Học lại bước này</a>') + '<a class="btn ghost" href="#/chi-khau">Về lộ trình</a></div>');
     } else {
       st.quiz = Math.max(pc, st.quiz || 0); save();
-      render(head('#/chi-khau', 'Kết quả kiểm tra') + '<div class="gt-end"><div class="gt-big ' + (pc >= 80 ? 'hi' : pc >= 60 ? 'mid' : 'lo') + '">' + pc + '%</div><p>' + Q.ok + '/' + Q.list.length + ' câu đúng. ' + (pc >= 80 ? 'Anh đã làm chủ phần chỉ khâu.' : 'Làm lại thêm một lần nữa, mục tiêu 80%.') + '</p></div>' +
+      render(head('#/chi-khau', 'Kết quả kiểm tra') + endBox(pc, pc + '%', Q.ok + '/' + Q.list.length + ' câu đúng. ' + (pc >= 80 ? 'Anh đã làm chủ phần chỉ khâu! 🏆' : 'Làm lại thêm một lần nữa, mục tiêu 80%.'), Q) +
         '<div class="gt-actions"><a class="btn" href="#/chi-khau/kiem-tra?r=' + Date.now() + '">Làm lại</a><a class="btn ghost" href="#/chi-khau">Về lộ trình</a></div>');
     }
   }
@@ -271,7 +386,7 @@
   var EXC = [];
   function pick3(right, pool) { return shuffle([right].concat(shuffle(pool.filter(function (x) { return x !== right && EXC.indexOf(x) < 0; })).slice(0, 2))); }
   var P = null;
-  function playStart() { P = { list: shuffle(CASES).slice(0, 5), i: 0, q: 0, ok: 0, tot: 0 }; playCase(); }
+  function playStart() { P = { list: shuffle(CASES).slice(0, 5), i: 0, q: 0, ok: 0, tot: 0, streak: 0, xp: 0, best: 0 }; playCase(); }
   function playQs(c) {
     var s = CODES[c.code]; EXC = c.ex || [];
     return [
@@ -288,18 +403,20 @@
   function playQ() {
     var c = P.list[P.i], q = P.qs[P.q];
     render(head('#/chi-khau', 'Chọn mã như thật') +
-      '<div class="gt-step">Ca ' + (P.i + 1) + '/' + P.list.length + '<span class="gt-bar"><i style="width:' + Math.round((P.i * 5 + P.q) / (P.list.length * 5) * 100) + '%"></i></span></div>' +
+      hud(P) + '<div class="ck-prog"><i style="width:' + Math.round((P.i * 5 + P.q) / (P.list.length * 5) * 100) + '%"></i><span>Ca ' + (P.i + 1) + '/' + P.list.length + '</span></div>' +
       '<div class="gt-sit" style="--gc:#2F78B7"><div class="gt-tag">🩺 Bác sĩ · ca ' + esc(c.op) + '</div><p>"' + esc(c.say) + '"</p></div>' +
       '<div class="ck-trail">' + P.ans.map(function (a) { return '<span class="' + (a.ok ? 'ok' : 'no') + '">' + esc(a.v) + '</span>'; }).join('') + '<span class="q">?</span></div>' +
-      '<div class="ck-q">' + q.t + '</div><div class="gt-opts">' + q.opts.map(function (o) { return '<button class="gt-opt" data-v="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div><div id="ck-fb"></div>');
+      '<div class="ck-q">' + q.t + '</div><div class="gt-opts ck-opts">' + q.opts.map(function (o, i) { return optBtn('data-v', o, o, i); }).join('') + '</div><div id="ck-fb"></div>');
     app.querySelectorAll('.gt-opt').forEach(function (b) { b.addEventListener('click', function () { playPick(b.getAttribute('data-v')); }); });
   }
   function playPick(v) {
     var q = P.qs[P.q], ok = v === q.right; P.tot++; if (ok) P.ok++;
     P.ans.push({ v: q.right, ok: ok });
-    app.querySelectorAll('.gt-opt').forEach(function (b) { var vv = b.getAttribute('data-v'); b.disabled = true; if (vv === q.right) b.classList.add('k-best'); else if (vv === v) b.classList.add('k-bad'); });
+    var me = null, rt = null;
+    app.querySelectorAll('.gt-opt').forEach(function (b) { var vv = b.getAttribute('data-v'); b.disabled = true; if (vv === q.right) { b.classList.add('k-best'); rt = b; } else if (vv === v) b.classList.add('k-bad'); if (vv === v) me = b; });
+    scoreFx(P, ok, me, rt);
     var lastQ = P.q + 1 >= P.qs.length;
-    document.getElementById('ck-fb').innerHTML = '<div class="gt-res ' + (ok ? 'k-best' : 'k-bad') + '">' + (ok ? 'Đúng' : 'Đáp án: ' + esc(q.right)) + '</div><div class="ck-why">' + esc(q.why) + '</div><button class="btn gt-next" id="ck-n">' + (lastQ ? 'Xem mã' : 'Câu tiếp') + '</button>';
+    document.getElementById('ck-fb').innerHTML = '<div class="gt-res ck-res ' + (ok ? 'k-best' : 'k-bad') + '">' + (ok ? cheer(true, P) : 'Đáp án: ' + esc(q.right)) + '</div><div class="ck-why">' + esc(q.why) + '</div><button class="btn gt-next" id="ck-n">' + (lastQ ? 'Xem mã' : 'Câu tiếp') + '</button>';
     document.getElementById('ck-n').addEventListener('click', function () { if (!lastQ) { P.q++; playQ(); } else playReveal(); });
     document.getElementById('ck-fb').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -313,7 +430,7 @@
     var c = P.list[P.i], last = P.i + 1 >= P.list.length;
     render(head('#/chi-khau', 'Chọn mã như thật') + '<div class="gt-sit" style="--gc:#2F78B7"><div class="gt-tag">🩺 Ca ' + esc(c.op) + '</div><p>"' + esc(c.say) + '"</p></div>' +
       '<div class="ck-trail">' + P.ans.map(function (a) { return '<span class="' + (a.ok ? 'ok' : 'no') + '">' + esc(a.v) + '</span>'; }).join('') + '</div>' +
-      '<p class="ck-arrow">↓ 5 câu trả lời dẫn đến mã</p>' + codeCard(c.code) +
+      '<p class="ck-arrow">↓ 5 câu trả lời dẫn đến mã</p><div class="ck-reveal">' + codeCard(c.code) + '</div>' +
       '<div class="ck-say"><b>Nói với bác sĩ:</b> "Dạ anh dùng ' + c.code + ' ạ, ' + esc(CODES[c.code][0] + ' ' + (MAT_OF[CODES[c.code][1]] === 'PGA' ? 'PGA' : MAT_OF[CODES[c.code][1]].toLowerCase())) + ', kim ' + esc(tipName(CODES[c.code][3]).toLowerCase().replace('kim ', '')) + ' cong ' + esc(curveName(CODES[c.code][5])) + '."</div>' +
       '<button class="btn gt-next" id="ck-n">' + (last ? 'Xem kết quả' : 'Ca tiếp theo') + '</button>');
     wireDecoder();
@@ -321,9 +438,69 @@
   }
   function playEnd() {
     var pc = Math.round(P.ok / P.tot * 100); st.play = Math.max(pc, st.play || 0); save();
-    render(head('#/chi-khau', 'Kết quả chọn mã') + '<div class="gt-end"><div class="gt-big ' + (pc >= 80 ? 'hi' : pc >= 60 ? 'mid' : 'lo') + '">' + pc + '%</div><p>' + P.ok + '/' + P.tot + ' câu đúng trong 5 ca.</p></div>' +
+    render(head('#/chi-khau', 'Kết quả chọn mã') + endBox(pc, pc + '%', P.ok + '/' + P.tot + ' câu đúng trong 5 ca.', P) +
       '<div class="gt-key"><div><span>Nhớ thứ tự 5 câu</span><b>Mô – Chất liệu – Cỡ – Mũi – Cong</b>. Trả lời xong 5 câu là tra được mã.</div></div>' +
       '<div class="gt-actions"><a class="btn" href="#/chi-khau/choi?r=' + Date.now() + '">Chơi 5 ca khác</a><a class="btn ghost" href="#/chi-khau">Về lộ trình</a></div>');
+  }
+
+
+  /* ---------- Thẻ ghi nhớ (lật thẻ, nhớ rồi thì lâu mới hỏi lại) ---------- */
+  if (!st.fc) st.fc = {};
+  var FCG = [['all', 'Tất cả', '🃏'], ['mat', 'Chất liệu', '🧵'], ['size', 'Cỡ chỉ', '📏'], ['tip', 'Mũi kim', '📍'], ['cv', 'Độ cong', '🪝'], ['code', 'Mã chỉ', '🔢'], ['rule', 'Quy tắc', '💡']];
+  function fcCards() {
+    var out = [];
+    MAT.forEach(function (m) { out.push({ id: 'm-' + m.id, g: 'mat', f: '<img class="fc-img" src="' + m.img + '" alt=""><b class="fc-big">' + esc(m.n) + '</b><small>Dùng làm gì? Tự tiêu không?</small>', b: '<b class="fc-mid">' + esc(m.n) + '</b><p>Giống ' + esc(m.like.toLowerCase()) + '</p><p><b>' + esc(m.job) + '</b></p><p>' + (m.tieu ? '<b class="ck-yes">Tự tiêu</b>' : 'Không tiêu') + ' · ' + esc(m.why) + '</p><p class="ck-codes">' + esc(m.codes) + '</p>' }); });
+    SIZES.forEach(function (z) { if (['4-0', '6-0', '8-0', '10-0'].indexOf(z[0]) < 0) return; out.push({ id: 's-' + z[0], g: 'size', f: '<b class="fc-huge">' + z[0] + '</b><small>Dày bao nhiêu? Dùng khâu gì?</small>', b: '<b class="fc-mid">' + z[0] + ' = ' + String(z[1]).replace('.', ',') + ' mm</b><p>' + esc(z[2]) + '</p><p class="ck-codes">Số càng lớn, sợi càng mảnh</p>' }); });
+    TIPS.forEach(function (t) { out.push({ id: 't-' + t.k, g: 'tip', f: '<img class="fc-img" src="img/chi/tip-' + t.k + '.webp" alt="" onerror="this.remove()"><b class="fc-huge">' + t.k + '</b><small>Kim gì? Dùng cho mô nào?</small>', b: '<b class="fc-mid">' + esc(t.n) + '</b><p>Giống ' + esc(t.like.toLowerCase()) + '</p><p>' + esc(t.how) + '</p><p><b>' + esc(t.use) + '</b></p>' }); });
+    CURVES.forEach(function (c) { out.push({ id: 'c-' + c.k, g: 'cv', f: '<b class="fc-huge">' + c.k + '</b><small>Chữ thứ hai trong mã kim. Cong bao nhiêu?</small>', b: curveSVG(c) + '<b class="fc-mid">' + esc(c.n) + '</b><p>' + esc(c.use) + '</p><p class="ck-codes">' + esc(c.ex) + '</p>' }); });
+    Object.keys(CODES).forEach(function (k) { var s = CODES[k]; out.push({ id: 'k-' + k, g: 'code', f: '<b class="fc-huge">' + k + '</b><small>Chỉ gì? Kim gì? Dùng khâu gì?</small>', b: '<b class="fc-mid">' + k + ' · ' + esc(s[0] + ' ' + s[1]) + '</b><p>' + esc(tipName(s[3])) + ', ' + esc(curveName(s[5])) + ', dài ' + esc(s[4]) + '</p><p><b>' + esc(s[8]) + '</b></p><p class="ck-codes">Mã kim ' + esc(s[7]) + '</p>' }); });
+    [['Chất liệu duy nhất tự tiêu?', 'PGA'], ['Mô mềm dùng kim gì? Mô dai dùng kim gì?', 'Mô mềm: kim tròn (tách mô, ít rò). Mô dai: kim có cạnh cắt.'], ['10-0 và 8-0, sợi nào mảnh hơn?', '10-0. Nhiều số 0 hơn thì mảnh hơn.'], ['5 câu hỏi chọn mã, theo thứ tự?', 'Mô → Chất liệu → Cỡ → Mũi kim → Độ cong'], ['Độ cong phổ biến nhất?', '3/8 vòng (E): 117/187 mã'], ['Mũi kim phổ biến nhất?', 'Hình thang (Z): 79/187 mã'], ['Chữ thứ nhất và thứ hai trong mã kim là gì?', 'Chữ 1: mũi kim. Chữ 2: độ cong. Ví dụ ZE06-14.'], ['Vì sao chỉ liền kim đi qua mô êm?', 'Chỉ nằm trong lỗ laser ở đuôi kim, không có hai lớp chỉ gập đôi.']].forEach(function (r, i) {
+      out.push({ id: 'r-' + i, g: 'rule', f: '<b class="fc-q">' + esc(r[0]) + '</b>', b: '<b class="fc-mid">' + esc(r[1]) + '</b>' });
+    });
+    return out;
+  }
+  function fcHome() {
+    var all = fcCards(), m = all.filter(function (c) { return (st.fc[c.id] || 0) >= 3; }).length;
+    render(head('#/chi-khau', 'Thẻ ghi nhớ') +
+      '<div class="ck-hero fc-hero"><div><b>' + all.length + ' thẻ · đã thuộc ' + m + '</b><p>Chạm thẻ để lật. Nhớ rồi thì thẻ đó lâu mới quay lại. Chưa nhớ thì thẻ quay lại ngay trong lượt.</p></div><div class="ck-ring">' + Math.round(m / all.length * 100) + '%</div></div>' +
+      '<div class="fc-groups">' + FCG.map(function (g) {
+        var cs = g[0] === 'all' ? all : all.filter(function (c) { return c.g === g[0]; }), mm = cs.filter(function (c) { return (st.fc[c.id] || 0) >= 3; }).length;
+        return '<a class="fc-g" href="#/chi-khau/the/' + g[0] + '"><span>' + g[2] + '</span><b>' + g[1] + '</b><small>' + mm + '/' + cs.length + ' đã thuộc</small><i style="--p:' + Math.round(mm / cs.length * 100) + '%"></i></a>';
+      }).join('') + '</div>');
+  }
+  var F = null;
+  function fcStart(g) {
+    var all = fcCards().filter(function (c) { return g === 'all' || c.g === g; });
+    var q = shuffle(all).sort(function (a, b) { return (st.fc[a.id] || 0) - (st.fc[b.id] || 0); }).slice(0, 10);
+    F = { g: g, q: q, n: q.length, known: 0, again: 0, streak: 0, xp: 0, best: 0 }; fcShow();
+  }
+  function fcShow() {
+    if (!F.q.length) return fcEnd();
+    var c = F.q[0], done = F.n - F.q.length, box = st.fc[c.id] || 0;
+    render(head('#/chi-khau/the', 'Thẻ ghi nhớ') + hud(F) +
+      '<div class="ck-prog"><i style="width:' + Math.round(done / F.n * 100) + '%"></i><span>Còn ' + F.q.length + ' thẻ</span></div>' +
+      '<div class="fc-wrap"><div class="fc-card" id="fc"><div class="fc-face fc-front">' + c.f + '<em class="fc-hint">Chạm để lật</em><span class="fc-box">' + '●'.repeat(box) + '○'.repeat(Math.max(0, 5 - box)) + '</span></div><div class="fc-face fc-back">' + c.b + '</div></div></div>' +
+      '<div class="fc-btns" id="fc-btns" hidden><button class="btn fc-no" id="fc-no">😅 Chưa nhớ</button><button class="btn fc-yes" id="fc-yes">👍 Nhớ rồi</button></div>' +
+      '<p class="ck-src fc-tip">Mẹo: lật xong vuốt phải là "Nhớ rồi", vuốt trái là "Chưa nhớ".</p>');
+    var card = document.getElementById('fc'), btns = document.getElementById('fc-btns'), x0 = null;
+    function flip() { card.classList.toggle('flipped'); btns.hidden = !card.classList.contains('flipped'); }
+    card.addEventListener('click', flip);
+    card.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    card.addEventListener('touchend', function (e) { if (x0 == null || !card.classList.contains('flipped')) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (dx > 60) fcAns(true); else if (dx < -60) fcAns(false); });
+    document.getElementById('fc-yes').addEventListener('click', function (e) { e.stopPropagation(); fcAns(true); });
+    document.getElementById('fc-no').addEventListener('click', function (e) { e.stopPropagation(); fcAns(false); });
+  }
+  function fcAns(ok) {
+    var c = F.q.shift(), card = document.getElementById('fc');
+    if (ok) { st.fc[c.id] = Math.min(5, (st.fc[c.id] || 0) + 1); F.known++; }
+    else { st.fc[c.id] = 0; F.again++; F.q.splice(Math.min(2, F.q.length), 0, c); }
+    save(); scoreFx(F, ok, null, null);
+    if (card && !RM) { card.classList.add(ok ? 'fc-out-r' : 'fc-out-l'); setTimeout(fcShow, 260); } else fcShow();
+  }
+  function fcEnd() {
+    var pc = F.known + F.again ? Math.round(F.known / (F.known + F.again) * 100) : 100;
+    render(head('#/chi-khau/the', 'Xong lượt thẻ') + endBox(pc, F.n + ' thẻ', 'Nhớ ngay ' + F.known + ' lần, lật lại ' + F.again + ' lần.', F) +
+      '<div class="gt-actions"><a class="btn" href="#/chi-khau/the/' + F.g + '?r=' + Date.now() + '">Lượt 10 thẻ nữa</a><a class="btn ghost" href="#/chi-khau/the">Chọn nhóm khác</a></div>');
   }
 
   /* ---------- Bản đồ ca mổ ---------- */
@@ -349,6 +526,7 @@
     if (p[0] === 'choi') return playStart();
     if (p[0] === 'kiem-tra') return quizStart(shuffle([].concat.apply([], STEPS.map(function (s) { return s.quiz; }))).slice(0, 12), 'final');
     if (p[0] === 'bang') return map();
+    if (p[0] === 'the') return p[1] ? fcStart(p[1]) : fcHome();
     home();
   }
   window.ChiKhau = { route: route };
