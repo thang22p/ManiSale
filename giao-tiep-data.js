@@ -21,326 +21,326 @@ window.GT_DATA = (function () {
 
   /* ---------- A. Phản xạ nhanh: 22 tình huống ---------- */
   var QUICK = [
-    { id: 'q1', g: 'doi', c: 'hn', who: 'Người lạ ở hội nghị', ctx: 'Trong thang máy hội nghị nhãn khoa, người đứng cạnh đeo thẻ đại biểu, cả hai đều im lặng.', mood: 'Trung tính, có thể hơi ngại',
-      ask: 'Bạn mở lời thế nào?',
+    { id: 'q1', g: 'doi', c: 'hn', who: 'Người lạ ở hội nghị', ctx: 'Thang máy khách sạn hội nghị. Anh đứng cạnh một anh đeo thẻ đại biểu, hai người nhìn cái bảng số tầng.', mood: 'Bình thường, hơi ngại như mọi người trong thang máy',
+      ask: 'Anh mở lời thế nào?',
       opts: [
-        { t: 'Anh cũng dự hội nghị ạ? Phiên sáng nay anh thấy phần nào đáng nghe nhất?', k: 'best', why: 'Dựa vào điểm chung có sẵn (tấm thẻ), rồi hỏi câu mở để người kia nói.' },
-        { t: 'Thang máy chậm thật nhỉ.', k: 'ok', why: 'An toàn nhưng dễ cụt: người kia chỉ cần gật đầu là hết chuyện.' },
-        { t: 'Im lặng, mở điện thoại xem.', k: 'bad', why: 'Bỏ lỡ cơ hội. Nghiên cứu cho thấy người lạ thường sẵn lòng trò chuyện hơn mình nghĩ.' }
-      ], key: 'Mở lời bằng điểm chung có sẵn, rồi hỏi một câu mở.', src: 'Epley, Schroeder 2014' },
-    { id: 'q2', g: 'doi', c: 'hh', who: 'Bạn cũ', ctx: 'Ở đám cưới, một người reo lên: "Ơ, lâu lắm mới gặp! Dạo này thế nào?" Bạn nhớ mặt nhưng quên tên.', say: 'Ơ, lâu lắm mới gặp! Dạo này thế nào?', mood: 'Vui, hào hứng',
+        { t: 'Anh cũng đi hội nghị mắt à? Sáng nay anh nghe phiên nào thế?', k: 'best', why: 'Lấy luôn cái thẻ làm cớ, hỏi một câu dễ trả lời. Người ta có chuyện để kể.' },
+        { t: 'Thang máy ở đây chậm ghê anh nhỉ.', k: 'ok', why: 'Không sai, nhưng người ta "ừ" một cái là hết chuyện.' },
+        { t: 'Rút điện thoại ra lướt cho đỡ ngại.', k: 'bad', why: 'Mất một mối quen. Thật ra người lạ thường thích được bắt chuyện hơn mình nghĩ.' }
+      ], key: 'Bắt chuyện: lấy cái đang có trước mắt làm cớ, rồi hỏi một câu dễ trả lời.', src: 'Epley, Schroeder 2014' },
+    { id: 'q2', g: 'doi', c: 'hh', who: 'Bạn cũ', ctx: 'Đi đám cưới, có người vỗ vai. Mặt quen lắm mà tên thì chịu.', say: 'Ơ, mày đấy à! Lâu lắm không gặp, dạo này sao rồi?', mood: 'Mừng thật',
       opts: [
-        { t: 'Vui quá! Xin lỗi nhé, đầu mình dạo này như ổ cứng đầy, nhắc mình tên đầy đủ với, để mình lưu cho chuẩn.', k: 'best', why: 'Thật thà, tự trào nhẹ về mình, không làm người kia mất mặt.' },
-        { t: 'Vẫn thế thôi! Còn bạn dạo này làm ở đâu?', k: 'ok', why: 'Giữ được câu chuyện, nhưng càng nói lâu càng khó hỏi lại tên.' },
-        { t: 'Gọi đại một cái tên nghe quen quen.', k: 'bad', why: 'Gọi sai tên gây ngượng hơn nhiều so với thừa nhận quên.' }
-      ], key: 'Quên tên thì nhận sớm, kèm một câu tự trào nhẹ.', src: 'Martin và cộng sự 2003 (hài hước gắn kết)' },
-    { id: 'q3', g: 'doi', c: 'cx', who: 'Người chen hàng', ctx: 'Đang xếp hàng mua cà phê, một người bước lên đứng trước bạn.', mood: 'Bạn khó chịu; người kia có thể không để ý',
-      ask: 'Bạn nói gì?',
+        { t: 'Ơ trời ơi, lâu thật! Mà xin lỗi nhé, dạo này đầu tao đơ quá, mày nhắc tao tên đầy đủ cái, kẻo lát gọi sai thì ngại chết.', k: 'best', why: 'Nhận luôn là quên, đùa về mình một câu. Người ta cười, không ai mất mặt.' },
+        { t: 'Vẫn thế thôi, còn mày dạo này làm ở đâu?', k: 'ok', why: 'Giữ được câu chuyện, nhưng càng nói lâu càng khó hỏi lại tên.' },
+        { t: 'Gọi bừa một cái tên nghe quen quen.', k: 'bad', why: 'Gọi sai tên còn ngại hơn gấp mấy lần thừa nhận quên.' }
+      ], key: 'Quên tên thì nhận sớm, kèm một câu tự trêu mình.', src: 'Martin và cộng sự 2003' },
+    { id: 'q3', g: 'doi', c: 'cx', who: 'Người chen hàng', ctx: 'Xếp hàng mua cà phê buổi sáng, đang vội. Một anh bước lên đứng chen ngay trước mặt.', mood: 'Anh đang bực; người kia có khi không để ý thật',
+      ask: 'Anh nói gì?',
       opts: [
-        { t: 'Anh ơi, em đang xếp hàng ở đây ạ, chắc anh không để ý.', k: 'best', why: 'Giả định người kia có thiện ý, nói rõ ràng, giữ thể diện cho cả hai.' },
-        { t: 'Thôi kệ, nhịn cho xong.', k: 'ok', why: 'Tránh va chạm, nhưng chưa nói được điều mình cần.' },
-        { t: 'Nói to: "Có người xếp hàng mà!"', k: 'bad', why: 'Làm người kia mất mặt trước đám đông, dễ thành cãi nhau.' }
-      ], key: 'Nói thẳng nhưng để người kia một lối ra.', src: 'Goleman 1998 (tự điều chỉnh)' },
+        { t: 'Anh ơi, em đứng đây trước rồi ạ, chắc anh không để ý.', k: 'best', why: 'Nói thẳng nhưng nhẹ, cho người ta đường lùi. Phần lớn sẽ "à xin lỗi" rồi lùi lại.' },
+        { t: 'Thôi kệ, nhịn cho nhanh.', k: 'ok', why: 'Đỡ va chạm, nhưng mình ấm ức cả buổi sáng.' },
+        { t: '"Xếp hàng đi chứ anh!" (nói to cho cả quán nghe)', k: 'bad', why: 'Người ta quê trước đám đông thì dễ cãi lại, thành to chuyện.' }
+      ], key: 'Nói thẳng nhưng để người kia một đường lùi.', src: 'Goleman 1998' },
 
-    { id: 'q4', g: 'vp', c: 'hh', who: 'Đồng nghiệp', ctx: 'Giờ nghỉ, một đồng nghiệp hỏi thẳng chuyện lương.', say: 'Lương em bây giờ được bao nhiêu thế?', mood: 'Tò mò',
+    { id: 'q4', g: 'vp', c: 'hh', who: 'Đồng nghiệp', ctx: 'Đang pha cà phê ở pantry, anh đồng nghiệp ghé tai hỏi nhỏ.', say: 'Này, lương em giờ được bao nhiêu? Anh hỏi cho biết thôi.', mood: 'Tò mò',
       opts: [
-        { t: 'Haha, cái này công ty dặn giữ như bí mật quốc gia anh ạ. Mà anh đang tính chuyện gì à, cần em góp ý gì không?', k: 'best', why: 'Từ chối bằng câu đùa về tình huống, rồi hỏi tiếp để hiểu ý người kia.' },
-        { t: 'Dạ cái này em xin phép không chia sẻ ạ.', k: 'ok', why: 'Đúng nhưng hơi khô, người kia dễ thấy bị chặn.' },
-        { t: 'Nói thật con số.', k: 'bad', why: 'Dễ gây so bì và có thể trái quy định công ty.' }
-      ], key: 'Từ chối chuyện riêng bằng một câu nhẹ nhàng, rồi đưa câu chuyện sang hướng khác.', src: 'Martin và cộng sự 2003' },
-    { id: 'q5', g: 'vp', c: 'cx', who: 'Nhóm ăn trưa', ctx: 'Bữa trưa, mọi người đang nói xấu một chị vắng mặt, rồi quay sang hỏi bạn.', say: 'Em thấy đúng không?', mood: 'Mọi người muốn bạn đứng về phía họ',
+        { t: 'Haha, anh hỏi câu khó thế, công ty dặn em giữ như mật khẩu ATM rồi. Mà sao, anh đang định đàm phán lại à?', k: 'best', why: 'Từ chối bằng câu đùa, rồi hỏi lại để biết vì sao anh ấy hỏi.' },
+        { t: 'Cái này em xin phép không nói anh ạ.', k: 'ok', why: 'Đúng, nhưng nghe hơi cứng, anh ấy dễ thấy bị chặn.' },
+        { t: 'Nói luôn con số.', k: 'bad', why: 'Dễ thành so bì, mà nhiều công ty không cho chia sẻ.' }
+      ], key: 'Chuyện riêng thì từ chối bằng một câu nhẹ, rồi lái sang chuyện khác.', src: 'Martin và cộng sự 2003' },
+    { id: 'q5', g: 'vp', c: 'cx', who: 'Nhóm ăn trưa', ctx: 'Ăn cơm văn phòng, cả bàn đang nói về chị Lan phòng bên. Có người quay sang anh.', say: 'Em thấy bà Lan có chảnh không?', mood: 'Muốn kéo anh vào phe',
       opts: [
-        { t: 'Em chưa làm việc nhiều với chị ấy nên không dám nhận xét ạ. Mà quán này ai chọn đấy, ngon thế?', k: 'best', why: 'Không tham gia, không phán xét ai, chuyển chủ đề nhẹ nhàng.' },
-        { t: 'Nói sau lưng người ta không hay đâu ạ.', k: 'ok', why: 'Đúng nguyên tắc, nhưng làm cả bàn mất mặt, dễ bị xa lánh.' },
-        { t: 'Gật đầu, kể thêm một chuyện về chị ấy.', k: 'bad', why: 'Chuyện sẽ đến tai người vắng mặt, và mọi người cũng sẽ dè chừng bạn.' }
-      ], key: 'Đứng ngoài chuyện nói xấu mà không lên lớp ai.', src: 'Goleman 1998 (kỹ năng xã hội)' },
-    { id: 'q6', g: 'vp', c: 'td', who: 'Đồng nghiệp', ctx: 'Đồng nghiệp vừa được thăng chức, chạy sang kể với bạn.', say: 'Anh vừa được lên trưởng nhóm đấy!', mood: 'Rất vui, muốn được chia vui',
+        { t: 'Em mới làm việc với chị ấy có hai lần, chưa biết gì mấy. Ơ mà món sườn hôm nay ngon thế, ai đặt đấy?', k: 'best', why: 'Không hùa, không lên lớp ai, đổi chủ đề nhẹ nhàng.' },
+        { t: 'Thôi, nói sau lưng người ta làm gì ạ.', k: 'ok', why: 'Đúng, nhưng cả bàn quê, dễ bị coi là "khó gần".' },
+        { t: 'Có, hôm trước em cũng thấy chị ấy…', k: 'bad', why: 'Kiểu gì cũng đến tai chị Lan, và mọi người cũng ngại anh luôn.' }
+      ], key: 'Đứng ngoài chuyện nói xấu mà không lên lớp ai.', src: 'Goleman 1998' },
+    { id: 'q6', g: 'vp', c: 'td', who: 'Đồng nghiệp', ctx: 'Anh Tuấn chạy sang bàn anh, mặt hớn hở.', say: 'Ê, anh vừa được lên trưởng nhóm rồi!', mood: 'Vui, muốn có người mừng cùng',
       opts: [
-        { t: 'Chúc mừng anh! Xứng đáng quá. Vai mới anh phụ trách thêm mảng nào ạ?', k: 'best', why: 'Đáp chủ động, tích cực: hào hứng và hỏi thêm.' },
-        { t: '(Vẫn nhìn máy tính) Chúc mừng anh nhé.', k: 'ok', why: 'Tích cực nhưng thụ động, người kia thấy mình không được quan tâm.' },
-        { t: 'Vậy là việc nhiều hơn rồi, coi chừng cháy nhé.', k: 'bad', why: 'Dội nước lạnh vào tin vui, làm mối quan hệ xấu đi.' }
-      ], key: 'Khi người khác có tin vui: hào hứng thật, rồi hỏi thêm một câu.', src: 'Gable và cộng sự 2004' },
+        { t: 'Ối, thật á? Chúc mừng anh! Xứng đáng quá. Thế giờ anh quản mảng nào?', k: 'best', why: 'Mừng thật lòng, hỏi thêm cho anh ấy kể tiếp.' },
+        { t: '(Mắt vẫn nhìn máy) Ừ, chúc mừng anh nhé.', k: 'ok', why: 'Có chúc nhưng lạnh, anh ấy thấy hụt.' },
+        { t: 'Thế là từ giờ việc ngập đầu rồi.', k: 'bad', why: 'Dội nước lạnh vào lúc người ta đang vui.' }
+      ], key: 'Người ta khoe tin vui: mừng thật lòng, rồi hỏi thêm một câu.', src: 'Gable và cộng sự 2004' },
 
-    { id: 'q7', g: 'sep', c: 'ng', who: 'Sếp', ctx: 'Gói thầu nhỏ bạn theo vừa trượt. Sếp hỏi trong hành lang.', say: 'Gói đó sao rồi em?', mood: 'Cần thông tin nhanh',
+    { id: 'q7', g: 'sep', c: 'ng', who: 'Sếp', ctx: 'Gói thầu nhỏ anh theo vừa trượt. Sáng ra gặp sếp ở thang máy.', say: 'Gói bên đó sao rồi em?', mood: 'Muốn biết nhanh',
       opts: [
-        { t: 'Dạ mình trượt gói đó anh ạ, lý do chính là tiêu chí kỹ thuật. Em có 2 việc đề xuất cho lần sau, anh cho em 5 phút trình bày ạ.', k: 'best', why: 'Nói kết quả trước, nêu lý do có căn cứ, kèm hành động đề xuất.' },
-        { t: 'Dạ, chuyện là từ đầu tháng em đã gặp phòng vật tư, rồi…', k: 'ok', why: 'Kể dài trước khi nói kết quả, sếp phải chờ mới biết chuyện gì xảy ra.' },
-        { t: 'Dạ chắc bên nhà phân phối làm chưa tới anh ạ.', k: 'bad', why: 'Đổ lỗi khi chưa có bằng chứng, sếp mất niềm tin.' }
-      ], key: 'Tin xấu: kết quả trước, lý do sau, luôn kèm việc sẽ làm.', src: 'Ghi chép onboarding (cách báo cáo)' },
-    { id: 'q8', g: 'sep', c: 'cx', who: 'Sếp', ctx: 'Trong họp nhóm, sếp nhận xét trước mọi người.', say: 'Báo cáo tuần của em sơ sài quá.', mood: 'Không hài lòng',
+        { t: 'Trượt rồi anh ạ. Vướng một tiêu chí kỹ thuật. Em có hai việc muốn đề xuất cho lần sau, lát anh cho em mười phút nhé.', k: 'best', why: 'Nói kết quả luôn, có lý do, có việc tiếp theo.' },
+        { t: 'Dạ, chuyện là từ đầu tháng em gặp phòng vật tư rồi…', k: 'ok', why: 'Kể vòng, sếp phải chờ mới biết trúng hay trượt.' },
+        { t: 'Chắc bên nhà phân phối làm không tới anh ạ.', k: 'bad', why: 'Đổ lỗi khi chưa có bằng chứng, sếp bớt tin mình.' }
+      ], key: 'Tin xấu: nói kết quả trước, lý do sau, kèm việc sẽ làm.', src: 'Ghi chép onboarding' },
+    { id: 'q8', g: 'sep', c: 'cx', who: 'Sếp', ctx: 'Họp nhóm thứ hai, sếp nói trước cả phòng.', say: 'Báo cáo tuần của em sơ sài quá đấy.', mood: 'Không hài lòng',
       opts: [
-        { t: 'Dạ em nhận ạ. Anh cho em biết phần nào cần sâu hơn, em bổ sung trong chiều nay.', k: 'best', why: 'Nhận phần mình, hỏi cụ thể, hẹn mốc thời gian. Không tranh cãi trước tập thể.' },
-        { t: 'Dạ tại tuần này em đi tỉnh nhiều quá ạ.', k: 'ok', why: 'Lý do có thể đúng, nhưng nói trước tập thể nghe như biện minh.' },
-        { t: 'Sơ sài nhưng mà ngắn gọn anh ạ (cười).', k: 'bad', why: 'Đùa đúng lúc người kia đang không vui là kiểu đùa dễ mất điểm nhất.' }
-      ], key: 'Bị góp ý trước đám đông: nhận, hỏi cụ thể, hẹn giờ.', src: 'Bitterly và cộng sự 2017' },
-    { id: 'q9', g: 'sep', c: 'hh', who: 'Sếp', ctx: 'Đầu buổi họp, sếp kể một chuyện cười không buồn cười lắm.', mood: 'Muốn làm không khí thoải mái',
-      ask: 'Bạn phản ứng thế nào?',
+        { t: 'Vâng, em nhận ạ. Anh chỉ giúp em chỗ nào cần kỹ hơn, chiều nay em gửi lại.', k: 'best', why: 'Nhận phần mình, hỏi cụ thể, hẹn giờ. Không cãi trước cả phòng.' },
+        { t: 'Tại tuần này em đi tỉnh suốt anh ạ.', k: 'ok', why: 'Có khi đúng thật, nhưng nói trước mọi người thì nghe như cãi.' },
+        { t: 'Sơ sài nhưng mà súc tích anh ạ (cười).', k: 'bad', why: 'Đùa đúng lúc sếp đang khó chịu là dễ ăn đòn nhất.' }
+      ], key: 'Bị nói trước mọi người: nhận, hỏi cụ thể, hẹn giờ.', src: 'Bitterly và cộng sự 2017' },
+    { id: 'q9', g: 'sep', c: 'hh', who: 'Sếp', ctx: 'Đầu buổi họp, sếp kể một câu chuyện cười. Không buồn cười lắm.', mood: 'Muốn không khí bớt căng',
+      ask: 'Anh phản ứng thế nào?',
       opts: [
-        { t: 'Cười nhẹ tự nhiên cùng mọi người, rồi tập trung vào cuộc họp.', k: 'best', why: 'Ghi nhận thiện ý của sếp mà không giả tạo.' },
-        { t: 'Giữ mặt nghiêm để tỏ ra tập trung.', k: 'ok', why: 'Không sai, nhưng làm không khí lạnh đi.' },
-        { t: 'Cười to nhất phòng, vỗ bàn.', k: 'bad', why: 'Quá lố, người khác dễ thấy đang nịnh.' }
-      ], key: 'Đón câu đùa của người khác vừa phải, không lố.', src: 'Martin và cộng sự 2003' },
+        { t: 'Cười nhẹ theo mọi người, rồi vào họp bình thường.', k: 'best', why: 'Ghi nhận ý tốt của sếp, không giả.' },
+        { t: 'Giữ mặt nghiêm cho chuyên nghiệp.', k: 'ok', why: 'Không sai, nhưng làm không khí lạnh tanh.' },
+        { t: 'Cười to nhất phòng, vỗ đùi đen đét.', k: 'bad', why: 'Lố quá, ai nhìn cũng biết là nịnh.' }
+      ], key: 'Đón câu đùa của người khác vừa phải thôi.', src: 'Martin và cộng sự 2003' },
 
-    { id: 'q10', g: 'dd', c: 'cx', who: 'Điều dưỡng', ctx: 'Bạn đến khoa mắt, điều dưỡng chặn ở cửa phòng bác sĩ.', say: 'Bác sĩ đang bận, em đừng vào.', mood: 'Bận, cảnh giác',
+    { id: 'q10', g: 'dd', c: 'cx', who: 'Điều dưỡng', ctx: 'Khoa mắt, 9 giờ sáng, hành lang kín bệnh nhân. Điều dưỡng chặn ở cửa phòng bác sĩ.', say: 'Bác sĩ đang khám, em đừng vào nhé.', mood: 'Bận, hơi cảnh giác',
       opts: [
-        { t: 'Dạ em hiểu ạ, hôm nay khoa đông thật. Chị cho em hỏi khung giờ nào bác sĩ dễ nói chuyện nhất ạ?', k: 'best', why: 'Gọi tên tình huống của người kia, rồi hỏi để có thông tin cho lần sau.' },
-        { t: 'Em chỉ xin 2 phút thôi chị ơi.', k: 'ok', why: 'Hay bị từ chối, vì chị đã nói rõ bác sĩ bận.' },
-        { t: 'Chờ chị quay đi rồi lách vào.', k: 'bad', why: 'Mất lòng người giữ cửa, lần sau còn khó hơn.' }
-      ], key: 'Người giữ cửa là đồng minh, không phải chướng ngại.', src: 'Voss 2016 (gọi tên cảm xúc)' },
-    { id: 'q11', g: 'dd', c: 'hh', who: 'Chuyên viên phòng vật tư', ctx: 'Lần đầu gặp chuyên viên phòng vật tư.', say: 'Hãng nào đến đây cũng bảo hàng mình tốt nhất.', mood: 'Mệt vì nghe chào hàng nhiều',
+        { t: 'Vâng chị, em không vào đâu. Hôm nay đông thật chị nhỉ. Chị cho em hỏi tầm giờ nào bác sĩ đỡ bận hơn ạ?', k: 'best', why: 'Chị yên tâm là mình không làm phiền, mình lại có thông tin cho lần sau.' },
+        { t: 'Em xin hai phút thôi mà chị.', k: 'ok', why: 'Chị vừa nói bác sĩ bận, xin nữa thì dễ bị gắt.' },
+        { t: 'Đợi chị quay đi rồi lách vào.', k: 'bad', why: 'Mất lòng người giữ cửa là lần sau khó vào hơn nhiều.' }
+      ], key: 'Người giữ cửa là người mình cần lấy lòng, không phải cái để vượt qua.', src: 'Voss 2016' },
+    { id: 'q11', g: 'dd', c: 'hh', who: 'Chị ở phòng vật tư', ctx: 'Lần đầu gặp chị phụ trách vật tư. Chị chưa ngẩng lên khỏi máy tính.', say: 'Hãng nào đến cũng bảo hàng mình tốt nhất em ạ.', mood: 'Mệt vì nghe chào hàng nhiều',
       opts: [
-        { t: 'Dạ chắc chị nghe câu đó nhiều lắm rồi ạ (cười). Em xin không nói vậy, em chỉ xin hỏi: khoa đang vướng gì nhất ở khâu vật tư mắt ạ?', k: 'best', why: 'Gọi tên cảm xúc, đùa nhẹ về tình huống, rồi hỏi về nhu cầu.' },
-        { t: 'Đưa catalogue và kể tính năng sản phẩm.', k: 'ok', why: 'Đúng việc nhưng giống mọi hãng khác, chị khó nhớ bạn.' },
-        { t: 'Nhưng hãng em tốt thật mà chị.', k: 'bad', why: 'Lặp lại đúng câu chị vừa chê.' }
-      ], key: 'Khi khách đã nghe chào hàng nhiều, hỏi về nhu cầu thay vì nói về sản phẩm.', src: 'Voss 2016; Huang và cộng sự 2017' },
-    { id: 'q12', g: 'dd', c: 'ng', who: 'Điều dưỡng', ctx: 'Điều dưỡng vừa giúp bạn xếp được lịch gặp bác sĩ.', mood: 'Bình thường, đang bận việc khác',
-      ask: 'Bạn cảm ơn thế nào?',
+        { t: 'Haha, chắc chị nghe câu đó đến thuộc rồi. Em không nói thế đâu. Em chỉ hỏi chị một câu thôi: khoa mắt dạo này hay kêu vật tư gì nhất ạ?', k: 'best', why: 'Đùa đúng cái chị đang chán, rồi hỏi về việc của chị.' },
+        { t: 'Gửi chị catalogue rồi kể tính năng.', k: 'ok', why: 'Đúng việc nhưng giống hệt mọi hãng, chị khó nhớ mình.' },
+        { t: 'Nhưng hàng bên em tốt thật mà chị.', k: 'bad', why: 'Nói đúng câu chị vừa chê.' }
+      ], key: 'Khách nghe chào hàng nhiều rồi: hỏi việc của họ, đừng nói về hàng của mình.', src: 'Voss 2016; Huang và cộng sự 2017' },
+    { id: 'q12', g: 'dd', c: 'ng', who: 'Điều dưỡng', ctx: 'Chị điều dưỡng vừa xếp giúp anh được mười phút gặp bác sĩ.', mood: 'Bình thường, đang bận việc khác',
+      ask: 'Anh cảm ơn thế nào?',
       opts: [
-        { t: 'Em cảm ơn chị nhiều ạ. Nhờ chị xếp lịch gọn mà em gặp được bác sĩ đúng lúc.', k: 'best', why: 'Khen cụ thể việc chị đã làm, ngắn gọn.' },
-        { t: 'Cảm ơn chị nhé.', k: 'ok', why: 'Lịch sự nhưng dễ quên.' },
-        { t: 'Gật đầu rồi đi luôn.', k: 'bad', why: 'Người giúp mình thấy không được ghi nhận.' }
-      ], key: 'Lời cảm ơn cụ thể có tác dụng hơn mình nghĩ.', src: 'Boothby, Bohns 2021' },
+        { t: 'Em cảm ơn chị nhiều nhé. Không có chị chắc hôm nay em đứng đây đến chiều.', k: 'best', why: 'Cảm ơn có nói rõ chị đã giúp gì, nghe thật, chị nhớ.' },
+        { t: 'Em cảm ơn chị ạ.', k: 'ok', why: 'Lịch sự, nhưng ai cũng nói vậy.' },
+        { t: 'Gật đầu rồi đi luôn.', k: 'bad', why: 'Người giúp mình thấy bị coi như không.' }
+      ], key: 'Lời cảm ơn nói rõ người ta đã giúp gì thì người ta nhớ lâu.', src: 'Boothby, Bohns 2021' },
 
-    { id: 'q13', g: 'bs', c: 'cx', who: 'Bác sĩ', ctx: 'Bác sĩ vừa mổ xong ca thứ 8, đi ngang hành lang.', say: 'Lại là em à, hôm nay bán gì đây?', mood: 'Mệt, nửa đùa nửa thật',
+    { id: 'q13', g: 'bs', c: 'cx', who: 'Bác sĩ', ctx: 'Bác sĩ vừa mổ xong ca thứ tám, đi ra hành lang, mũ mổ vẫn chưa tháo.', say: 'Lại em à. Hôm nay bán gì đây?', mood: 'Mệt, nửa đùa nửa thật',
       opts: [
-        { t: 'Dạ hôm nay em không bán gì đâu ạ, em đến xem bác sĩ còn đứng vững sau 8 ca không thôi ạ. Bác sĩ cần nghỉ thì em xin hẹn lúc khác ạ.', k: 'best', why: 'Đùa về tình huống, ghi nhận bác sĩ vất vả, không ép bán.' },
-        { t: 'Dạ em có dao mới hay lắm ạ, bác sĩ cho em 5 phút nhé!', k: 'ok', why: 'Chưa đọc được bác sĩ đang mệt, dễ bị từ chối.' },
-        { t: 'Bác sĩ nói vậy em buồn đó nha.', k: 'bad', why: 'Kiểu làm nũng, dễ bị coi là thiếu chuyên nghiệp.' }
-      ], key: 'Người kia mệt: ghi nhận sự vất vả trước, bán sau.', src: 'Goleman 1998 (đồng cảm)' },
-    { id: 'q14', g: 'bs', c: 'td', who: 'Bác sĩ', ctx: 'Đầu buổi gặp, bác sĩ vui vẻ kể chuyện gia đình.', say: 'Hôm nay vui, con tôi vừa đỗ đại học.', mood: 'Rất vui, tự hào',
+        { t: 'Hôm nay em không bán gì đâu ạ, em ghé xem bác sĩ còn đứng vững sau tám ca không thôi. Bác sĩ nghỉ đi, em hẹn hôm khác ạ.', k: 'best', why: 'Đùa về chuyện mổ nhiều, thương bác sĩ mệt, không ép.' },
+        { t: 'Em có dao mới hay lắm, bác sĩ cho em năm phút nhé!', k: 'ok', why: 'Chưa thấy bác sĩ đang mệt, dễ bị gạt đi.' },
+        { t: 'Bác sĩ cứ trêu em, em dỗi đấy.', k: 'bad', why: 'Làm nũng với khách, dễ bị coi là thiếu chuyên nghiệp.' }
+      ], key: 'Khách đang mệt: thương họ trước, chuyện bán để sau.', src: 'Goleman 1998' },
+    { id: 'q14', g: 'bs', c: 'td', who: 'Bác sĩ', ctx: 'Đầu buổi gặp, bác sĩ đang vui.', say: 'Hôm nay vui, thằng cu nhà tôi vừa đỗ đại học.', mood: 'Rất vui, tự hào',
       opts: [
-        { t: 'Chúc mừng bác sĩ! Cháu đỗ trường nào, ngành gì ạ? Chắc cả nhà vui lắm.', k: 'best', why: 'Đáp chủ động, tích cực: chia vui thật và hỏi thêm.' },
-        { t: 'Dạ chúc mừng bác sĩ ạ. Dạ hôm nay em xin giới thiệu…', k: 'ok', why: 'Có chúc mừng, nhưng vội chuyển sang bán làm bác sĩ hụt hứng.' },
-        { t: 'Giờ học phí đắt lắm bác sĩ nhỉ.', k: 'bad', why: 'Kéo tin vui sang chuyện lo lắng.' }
-      ], key: 'Tin vui của khách là món quà: nhận lấy và hỏi thêm.', src: 'Gable và cộng sự 2004' },
-    { id: 'q15', g: 'bs', c: 'hh', who: 'Bác sĩ', ctx: 'Lần đầu gặp, bác sĩ nhìn bạn từ đầu đến chân.', say: 'Em trẻ quá, làm sale được bao lâu rồi?', mood: 'Thăm dò, hơi nghi ngờ',
+        { t: 'Ôi chúc mừng bác sĩ! Cháu đỗ trường nào ạ? Chắc cả nhà mừng lắm.', k: 'best', why: 'Mừng thật lòng, hỏi thêm cho bác sĩ kể.' },
+        { t: 'Dạ chúc mừng bác sĩ. Dạ hôm nay em xin giới thiệu…', k: 'ok', why: 'Có chúc, nhưng vội vào bán làm bác sĩ cụt hứng.' },
+        { t: 'Giờ học phí đắt lắm bác sĩ nhỉ.', k: 'bad', why: 'Lôi chuyện lo vào lúc người ta đang vui.' }
+      ], key: 'Khách kể chuyện vui: mừng cùng, hỏi thêm, đừng vội vào việc.', src: 'Gable và cộng sự 2004' },
+    { id: 'q15', g: 'bs', c: 'hh', who: 'Bác sĩ', ctx: 'Lần đầu gặp, bác sĩ nhìn anh từ đầu đến chân.', say: 'Em trông trẻ nhỉ, làm nghề này được bao lâu rồi?', mood: 'Thăm dò, hơi nghi',
       opts: [
-        { t: 'Dạ em mới vào nghề, nên em được cái chịu khó hỏi ạ (cười). Bác sĩ cho em hỏi, khoa mình đang mổ nhiều nhất ca nào ạ?', k: 'best', why: 'Thật thà, tự trào nhẹ, rồi chuyển sang hỏi về công việc của bác sĩ.' },
-        { t: 'Dạ trẻ nhưng em nắm sản phẩm kỹ lắm bác sĩ.', k: 'ok', why: 'Nghe hơi phòng thủ, bác sĩ sẽ tìm cách kiểm tra lại.' },
-        { t: 'Dạ em làm lâu rồi ạ.', k: 'bad', why: 'Nói không đúng sự thật, lộ ra là mất uy tín ngay.' }
-      ], key: 'Bị chê non: thật thà, cười nhẹ, rồi hỏi về công việc của khách.', src: 'Martin và cộng sự 2003; Huang và cộng sự 2017' },
-    { id: 'q16', g: 'bs', c: 'hh', who: 'Bác sĩ', ctx: 'Bác sĩ đồng ý dùng thử và đùa.', say: 'Dao của em mà cùn là em chịu trách nhiệm đấy nhé.', mood: 'Vui, đang thử bạn',
+        { t: 'Dạ em mới vào nghề thôi ạ, nên được cái chịu khó hỏi (cười). Khoa mình dạo này mổ nhiều nhất ca gì ạ?', k: 'best', why: 'Thật thà, tự trêu nhẹ, rồi hỏi luôn về việc của bác sĩ.' },
+        { t: 'Trẻ nhưng em nắm sản phẩm kỹ lắm bác sĩ ạ.', k: 'ok', why: 'Nghe hơi gồng, bác sĩ sẽ muốn hỏi khó để thử.' },
+        { t: 'Dạ em làm lâu rồi ạ.', k: 'bad', why: 'Nói không thật, lộ ra là mất uy tín ngay.' }
+      ], key: 'Bị chê non: thật thà, cười nhẹ, rồi hỏi về việc của khách.', src: 'Martin và cộng sự 2003; Huang và cộng sự 2017' },
+    { id: 'q16', g: 'bs', c: 'hh', who: 'Bác sĩ', ctx: 'Bác sĩ đồng ý dùng thử, cầm hộp dao lên ngắm.', say: 'Dao em mà cùn thì em chịu trách nhiệm đấy nhé.', mood: 'Vui, đang thử mình',
       opts: [
-        { t: 'Dạ em nhận lời ạ (cười). Bác sĩ dùng thấy chỗ nào chưa ưng, bác sĩ báo em ngay, em có mặt ạ.', k: 'best', why: 'Đón câu đùa, cam kết điều mình làm được: có mặt và lắng nghe.' },
-        { t: 'Cười gượng, không nói gì.', k: 'ok', why: 'Bỏ lỡ một cơ hội tạo thiện cảm.' },
-        { t: 'Dao MANI không bao giờ cùn đâu bác sĩ.', k: 'bad', why: 'Hứa tuyệt đối là điều sale không được nói.' }
-      ], key: 'Đón câu đùa của khách, nhưng chỉ hứa điều mình làm được.', src: 'Ghi chép onboarding (những điều không nói)' },
+        { t: 'Dạ em chịu ạ (cười). Bác sĩ dùng có gì chưa ưng là gọi em luôn, em chạy sang ngay.', k: 'best', why: 'Đón câu đùa, chỉ hứa cái mình làm được: có mặt và nghe.' },
+        { t: 'Cười trừ, không nói gì.', k: 'ok', why: 'Phí mất một cơ hội làm thân.' },
+        { t: 'Dao bên em không bao giờ cùn đâu bác sĩ.', k: 'bad', why: 'Hứa chắc kiểu này là điều sale không được nói.' }
+      ], key: 'Đón câu đùa của khách, nhưng chỉ hứa điều mình làm được.', src: 'Ghi chép onboarding' },
 
-    { id: 'q17', g: 'npp', c: 'cx', who: 'Nhà phân phối', ctx: 'Gặp nhà phân phối đầu tháng.', say: 'Bán hàng hãng em lời ít quá.', mood: 'Bực, muốn được ghi nhận',
+    { id: 'q17', g: 'npp', c: 'cx', who: 'Anh bên nhà phân phối', ctx: 'Cà phê đầu tháng với anh phụ trách bên nhà phân phối.', say: 'Nói thật với em, bán hàng bên em lãi chả được bao nhiêu.', mood: 'Bực, muốn được nghe',
       opts: [
-        { t: 'Dạ, nghe như anh thấy công sức bỏ ra chưa tương xứng. Anh cho em biết mảng nào đang lời ít nhất ạ?', k: 'best', why: 'Gọi tên cảm xúc, rồi hỏi để biết vấn đề cụ thể.' },
-        { t: 'Dạ em ghi nhận, em báo lại sếp ạ.', k: 'ok', why: 'Đúng quy trình nhưng chưa hiểu anh ấy đang vướng ở đâu.' },
-        { t: 'Hãng khác còn lời ít hơn anh ạ.', k: 'bad', why: 'So sánh và gạt đi cảm xúc của người kia.' }
-      ], key: 'Khách than phiền: gọi tên cảm xúc trước, hỏi chi tiết sau.', src: 'Voss 2016' },
-    { id: 'q18', g: 'npp', c: 'ng', who: 'Nhà phân phối', ctx: 'Trước mặt sếp bạn, nhà phân phối nhận hết công một đơn hàng mà bạn theo từ đầu.', mood: 'Muốn được sếp đánh giá cao',
-      ask: 'Bạn nói gì?',
+        { t: 'Nghe như anh thấy bỏ công nhiều mà chưa bõ. Cụ thể chỗ nào lãi ít nhất anh nhỉ?', k: 'best', why: 'Nói ra cái anh ấy đang thấy, rồi hỏi cho ra vấn đề.' },
+        { t: 'Vâng, để em báo sếp anh ạ.', k: 'ok', why: 'Đúng quy trình, nhưng chưa biết anh ấy vướng ở đâu.' },
+        { t: 'Hãng khác còn lãi ít hơn anh ạ.', k: 'bad', why: 'So sánh và gạt đi cái anh ấy đang bực.' }
+      ], key: 'Đối tác than: nói ra cái họ đang thấy, rồi hỏi cụ thể.', src: 'Voss 2016' },
+    { id: 'q18', g: 'npp', c: 'ng', who: 'Anh bên nhà phân phối', ctx: 'Ăn trưa cùng sếp anh. Anh bên nhà phân phối kể đơn hàng vừa rồi như thể một mình anh ấy làm, dù anh theo bác sĩ từ đầu.', mood: 'Muốn ghi điểm với sếp',
+      ask: 'Anh nói gì?',
       opts: [
-        { t: 'Dạ đúng ạ, bên anh giao hàng rất nhanh. Phần làm việc với bác sĩ em xin báo cáo thêm với anh (sếp) sau ạ.', k: 'best', why: 'Ghi nhận phần của đối tác, không tranh công trước mặt, báo cáo riêng bằng bằng chứng.' },
-        { t: 'Im lặng, không báo cáo gì.', k: 'ok', why: 'Giữ hòa khí nhưng công sức của mình không được ghi nhận.' },
-        { t: 'Dạ không phải đâu ạ, em gặp bác sĩ từ đầu mà.', k: 'bad', why: 'Tranh công trước mặt sếp làm cả ba người khó xử.' }
-      ], key: 'Không tranh công trước mặt; báo cáo riêng, có bằng chứng.', src: 'Ghi chép onboarding (báo cáo bằng bằng chứng)' },
-    { id: 'q19', g: 'npp', c: 'ng', who: 'Nhà phân phối', ctx: 'Khoa mắt phàn nàn đã 3 ngày chưa nhận hàng. Bạn gọi nhà phân phối.', mood: 'Bạn đang sốt ruột',
-      ask: 'Bạn nói gì?',
+        { t: 'Vâng, bên anh giao hàng nhanh thật, khoa khen mãi. (Về văn phòng thì gửi sếp tóm tắt việc mình đã làm với bác sĩ.)', k: 'best', why: 'Ghi nhận phần của đối tác, không giành công trước mặt, báo cáo riêng có bằng chứng.' },
+        { t: 'Im lặng, về cũng không nói gì.', k: 'ok', why: 'Giữ hòa khí nhưng công sức của mình không ai biết.' },
+        { t: 'Không phải đâu anh, em đi gặp bác sĩ từ đầu mà.', k: 'bad', why: 'Giành công trước mặt sếp, cả ba người cùng khó xử.' }
+      ], key: 'Không giành công trước mặt; báo cáo riêng, có bằng chứng.', src: 'Ghi chép onboarding' },
+    { id: 'q19', g: 'npp', c: 'ng', who: 'Anh bên nhà phân phối', ctx: 'Khoa mắt gọi anh phàn nàn ba ngày chưa có hàng. Anh gọi cho nhà phân phối.', mood: 'Anh đang sốt ruột',
+      ask: 'Anh nói gì?',
       opts: [
-        { t: 'Anh ơi, khoa mắt bệnh viện X đang cần hàng gấp, chậm 3 ngày rồi. Mình cùng xem vướng ở đâu để em báo lại khoa trong hôm nay được không anh?', k: 'best', why: 'Nêu sự việc, cùng giải quyết, có mốc thời gian.' },
-        { t: 'Anh kiểm tra giúp em đơn bệnh viện X nhé.', k: 'ok', why: 'Đúng việc nhưng thiếu mức độ gấp và mốc thời gian.' },
-        { t: 'Anh làm ăn kiểu gì vậy?', k: 'bad', why: 'Trút giận lên đối tác, vấn đề vẫn chưa được giải quyết.' }
-      ], key: 'Có sự cố: sự việc, cùng giải quyết, mốc thời gian.', src: 'Goleman 1998 (tự điều chỉnh)' },
+        { t: 'Anh ơi, khoa mắt viện X đang cần hàng gấp, chậm ba ngày rồi. Anh xem giúp em vướng ở đâu, chiều nay em phải báo lại khoa.', k: 'best', why: 'Nói rõ chuyện gì, gấp cỡ nào, cần trước lúc nào.' },
+        { t: 'Anh check giúp em đơn viện X nhé.', k: 'ok', why: 'Đúng việc, nhưng không thấy gấp, anh ấy dễ để sau.' },
+        { t: 'Làm ăn kiểu gì thế anh?', k: 'bad', why: 'Trút giận thì hàng vẫn chưa đến, mà mất lòng thêm.' }
+      ], key: 'Có sự cố: chuyện gì, gấp cỡ nào, cần trước lúc nào.', src: 'Goleman 1998' },
 
-    { id: 'q20', g: 'kho', c: 'cx', who: 'Bác sĩ', ctx: 'Bạn lỡ buột miệng chê một hãng khác, rồi mới biết bác sĩ đang dùng hãng đó.', mood: 'Bác sĩ hơi khựng lại',
-      ask: 'Bạn nói gì ngay sau đó?',
+    { id: 'q20', g: 'kho', c: 'cx', who: 'Bác sĩ', ctx: 'Đang nói chuyện vui, anh lỡ miệng chê một hãng khác. Hóa ra bác sĩ đang dùng hãng đó.', mood: 'Bác sĩ hơi khựng',
+      ask: 'Anh nói gì ngay sau đó?',
       opts: [
-        { t: 'Dạ em xin lỗi, em nói vội quá, em không có căn cứ để nhận xét hãng đó. Bác sĩ đang dùng thấy điểm nào hài lòng nhất ạ?', k: 'best', why: 'Nhận lỗi ngay, rút lại lời chê, rồi hỏi để bác sĩ nói.' },
-        { t: 'Lảng sang chuyện khác như chưa có gì.', k: 'ok', why: 'Bác sĩ vẫn nhớ câu chê.' },
-        { t: 'Dạ nhưng nhiều bác sĩ khác cũng nói vậy ạ.', k: 'bad', why: 'Chống chế, còn lôi người khác vào.' }
-      ], key: 'Lỡ lời: nhận ngay, rút lại, hỏi để người kia nói.', src: 'Ghi chép onboarding (không chê đối thủ khi không có bằng chứng)' },
-    { id: 'q21', g: 'kho', c: 'ng', who: 'Bác sĩ', ctx: 'Bạn quên lịch hẹn. Bác sĩ gọi điện.', say: 'Em hẹn tôi 2 giờ cơ mà?', mood: 'Phật ý',
+        { t: 'Chết, em nói vội quá, em xin lỗi. Em cũng chưa dùng hãng đó nên không nên nói thế. Bác sĩ dùng thấy ưng nhất ở điểm nào ạ?', k: 'best', why: 'Nhận ngay, rút lời, rồi để bác sĩ nói.' },
+        { t: 'Lái sang chuyện khác như chưa có gì.', k: 'ok', why: 'Câu chê vẫn nằm đó, bác sĩ vẫn nhớ.' },
+        { t: 'Nhiều bác sĩ khác cũng bảo thế mà ạ.', k: 'bad', why: 'Cãi cố, lại còn lôi người khác vào.' }
+      ], key: 'Lỡ lời: nhận ngay, rút lại, để người kia nói.', src: 'Ghi chép onboarding' },
+    { id: 'q21', g: 'kho', c: 'ng', who: 'Bác sĩ', ctx: 'Anh quên mất lịch hẹn. 2 giờ 15, bác sĩ gọi.', say: 'Em hẹn tôi hai giờ cơ mà?', mood: 'Phật ý',
       opts: [
-        { t: 'Dạ em xin lỗi bác sĩ, em nhầm lịch, không có lý do gì bào chữa ạ. Bác sĩ cho em xin 2 khung giờ khác, em sẽ đến sớm 10 phút ạ.', k: 'best', why: 'Nhận lỗi rõ ràng, không bịa lý do, đưa giải pháp cụ thể.' },
-        { t: 'Dạ em xin lỗi ạ.', k: 'ok', why: 'Có xin lỗi nhưng chưa sửa được hậu quả.' },
-        { t: 'Dạ đường tắc quá bác sĩ ạ.', k: 'bad', why: 'Bịa lý do, lộ ra thì mất uy tín.' }
-      ], key: 'Xin lỗi tốt gồm: nhận lỗi, không bào chữa, đưa cách sửa.', src: 'Goleman 1998' },
-    { id: 'q22', g: 'kho', c: 'hh', who: 'Khách trong buổi tiệc', ctx: 'Trong bữa tiệc với khách, một người trêu ngoại hình của bạn trước bàn.', say: 'Dạo này em phát tướng quá nhỉ!', mood: 'Đùa, nhưng hơi quá',
+        { t: 'Em xin lỗi bác sĩ, em ghi nhầm lịch, lỗi của em hoàn toàn. Bác sĩ cho em xin hai khung giờ khác, em sẽ đến sớm mười phút ạ.', k: 'best', why: 'Nhận lỗi gọn, không bịa cớ, đưa cách sửa luôn.' },
+        { t: 'Dạ em xin lỗi bác sĩ ạ.', k: 'ok', why: 'Có xin lỗi nhưng chưa sửa được gì.' },
+        { t: 'Dạ đường tắc quá bác sĩ ạ.', k: 'bad', why: 'Bịa cớ, bác sĩ biết là mất uy tín luôn.' }
+      ], key: 'Xin lỗi cho đàng hoàng: nhận lỗi, không bịa cớ, đưa cách sửa.', src: 'Goleman 1998' },
+    { id: 'q22', g: 'kho', c: 'hh', who: 'Khách trong bữa liên hoan', ctx: 'Liên hoan với khách, một anh trêu trước cả bàn.', say: 'Dạo này em phát tướng ra đấy nhỉ!', mood: 'Đùa, nhưng hơi quá',
       opts: [
-        { t: 'Dạ em đang cố cải thiện, mà tiến độ chậm hơn chỉ tiêu ạ (cười). Mà anh dạo này chạy bộ đều không ạ?', k: 'best', why: 'Tự trào nhẹ để không khí không căng, rồi chuyển hướng câu chuyện.' },
-        { t: 'Im lặng, mặt hơi khó chịu.', k: 'ok', why: 'Thể hiện ranh giới, nhưng làm cả bàn ngượng.' },
-        { t: 'Trêu lại ngoại hình người kia.', k: 'bad', why: 'Hài hước công kích làm mọi chuyện căng thẳng, nhất là với khách.' }
-      ], key: 'Bị trêu quá đà: cười nhẹ, chuyển hướng. Nếu lặp lại, nói riêng sau.', src: 'Martin và cộng sự 2003' }
+        { t: 'Vâng, em đang giảm cân mà tiến độ chậm hơn chỉ tiêu doanh số anh ạ (cười). Mà anh dạo này còn đi đá bóng không?', k: 'best', why: 'Tự trêu một câu cho nhẹ không khí, rồi đổi chuyện.' },
+        { t: 'Im, mặt hơi sầm lại.', k: 'ok', why: 'Cho người ta biết là mình không thích, nhưng cả bàn ngượng.' },
+        { t: 'Trêu lại người kia về ngoại hình.', k: 'bad', why: 'Đùa kiểu "ăn miếng trả miếng" với khách là căng ngay.' }
+      ], key: 'Bị trêu quá: cười nhẹ, đổi chuyện. Lặp lại thì nói riêng sau.', src: 'Martin và cộng sự 2003' }
   ];
 
   /* ---------- B. Hội thoại nhập vai: 8 bài, mỗi bài 4 lượt ---------- */
   var DIALOG = [
-    { id: 'd1', g: 'bs', title: 'Bác sĩ vừa mổ xong', who: 'Bác sĩ trưởng khoa', ctx: 'Hành lang khoa mắt, 11 giờ trưa. Bác sĩ vừa mổ xong buổi sáng, tay cầm cốc nước.',
+    { id: 'd1', g: 'bs', title: 'Bác sĩ vừa mổ xong', who: 'Bác sĩ trưởng khoa', ctx: '11 giờ trưa, hành lang khoa mắt. Bác sĩ vừa xong buổi mổ sáng, tay cầm cốc nước, mắt đỏ.',
       turns: [
-        { say: 'Lại là em à. Tôi mệt lắm, có gì nói nhanh.', c: 'cx', opts: [
-          { t: 'Dạ sáng nay chắc bác sĩ mổ nhiều ca lắm ạ. Em xin đúng 1 phút thôi, không thì em hẹn chiều ạ.', k: 'best', why: 'Gọi tên tình huống, tôn trọng thời gian, cho bác sĩ quyền chọn.', re: 'Ừ, 6 ca. Thôi nói đi, 1 phút.' },
-          { t: 'Dạ em có sản phẩm mới muốn giới thiệu với bác sĩ ạ.', k: 'ok', why: 'Vào thẳng việc khi bác sĩ đang mệt.', re: 'Lại sản phẩm mới. Thôi để hôm khác.' },
-          { t: 'Bác sĩ mệt thì càng nên nghe em nói cho vui ạ.', k: 'bad', why: 'Đùa khi người kia đã nói rõ đang mệt.', re: '(Nhíu mày) Tôi không có thời gian đùa đâu.' } ] },
-        { say: 'Em cần gì?', c: 'ng', opts: [
-          { t: 'Dạ em chỉ muốn hỏi: ca mổ sáng nay có điều gì làm bác sĩ phải mất thêm thời gian không ạ?', k: 'best', why: 'Một câu hỏi ngắn, xoay quanh công việc của bác sĩ.', re: 'Có đấy, có ca đường rạch không kín phải khâu thêm.' },
-          { t: 'Dạ em kể qua 4 công nghệ của dao bên em ạ…', k: 'ok', why: 'Nói về mình khi chưa biết bác sĩ cần gì.', re: 'Mấy cái đó tôi nghe nhiều rồi.' },
-          { t: 'Dạ em cần bác sĩ dùng thử giúp em ạ.', k: 'bad', why: 'Nói về nhu cầu của mình, không phải của bác sĩ.', re: 'Em cần chứ tôi có cần đâu.' } ] },
-        { say: 'Mà mấy hôm nay trời nóng, phòng mổ điều hòa cũng yếu.', c: 'hn', opts: [
-          { t: 'Dạ nóng thế mà mổ liên tục chắc mệt lắm ạ. Mỗi buổi bác sĩ thường mổ khoảng bao nhiêu ca ạ?', k: 'best', why: 'Đồng cảm rồi hỏi nối tiếp, vừa tự nhiên vừa có thông tin.', re: 'Hôm nào đông thì 8, 10 ca.' },
-          { t: 'Dạ vâng ạ.', k: 'ok', why: 'Bỏ lỡ cơ hội để câu chuyện đi tiếp.', re: '(Im lặng, uống nước)' },
-          { t: 'Dạ phòng mổ bên viện kia còn nóng hơn ạ.', k: 'bad', why: 'So sánh với nơi khác, dễ thành kể chuyện người ngoài.', re: 'Thế à. (Không hứng thú)' } ] },
-        { say: 'Thôi, tôi phải đi khám tiếp.', c: 'ng', opts: [
-          { t: 'Dạ em cảm ơn bác sĩ. Tuần sau em xin 10 phút sau buổi mổ, em mang theo cách xử lý đường rạch để bác sĩ xem ạ.', k: 'best', why: 'Cảm ơn, hẹn lại có lý do cụ thể gắn với điều bác sĩ vừa nói.', re: 'Ừ, thứ ba nhé.' },
-          { t: 'Dạ vâng, em chào bác sĩ ạ.', k: 'ok', why: 'Lịch sự nhưng không có bước tiếp theo.', re: 'Ừ, chào em.' },
-          { t: 'Bác sĩ cho em xin thêm 5 phút nữa thôi ạ.', k: 'bad', why: 'Không tôn trọng lời hẹn 1 phút ban đầu.', re: 'Không được, tôi đã nói rồi.' } ] }
-      ], key: 'Với người đang mệt: một câu đồng cảm, một câu hỏi, một lời hẹn có lý do.' },
+        { say: 'Lại em à. Mệt lắm, có gì nói nhanh.', c: 'cx', opts: [
+          { t: 'Sáng nay chắc bác sĩ mổ nhiều lắm ạ. Em xin đúng một phút thôi, không thì em quay lại chiều ạ.', k: 'best', why: 'Thấy bác sĩ mệt, xin ít thời gian, để bác sĩ chọn.', re: 'Sáu ca. Thôi nói đi, một phút.' },
+          { t: 'Dạ em có sản phẩm mới muốn giới thiệu với bác sĩ ạ.', k: 'ok', why: 'Vào thẳng việc lúc bác sĩ đang mệt.', re: 'Lại sản phẩm mới. Hôm khác đi.' },
+          { t: 'Bác sĩ mệt thì nghe em nói chuyện cho vui ạ.', k: 'bad', why: 'Bác sĩ vừa bảo mệt mà vẫn đùa.', re: '(Nhíu mày) Tôi không có thời gian đâu.' } ] },
+        { say: 'Rồi, em cần gì?', c: 'ng', opts: [
+          { t: 'Em chỉ muốn hỏi: mấy ca sáng nay có chỗ nào làm bác sĩ mất thêm thời gian không ạ?', k: 'best', why: 'Một câu, hỏi về việc của bác sĩ.', re: 'Có, một ca đường rạch không kín, phải khâu thêm.' },
+          { t: 'Dạ em kể nhanh bốn công nghệ của dao bên em ạ…', k: 'ok', why: 'Nói về mình khi chưa biết bác sĩ cần gì.', re: 'Mấy cái đó tôi nghe rồi.' },
+          { t: 'Dạ em muốn bác sĩ dùng thử giúp em ạ.', k: 'bad', why: 'Nói cái mình cần, không phải cái bác sĩ cần.', re: 'Em cần chứ tôi có cần đâu.' } ] },
+        { say: 'Mà hôm nay nóng, điều hòa phòng mổ lại yếu.', c: 'hn', opts: [
+          { t: 'Nóng thế mà mổ liền tù tì chắc mệt thật. Hôm đông thì bác sĩ mổ tầm bao nhiêu ca ạ?', k: 'best', why: 'Thông cảm, rồi hỏi tiếp, vừa tự nhiên vừa có thêm thông tin.', re: 'Hôm đông thì tám, mười ca.' },
+          { t: 'Vâng ạ.', k: 'ok', why: 'Câu chuyện dừng luôn.', re: '(Im lặng, uống nước)' },
+          { t: 'Bên viện kia còn nóng hơn bác sĩ ạ.', k: 'bad', why: 'Lôi chuyện chỗ khác vào, bác sĩ chẳng quan tâm.', re: 'Thế à.' } ] },
+        { say: 'Thôi tôi phải đi khám tiếp.', c: 'ng', opts: [
+          { t: 'Vâng, em cảm ơn bác sĩ. Tuần sau em xin mười phút sau buổi mổ, em mang cách xử lý đường rạch cho bác sĩ xem nhé.', k: 'best', why: 'Cảm ơn, hẹn lại bằng đúng cái bác sĩ vừa kể.', re: 'Ừ, thứ ba đi.' },
+          { t: 'Vâng, em chào bác sĩ ạ.', k: 'ok', why: 'Lịch sự nhưng không có lần sau.', re: 'Ừ.' },
+          { t: 'Bác sĩ cho em thêm năm phút thôi ạ.', k: 'bad', why: 'Vừa hứa một phút xong.', re: 'Không được, tôi bảo rồi.' } ] }
+      ], key: 'Gặp người đang mệt: một câu thông cảm, một câu hỏi, một lời hẹn có lý do.' },
 
-    { id: 'd2', g: 'dd', title: 'Bị chặn ở cửa khoa', who: 'Điều dưỡng trưởng', ctx: 'Bạn đến khoa lần thứ hai trong tuần. Điều dưỡng trưởng đứng ở quầy.',
+    { id: 'd2', g: 'dd', title: 'Bị chặn ở cửa khoa', who: 'Chị điều dưỡng trưởng', ctx: 'Lần thứ hai trong tuần anh đến khoa. Chị điều dưỡng trưởng đứng ở quầy, đang ghi sổ.',
       turns: [
-        { say: 'Em lại đến à? Bác sĩ không tiếp trình dược đâu.', c: 'cx', opts: [
-          { t: 'Dạ em hiểu ạ, chắc khoa ngày nào cũng có nhiều người đến làm phiền. Em không vào đâu ạ, em xin hỏi chị một chút thôi.', k: 'best', why: 'Gọi tên điều chị khó chịu, cam kết không làm điều chị không muốn.', re: 'Ừ, hỏi gì?' },
-          { t: 'Dạ em không phải trình dược, em là sale vật tư ạ.', k: 'ok', why: 'Đúng sự thật nhưng nghe như cãi lại.', re: 'Thì cũng thế cả thôi.' },
-          { t: 'Chị cho em vào một chút thôi mà chị.', k: 'bad', why: 'Lờ đi lời từ chối.', re: 'Chị đã nói rồi đấy.' } ] },
+        { say: 'Lại em à? Bác sĩ không tiếp bên bán hàng đâu.', c: 'cx', opts: [
+          { t: 'Vâng, chắc ngày nào khoa cũng bị bọn em làm phiền chị nhỉ. Em không vào đâu, em hỏi chị một tí thôi.', k: 'best', why: 'Nói ra cái chị đang ngán, hứa không làm điều chị không muốn.', re: 'Ừ, hỏi gì?' },
+          { t: 'Em bên vật tư chứ không phải trình dược đâu chị.', k: 'ok', why: 'Đúng nhưng nghe như cãi.', re: 'Thì cũng thế cả.' },
+          { t: 'Chị cho em vào tí thôi mà.', k: 'bad', why: 'Chị vừa nói không.', re: 'Chị bảo rồi đấy.' } ] },
         { say: 'Hỏi gì?', c: 'hn', opts: [
-          { t: 'Dạ khoa mình dạo này mổ đông không chị? Em thấy hành lang kín người.', k: 'best', why: 'Hỏi về công việc của chị, dựa trên điều quan sát được.', re: 'Đông lắm, cuối năm mà.' },
-          { t: 'Dạ bao giờ bác sĩ rảnh ạ?', k: 'ok', why: 'Hỏi thẳng, chị dễ trả lời "không biết".', re: 'Chị không biết được.' },
-          { t: 'Dạ khoa mình đang dùng dao hãng nào ạ?', k: 'bad', why: 'Hỏi thông tin nhạy cảm khi chưa có thiện cảm.', re: 'Cái đó em hỏi phòng vật tư.' } ] },
-        { say: 'Đông lắm, các em điều dưỡng chạy không kịp.', c: 'cx', opts: [
-          { t: 'Dạ vậy chắc cả khoa vất vả lắm ạ. Có việc gì vặt em phụ được thì chị cứ bảo em nhé.', k: 'best', why: 'Đồng cảm và đề nghị giúp, không đòi gì lại.', re: '(Cười) Thôi, em cứ ngồi ghế kia đợi.' },
-          { t: 'Dạ vâng ạ.', k: 'ok', why: 'Bỏ lỡ cơ hội tạo thiện cảm.', re: '(Quay đi làm việc)' },
-          { t: 'Dạ vậy bác sĩ chắc càng cần dao tốt ạ.', k: 'bad', why: 'Lái ngay sang bán hàng khi chị đang kể chuyện vất vả.', re: '(Lắc đầu)' } ] },
-        { say: 'Thôi em cứ ngồi đó, có lúc nào bác sĩ ra chị báo.', c: 'ng', opts: [
-          { t: 'Dạ em cảm ơn chị nhiều ạ. Nếu hôm nay không tiện, chị cho em biết lần sau nên đến giờ nào ạ.', k: 'best', why: 'Cảm ơn và hỏi thêm thông tin cho lần sau.', re: 'Thứ năm buổi chiều thường vắng hơn.' },
-          { t: 'Dạ, em cảm ơn chị.', k: 'ok', why: 'Đúng, nhưng chưa có thông tin cho lần sau.', re: 'Ừ.' },
-          { t: 'Dạ chị báo bác sĩ luôn giúp em được không ạ?', k: 'bad', why: 'Đòi thêm ngay sau khi được giúp.', re: 'Chị đang bận mà em.' } ] }
-      ], key: 'Người giữ cửa: hiểu họ trước, hỏi về họ, đề nghị giúp, rồi mới xin thông tin.' },
+          { t: 'Dạo này khoa mình mổ đông không chị? Em thấy hành lang kín người.', k: 'best', why: 'Hỏi chuyện của chị, dựa vào cái mình thấy.', re: 'Đông lắm, cuối năm mà.' },
+          { t: 'Bao giờ bác sĩ rảnh hả chị?', k: 'ok', why: 'Hỏi thẳng quá, chị dễ đáp "không biết".', re: 'Chị không biết được.' },
+          { t: 'Khoa mình đang dùng dao hãng nào ạ?', k: 'bad', why: 'Chưa quen đã hỏi chuyện nhạy cảm.', re: 'Cái đấy em hỏi phòng vật tư.' } ] },
+        { say: 'Đông lắm, mấy đứa điều dưỡng chạy không kịp.', c: 'cx', opts: [
+          { t: 'Thế thì cả khoa vất vả thật. Có việc gì vặt em đỡ được thì chị cứ sai em nhé.', k: 'best', why: 'Thông cảm và đề nghị giúp, không đòi gì.', re: '(Cười) Thôi, em ra ghế kia ngồi đợi.' },
+          { t: 'Vâng ạ.', k: 'ok', why: 'Bỏ qua lúc có thể làm thân.', re: '(Quay lại ghi sổ)' },
+          { t: 'Thế bác sĩ càng cần dao tốt chị nhỉ.', k: 'bad', why: 'Chị đang kể khổ mà mình lái sang bán.', re: '(Lắc đầu)' } ] },
+        { say: 'Thôi em cứ ngồi đấy, lúc nào bác sĩ ra chị bảo.', c: 'ng', opts: [
+          { t: 'Em cảm ơn chị nhiều. Hôm nay không kịp thì chị bảo em lần sau nên đến giờ nào nhé.', k: 'best', why: 'Cảm ơn và xin luôn thông tin cho lần sau.', re: 'Chiều thứ năm thường vắng.' },
+          { t: 'Vâng, em cảm ơn chị.', k: 'ok', why: 'Đúng, nhưng lần sau vẫn đến mò.', re: 'Ừ.' },
+          { t: 'Chị báo bác sĩ luôn giúp em được không?', k: 'bad', why: 'Vừa được giúp đã đòi thêm.', re: 'Chị đang bận mà em.' } ] }
+      ], key: 'Người giữ cửa: hiểu họ, hỏi chuyện họ, đề nghị giúp, rồi mới xin thông tin.' },
 
-    { id: 'd3', g: 'vp', title: 'Bữa trưa văn phòng', who: 'Hai đồng nghiệp', ctx: 'Bữa trưa ở quán gần công ty, bạn mới vào được 2 tuần.',
+    { id: 'd3', g: 'vp', title: 'Bữa trưa văn phòng', who: 'Hai chị đồng nghiệp', ctx: 'Quán cơm gần công ty. Anh mới vào được hai tuần.',
       turns: [
         { say: 'Em mới vào, thấy công ty mình thế nào?', c: 'hh', opts: [
-          { t: 'Dạ vui ạ, mọi người dễ gần, có điều em vẫn chưa nhớ hết tên mọi người (cười). Anh chị vào công ty lâu chưa ạ?', k: 'best', why: 'Tích cực, tự trào nhẹ, hỏi lại để người kia nói.', re: 'Chị được 3 năm rồi.' },
-          { t: 'Dạ cũng được ạ.', k: 'ok', why: 'Trả lời cụt, khó mở câu chuyện.', re: '(Gật đầu)' },
-          { t: 'Dạ việc nhiều hơn em tưởng ạ.', k: 'bad', why: 'Than phiền ngay từ tuần thứ hai dễ để lại ấn tượng xấu.', re: 'Thế à…' } ] },
-        { say: 'Chị được 3 năm rồi. Mà sếp mình khó tính lắm đấy, em cẩn thận.', c: 'cx', opts: [
-          { t: 'Dạ, chị kể em nghe với, làm việc với anh ấy cần chú ý nhất điều gì ạ?', k: 'best', why: 'Biến lời cảnh báo thành câu hỏi học hỏi, không hùa theo chê.', re: 'Báo cáo phải có số liệu, không nói chung chung.' },
-          { t: 'Dạ vâng ạ.', k: 'ok', why: 'An toàn nhưng không học được gì.', re: '(Ăn tiếp)' },
-          { t: 'Đúng rồi chị, em cũng thấy anh ấy khó.', k: 'bad', why: 'Hùa theo chê sếp khi mới vào, dễ bị đồn.', re: '(Liếc người bên cạnh)' } ] },
-        { say: 'Mà em lương được bao nhiêu? Chị tò mò thôi.', c: 'hh', opts: [
-          { t: 'Haha, cái này em được dặn giữ như mật khẩu ngân hàng chị ạ. Mà hồi mới vào chị thấy khó nhất là gì ạ?', k: 'best', why: 'Từ chối bằng câu đùa về tình huống, rồi hỏi sang chuyện khác.', re: '(Cười) Ừ cũng phải. Khó nhất là nhớ mã sản phẩm.' },
-          { t: 'Dạ em xin phép không nói ạ.', k: 'ok', why: 'Đúng nhưng hơi cứng.', re: 'Ừ, thôi.' },
-          { t: 'Nói thật con số.', k: 'bad', why: 'Dễ gây so bì.', re: 'Ồ, hơn chị hồi đó đấy.' } ] },
-        { say: 'Khó nhất là nhớ mã sản phẩm, cả trăm mã.', c: 'td', opts: [
-          { t: 'Đúng là khó thật ạ. Chị có mẹo gì nhớ nhanh không, chỉ em với?', k: 'best', why: 'Đồng cảm và hỏi xin kinh nghiệm, người kia thấy được tôn trọng.', re: 'Có, nhớ theo ca mổ. Mai chị chỉ.' },
-          { t: 'Dạ em có app học rồi ạ.', k: 'ok', why: 'Cắt mạch chuyện, bỏ lỡ cơ hội kết thân.', re: 'À, thế thì tốt.' },
-          { t: 'Em nhớ hết rồi chị ạ.', k: 'bad', why: 'Khoe khoang, người kia mất hứng.', re: '(Im lặng)' } ] }
-      ], key: 'Mới vào công ty: tích cực, hỏi để học, đứng ngoài chuyện chê bai và chuyện lương.' },
+          { t: 'Vui chị ạ, mọi người dễ gần. Mỗi tội em vẫn chưa nhớ hết tên ai với ai (cười). Chị vào lâu chưa?', k: 'best', why: 'Tích cực, tự trêu nhẹ, hỏi lại cho chị nói.', re: 'Chị được ba năm rồi.' },
+          { t: 'Cũng được chị ạ.', k: 'ok', why: 'Cụt, khó nói tiếp.', re: '(Gật đầu)' },
+          { t: 'Việc nhiều hơn em tưởng chị ạ.', k: 'bad', why: 'Mới tuần thứ hai đã than.', re: 'Thế à…' } ] },
+        { say: 'Chị được ba năm. Mà sếp mình khó lắm đấy, em cẩn thận.', c: 'cx', opts: [
+          { t: 'Thế ạ? Chị mách em với, làm với anh ấy cần để ý nhất cái gì?', k: 'best', why: 'Biến lời cảnh báo thành câu hỏi học hỏi, không hùa chê.', re: 'Báo cáo phải có số, đừng nói chung chung.' },
+          { t: 'Vâng ạ.', k: 'ok', why: 'An toàn nhưng không học được gì.', re: '(Ăn tiếp)' },
+          { t: 'Đúng chị, em cũng thấy anh ấy khó.', k: 'bad', why: 'Mới vào đã hùa chê sếp, dễ bị đồn.', re: '(Liếc chị bên cạnh)' } ] },
+        { say: 'À mà lương em được bao nhiêu? Chị hỏi chơi thôi.', c: 'hh', opts: [
+          { t: 'Haha, cái này em được dặn giữ như mật khẩu ATM chị ạ. Mà hồi mới vào chị thấy cái gì khó nhất?', k: 'best', why: 'Từ chối bằng câu đùa, rồi đổi sang chuyện khác.', re: '(Cười) Ừ, phải. Khó nhất là nhớ mã hàng.' },
+          { t: 'Em xin phép không nói chị ạ.', k: 'ok', why: 'Đúng nhưng hơi cứng.', re: 'Ừ thôi.' },
+          { t: 'Nói luôn con số.', k: 'bad', why: 'Dễ thành so bì.', re: 'Ồ, hơn chị hồi đấy.' } ] },
+        { say: 'Khó nhất là nhớ mã hàng, cả trăm mã.', c: 'td', opts: [
+          { t: 'Công nhận khó. Chị có mẹo gì nhớ nhanh không, chỉ em với?', k: 'best', why: 'Đồng tình rồi xin kinh nghiệm, chị thấy được tôn trọng.', re: 'Có, nhớ theo ca mổ. Mai chị chỉ.' },
+          { t: 'Em có app học rồi chị ạ.', k: 'ok', why: 'Cắt mạch chuyện.', re: 'À, thế thì tốt.' },
+          { t: 'Em thuộc hết rồi chị ạ.', k: 'bad', why: 'Khoe, chị mất hứng.', re: '(Im)' } ] }
+      ], key: 'Mới vào công ty: vui vẻ, hỏi để học, đứng ngoài chuyện chê sếp và chuyện lương.' },
 
-    { id: 'd4', g: 'sep', title: 'Báo tin trượt thầu', who: 'Sếp trực tiếp', ctx: 'Sáng thứ hai, bạn vừa biết gói thầu ở một tỉnh đã có kết quả, MANI không trúng.',
+    { id: 'd4', g: 'sep', title: 'Báo tin trượt thầu', who: 'Sếp trực tiếp', ctx: 'Sáng thứ hai. Anh vừa biết gói thầu ở một tỉnh đã có kết quả, mình không trúng.',
       turns: [
         { say: 'Gói ở tỉnh đó có kết quả chưa em?', c: 'ng', opts: [
-          { t: 'Dạ có rồi anh, mình không trúng. Em đã xem lý do và có đề xuất, anh cho em 10 phút ạ.', k: 'best', why: 'Kết quả trước, báo đã có phân tích, xin thời gian.', re: 'Ừ, nói đi.' },
+          { t: 'Có rồi anh, mình trượt. Em xem lý do rồi, có đề xuất luôn, anh cho em mười phút nhé.', k: 'best', why: 'Kết quả trước, báo là đã có phân tích.', re: 'Ừ, nói đi.' },
           { t: 'Dạ, chuyện là thế này anh ạ…', k: 'ok', why: 'Vòng vo, sếp phải đoán.', re: 'Trúng hay trượt?' },
-          { t: 'Dạ em chưa xem ạ.', k: 'bad', why: 'Nói không đúng khi đã biết kết quả.', re: 'Chưa xem? Kết quả ra từ thứ sáu rồi.' } ] },
+          { t: 'Em chưa xem anh ạ.', k: 'bad', why: 'Nói dối khi đã biết.', re: 'Chưa xem? Có từ thứ sáu rồi mà.' } ] },
         { say: 'Sao lại trượt?', c: 'cx', opts: [
-          { t: 'Dạ theo biên bản, lý do chính là một tiêu chí kỹ thuật mình chưa đáp ứng. Em có ảnh biên bản đây ạ.', k: 'best', why: 'Có bằng chứng, không đổ lỗi.', re: 'Tiêu chí nào?' },
-          { t: 'Dạ chắc do giá ạ.', k: 'ok', why: 'Phỏng đoán, không có căn cứ.', re: 'Chắc hay chắc chắn?' },
-          { t: 'Dạ do nhà phân phối nộp hồ sơ chậm ạ.', k: 'bad', why: 'Đổ lỗi khi chưa kiểm chứng.', re: 'Em có bằng chứng không?' } ] },
-        { say: 'Vậy lần sau làm sao?', c: 'ng', opts: [
-          { t: 'Dạ em đề xuất 2 việc: gặp khoa sớm ở bước xây cấu hình, và báo nhà phân phối chuẩn bị giấy tờ trước 1 tháng ạ.', k: 'best', why: 'Cụ thể, có mốc, đúng vai trò của sale.', re: 'Được, làm kế hoạch gửi anh.' },
-          { t: 'Dạ em sẽ cố gắng hơn ạ.', k: 'ok', why: 'Thiện chí nhưng không có hành động cụ thể.', re: 'Cố gắng là làm gì?' },
-          { t: 'Dạ mình nhờ người quen trong hội đồng ạ.', k: 'bad', why: 'Gợi ý vận động sai quy định đấu thầu.', re: 'Không được. Mình làm đúng luật.' } ] },
+          { t: 'Biên bản ghi mình không đạt một tiêu chí kỹ thuật. Em chụp biên bản đây anh.', k: 'best', why: 'Có bằng chứng, không đổ cho ai.', re: 'Tiêu chí nào?' },
+          { t: 'Chắc do giá anh ạ.', k: 'ok', why: 'Đoán, chưa có căn cứ.', re: 'Chắc hay chắc chắn?' },
+          { t: 'Do bên nhà phân phối nộp chậm anh ạ.', k: 'bad', why: 'Đổ lỗi khi chưa kiểm.', re: 'Có bằng chứng không?' } ] },
+        { say: 'Thế lần sau làm sao?', c: 'ng', opts: [
+          { t: 'Em đề xuất hai việc: gặp khoa sớm từ lúc họ lên cấu hình, và nhắc nhà phân phối chuẩn bị giấy tờ trước một tháng.', k: 'best', why: 'Cụ thể, có mốc, đúng việc của sale.', re: 'Được, làm kế hoạch gửi anh.' },
+          { t: 'Em sẽ cố gắng hơn anh ạ.', k: 'ok', why: 'Có lòng nhưng không có việc cụ thể.', re: 'Cố gắng là làm gì?' },
+          { t: 'Hay mình nhờ người quen trong hội đồng anh ạ.', k: 'bad', why: 'Gợi ý làm sai quy định đấu thầu.', re: 'Không. Mình làm đúng luật.' } ] },
         { say: 'Được, làm kế hoạch gửi anh.', c: 'ng', opts: [
-          { t: 'Dạ em gửi anh trước 5 giờ chiều mai ạ.', k: 'best', why: 'Hẹn mốc rõ ràng.', re: 'Ok.' },
-          { t: 'Dạ vâng ạ.', k: 'ok', why: 'Không có mốc thời gian.', re: 'Khi nào?' },
-          { t: 'Dạ khi nào rảnh em gửi ạ.', k: 'bad', why: 'Thiếu cam kết.', re: '(Nhíu mày)' } ] }
-      ], key: 'Báo tin xấu: kết quả, bằng chứng, đề xuất, mốc thời gian.' },
+          { t: 'Vâng, trước năm giờ chiều mai em gửi anh.', k: 'best', why: 'Hẹn giờ rõ.', re: 'Ok.' },
+          { t: 'Vâng ạ.', k: 'ok', why: 'Không có hạn.', re: 'Khi nào?' },
+          { t: 'Lúc nào rảnh em gửi anh nhé.', k: 'bad', why: 'Không cam kết gì.', re: '(Nhíu mày)' } ] }
+      ], key: 'Báo tin xấu: kết quả, bằng chứng, đề xuất, hạn gửi.' },
 
-    { id: 'd5', g: 'doi', title: 'Làm quen ở hội nghị', who: 'Một bác sĩ trẻ', ctx: 'Giờ giải lao ở hội nghị, bạn đứng cạnh một bác sĩ trẻ ở bàn cà phê.',
+    { id: 'd5', g: 'doi', title: 'Làm quen ở hội nghị', who: 'Một bác sĩ trẻ', ctx: 'Giờ giải lao ở hội nghị. Anh đứng cạnh một bác sĩ trẻ ở bàn cà phê.',
       turns: [
         { say: '(Đang rót cà phê, không nói gì)', c: 'hn', opts: [
-          { t: 'Bác sĩ thấy bài báo cáo vừa rồi thế nào ạ? Em nghe phần biến chứng thấy hay mà chưa hiểu hết.', k: 'best', why: 'Mở lời bằng điểm chung, khiêm tốn, mời người kia chia sẻ.', re: 'À, phần đó khó thật. Tôi cũng đang gặp ca như thế.' },
-          { t: 'Cà phê ở đây ngon không ạ?', k: 'ok', why: 'Nhẹ nhàng nhưng ít mở ra chuyện tiếp.', re: 'Cũng được.' },
-          { t: 'Dạ em là sale vật tư, em xin giới thiệu…', k: 'bad', why: 'Vào bán ngay khi chưa có quan hệ.', re: '(Gật đầu, quay đi)' } ] },
-        { say: 'Tôi cũng đang gặp ca như thế ở viện mình.', c: 'hn', opts: [
-          { t: 'Thế ạ? Ca đó bác sĩ xử lý thế nào ạ?', k: 'best', why: 'Câu hỏi nối tiếp đúng điều người kia vừa nói.', re: 'Phải khâu thêm, mất gần 20 phút.' },
-          { t: 'Dạ vâng ạ.', k: 'ok', why: 'Câu chuyện dừng lại.', re: '(Uống cà phê)' },
-          { t: 'Bác sĩ dùng dao hãng nào ạ?', k: 'bad', why: 'Nhảy sang sản phẩm quá sớm.', re: 'Tôi không nhớ.' } ] },
-        { say: 'Phải khâu thêm, mất gần 20 phút. Mà em làm ở đâu?', c: 'ng', opts: [
-          { t: 'Dạ em làm sale vật tư nhãn khoa bên MANI ạ. Nghe bác sĩ kể em thấy mình còn phải học nhiều.', k: 'best', why: 'Giới thiệu ngắn, khiêm tốn, không bán ngay.', re: 'À, MANI. Tôi có nghe.' },
-          { t: 'Dạ em bên MANI, bên em có dao giúp đường rạch tự đóng tốt lắm ạ.', k: 'ok', why: 'Chuyển sang bán hơi nhanh.', re: 'Ừ, để xem.' },
-          { t: 'Dạ em làm tự do thôi ạ.', k: 'bad', why: 'Không đúng sự thật.', re: '(Nhìn lạ)' } ] },
+          { t: 'Bài vừa rồi anh thấy thế nào? Em nghe đoạn biến chứng thấy hay mà chưa hiểu hết.', k: 'best', why: 'Lấy bài vừa nghe làm cớ, khiêm tốn, mời người ta nói.', re: 'À, đoạn đấy khó thật. Viện tôi cũng đang gặp.' },
+          { t: 'Cà phê ở đây ngon không anh?', k: 'ok', why: 'Nhẹ nhàng nhưng ít chuyện để nói tiếp.', re: 'Cũng được.' },
+          { t: 'Em là sale vật tư, em xin giới thiệu…', k: 'bad', why: 'Chưa quen đã bán.', re: '(Gật đầu, quay đi)' } ] },
+        { say: 'Viện tôi cũng đang gặp ca như thế.', c: 'hn', opts: [
+          { t: 'Thế ạ? Ca đấy anh xử lý thế nào?', k: 'best', why: 'Hỏi tiếp đúng cái người ta vừa nói.', re: 'Phải khâu thêm, mất gần hai mươi phút.' },
+          { t: 'Vâng ạ.', k: 'ok', why: 'Chuyện dừng lại.', re: '(Uống cà phê)' },
+          { t: 'Anh dùng dao hãng nào ạ?', k: 'bad', why: 'Nhảy sang hàng quá sớm.', re: 'Không nhớ.' } ] },
+        { say: 'Khâu thêm, mất gần hai mươi phút. Mà em làm ở đâu?', c: 'ng', opts: [
+          { t: 'Em làm sale vật tư mắt bên MANI anh ạ. Nghe anh kể mới thấy em còn phải học nhiều.', k: 'best', why: 'Giới thiệu ngắn, khiêm tốn, không bán ngay.', re: 'À, MANI. Có nghe.' },
+          { t: 'Em bên MANI, dao bên em giúp đường rạch tự kín tốt lắm anh ạ.', k: 'ok', why: 'Hơi vội bán.', re: 'Ừ, để xem.' },
+          { t: 'Em làm tự do thôi anh.', k: 'bad', why: 'Nói không thật.', re: '(Nhìn hơi lạ)' } ] },
         { say: 'Thôi, sắp vào phiên rồi.', c: 'ng', opts: [
-          { t: 'Dạ em xin kết bạn Zalo với bác sĩ để gửi tài liệu về vấn đề bác sĩ vừa nói, được không ạ?', k: 'best', why: 'Xin liên lạc có lý do gắn với nhu cầu của người kia.', re: 'Được, quét mã đi.' },
-          { t: 'Dạ, chào bác sĩ ạ.', k: 'ok', why: 'Mất liên lạc.', re: 'Chào em.' },
-          { t: 'Bác sĩ cho em xin số điện thoại riêng ạ.', k: 'bad', why: 'Xin số riêng không có lý do, dễ bị ngại.', re: 'Thôi, để lúc khác.' } ] }
-      ], key: 'Làm quen: điểm chung, hỏi nối tiếp, giới thiệu ngắn, xin liên lạc có lý do.' },
+          { t: 'Anh cho em kết bạn Zalo nhé, em gửi anh tài liệu về đúng cái ca anh vừa kể.', k: 'best', why: 'Xin liên lạc có lý do gắn với chuyện người ta vừa nói.', re: 'Được, quét mã đi.' },
+          { t: 'Vâng, chào anh ạ.', k: 'ok', why: 'Mất liên lạc.', re: 'Chào em.' },
+          { t: 'Anh cho em xin số điện thoại riêng ạ.', k: 'bad', why: 'Xin số không có lý do, người ta ngại.', re: 'Để lúc khác.' } ] }
+      ], key: 'Làm quen: lấy cái đang có làm cớ, hỏi tiếp, giới thiệu ngắn, xin liên lạc có lý do.' },
 
-    { id: 'd6', g: 'npp', title: 'Nhà phân phối than phiền', who: 'Giám đốc nhà phân phối', ctx: 'Cuộc gặp định kỳ đầu quý ở văn phòng nhà phân phối.',
+    { id: 'd6', g: 'npp', title: 'Nhà phân phối than phiền', who: 'Anh giám đốc nhà phân phối', ctx: 'Gặp định kỳ đầu quý ở văn phòng nhà phân phối. Anh ấy rót trà, thở dài.',
       turns: [
-        { say: 'Nói thật, bán hàng hãng em lời ít quá, anh em chán rồi.', c: 'cx', opts: [
-          { t: 'Dạ, nghe như anh thấy công sức bỏ ra chưa tương xứng. Anh cho em biết cụ thể phần nào ạ?', k: 'best', why: 'Gọi tên cảm xúc, rồi hỏi cụ thể.', re: 'Đúng thế. Viện xa, đi lại nhiều mà số lượng ít.' },
-          { t: 'Dạ em ghi nhận, em báo sếp ạ.', k: 'ok', why: 'Đúng quy trình nhưng chưa hiểu vấn đề.', re: 'Báo mãi rồi.' },
-          { t: 'Dạ hãng khác còn lời ít hơn anh ạ.', k: 'bad', why: 'Gạt đi cảm xúc của người kia.', re: 'Em biết gì mà nói.' } ] },
-        { say: 'Viện xa, đi lại nhiều mà số lượng ít.', c: 'hn', opts: [
-          { t: 'Dạ, trong các viện xa thì viện nào anh thấy tốn công nhất mà số lượng ít nhất ạ?', k: 'best', why: 'Hỏi nối tiếp để tìm chỗ cụ thể cần giải quyết.', re: 'Mấy viện huyện, mỗi tháng vài hộp.' },
-          { t: 'Dạ vâng, đi xa vất vả thật ạ.', k: 'ok', why: 'Đồng cảm nhưng chưa đào sâu.', re: 'Ừ.' },
-          { t: 'Dạ thế anh bỏ mấy viện đó đi ạ.', k: 'bad', why: 'Đưa giải pháp vội, có thể trái chiến lược.', re: 'Bỏ thì doanh số đâu?' } ] },
-        { say: 'Mấy viện huyện, mỗi tháng vài hộp.', c: 'ng', opts: [
-          { t: 'Dạ em đề xuất mình gộp lịch: em đi cùng anh em một chuyến cho cả cụm, kết hợp giới thiệu thêm sản phẩm cho khoa. Anh thấy thế nào ạ?', k: 'best', why: 'Giải pháp trong phạm vi mình làm được, hỏi ý kiến người kia.', re: 'Thế cũng được, tháng sau đi.' },
-          { t: 'Dạ em báo sếp xem có cách hỗ trợ ạ.', k: 'ok', why: 'Đúng quy trình nhưng chưa có đề xuất cụ thể.', re: 'Ừ, báo đi.' },
-          { t: 'Dạ em sẽ xin thêm chiết khấu cho anh ạ.', k: 'bad', why: 'Hứa vượt quyền của mình; không làm được thì mất uy tín.', re: 'Em hứa đấy nhé.' } ] },
-        { say: 'Thế cũng được, tháng sau đi.', c: 'ng', opts: [
-          { t: 'Dạ, em gửi anh lịch và danh sách viện trước thứ sáu này ạ.', k: 'best', why: 'Chốt bằng việc cụ thể và mốc.', re: 'Ok em.' },
-          { t: 'Dạ vâng ạ.', k: 'ok', why: 'Thiếu mốc.', re: 'Nhớ đấy.' },
-          { t: 'Dạ khi nào rảnh em nhắn ạ.', k: 'bad', why: 'Thiếu cam kết.', re: '(Thở dài)' } ] }
-      ], key: 'Đối tác than phiền: gọi tên cảm xúc, hỏi đến chỗ cụ thể, đề xuất trong phạm vi mình, chốt mốc.' },
+        { say: 'Nói thật, bán hàng bên em lãi ít quá, anh em chán rồi.', c: 'cx', opts: [
+          { t: 'Nghe như anh thấy bỏ công nhiều mà chưa bõ. Chỗ nào anh thấy tốn công nhất ạ?', k: 'best', why: 'Nói ra cái anh ấy đang thấy, rồi hỏi cụ thể.', re: 'Đúng thế. Viện xa, đi lại nhiều mà lấy có tí.' },
+          { t: 'Vâng, em báo sếp anh ạ.', k: 'ok', why: 'Đúng quy trình, nhưng chưa hiểu vấn đề.', re: 'Báo mãi rồi.' },
+          { t: 'Hãng khác còn lãi ít hơn anh ạ.', k: 'bad', why: 'Gạt đi cái anh ấy đang bực.', re: 'Em thì biết gì.' } ] },
+        { say: 'Viện xa, đi lại nhiều mà lấy có tí.', c: 'hn', opts: [
+          { t: 'Trong mấy viện xa, viện nào anh thấy tốn công nhất mà lấy ít nhất?', k: 'best', why: 'Hỏi tiếp cho ra đúng chỗ cần xử lý.', re: 'Mấy viện huyện, tháng lấy vài hộp.' },
+          { t: 'Vâng, đi xa vất vả thật.', k: 'ok', why: 'Thông cảm nhưng chưa đào sâu.', re: 'Ừ.' },
+          { t: 'Thế anh bỏ mấy viện đó đi.', k: 'bad', why: 'Đưa giải pháp vội, có khi trái chiến lược.', re: 'Bỏ thì lấy đâu doanh số?' } ] },
+        { say: 'Mấy viện huyện, tháng lấy vài hộp.', c: 'ng', opts: [
+          { t: 'Hay thế này anh: em đi cùng anh em một chuyến cho cả cụm, tiện giới thiệu thêm hàng cho khoa luôn. Anh thấy được không?', k: 'best', why: 'Đề xuất trong phạm vi mình làm được, hỏi ý anh ấy.', re: 'Cũng được, tháng sau đi.' },
+          { t: 'Em báo sếp xem có hỗ trợ gì không anh.', k: 'ok', why: 'Đúng quy trình nhưng chưa có gì cụ thể.', re: 'Ừ, báo đi.' },
+          { t: 'Em sẽ xin thêm chiết khấu cho anh.', k: 'bad', why: 'Hứa vượt quyền; không làm được là mất uy tín.', re: 'Em hứa đấy nhé.' } ] },
+        { say: 'Cũng được, tháng sau đi.', c: 'ng', opts: [
+          { t: 'Vâng, thứ sáu này em gửi anh lịch với danh sách viện.', k: 'best', why: 'Chốt bằng việc cụ thể, có hạn.', re: 'Ok em.' },
+          { t: 'Vâng ạ.', k: 'ok', why: 'Không có hạn.', re: 'Nhớ đấy.' },
+          { t: 'Lúc nào rảnh em nhắn anh.', k: 'bad', why: 'Không cam kết.', re: '(Thở dài)' } ] }
+      ], key: 'Đối tác than: nói ra cái họ thấy, hỏi đến chỗ cụ thể, đề xuất trong phạm vi mình, chốt hạn.' },
 
-    { id: 'd7', g: 'bs', title: 'Bác sĩ kể chuyện vui', who: 'Bác sĩ quen', ctx: 'Gặp bác sĩ quen sau buổi giao ban, không khí thoải mái.',
+    { id: 'd7', g: 'bs', title: 'Bác sĩ kể chuyện vui', who: 'Bác sĩ quen', ctx: 'Sau giao ban sáng, bác sĩ đang thoải mái, gọi anh vào phòng.',
       turns: [
-        { say: 'Tuần trước tôi vừa đi chạy bán marathon đầu tiên đấy.', c: 'td', opts: [
-          { t: 'Ôi, chúc mừng bác sĩ! 21 cây số luôn ạ? Bác sĩ chạy hết bao lâu ạ?', k: 'best', why: 'Hào hứng thật và hỏi thêm.', re: 'Hơn 2 tiếng, mệt nhưng sướng.' },
-          { t: 'Dạ hay quá ạ.', k: 'ok', why: 'Tích cực nhưng thụ động.', re: 'Ừ.' },
-          { t: 'Chạy nhiều đau gối lắm bác sĩ ạ.', k: 'bad', why: 'Dội nước lạnh vào tin vui.', re: 'Ừ, biết rồi.' } ] },
-        { say: 'Hơn 2 tiếng, mệt nhưng sướng.', c: 'hn', opts: [
-          { t: 'Bác sĩ vừa mổ vừa tập thì xếp lịch thế nào ạ? Em cũng muốn tập mà toàn lười.', k: 'best', why: 'Hỏi nối tiếp, tự trào nhẹ.', re: '(Cười) Dậy 5 giờ sáng, không có cách nào khác.' },
-          { t: 'Dạ giỏi quá ạ.', k: 'ok', why: 'Khen chung chung.', re: 'Cũng bình thường.' },
-          { t: 'Dạ em chạy 10 cây rồi ạ.', k: 'bad', why: 'Kéo câu chuyện về mình.', re: 'Thế à.' } ] },
-        { say: 'Dậy 5 giờ sáng, không có cách nào khác.', c: 'hh', opts: [
-          { t: '5 giờ thì em mới đang ở giấc mơ thứ hai ạ (cười). Chắc phải học bác sĩ thôi.', k: 'best', why: 'Tự trào nhẹ, khen gián tiếp.', re: '(Cười) Tập dần là quen.' },
-          { t: 'Dạ vâng ạ.', k: 'ok', why: 'Bỏ lỡ cơ hội tạo không khí vui.', re: '(Gật đầu)' },
-          { t: 'Thế bác sĩ ngủ ít thế mổ có run tay không ạ?', k: 'bad', why: 'Câu đùa chạm vào chuyên môn, dễ bị coi là xúc phạm.', re: '(Không vui) Không.' } ] },
-        { say: 'Thôi, nói chuyện chính đi, em cần gì?', c: 'ng', opts: [
-          { t: 'Dạ lần trước bác sĩ nói muốn xem lại phần đường rạch. Em mang tài liệu đây, em xin 5 phút ạ.', k: 'best', why: 'Nối lại đúng điều bác sĩ đã nói lần trước, ngắn gọn.', re: 'Ừ, đưa tôi xem.' },
-          { t: 'Dạ em giới thiệu sản phẩm mới ạ.', k: 'ok', why: 'Không gắn với nhu cầu của bác sĩ.', re: 'Sản phẩm gì?' },
-          { t: 'Dạ không có gì ạ, em chỉ ghé chơi.', k: 'bad', why: 'Bỏ lỡ lúc bác sĩ chủ động mời nói chuyện chính.', re: 'Thế thôi nhé.' } ] }
-      ], key: 'Chuyện vui làm cầu nối: hào hứng, hỏi tiếp, đùa nhẹ về mình, rồi quay lại việc khi khách mời.' },
+        { say: 'Tuần trước tôi vừa chạy xong bán marathon đầu tiên đấy.', c: 'td', opts: [
+          { t: 'Ối, thật ạ? Hai mốt cây luôn! Bác sĩ chạy hết bao lâu?', k: 'best', why: 'Mừng thật, hỏi thêm cho bác sĩ kể.', re: 'Hơn hai tiếng. Mệt mà sướng.' },
+          { t: 'Hay quá bác sĩ ạ.', k: 'ok', why: 'Có khen nhưng nhạt.', re: 'Ừ.' },
+          { t: 'Chạy nhiều đau gối lắm bác sĩ ạ.', k: 'bad', why: 'Người ta đang khoe mà dội nước lạnh.', re: 'Ừ, biết rồi.' } ] },
+        { say: 'Hơn hai tiếng. Mệt mà sướng.', c: 'hn', opts: [
+          { t: 'Vừa mổ vừa tập thì bác sĩ xếp giờ kiểu gì ạ? Em cũng muốn tập mà lười quá.', k: 'best', why: 'Hỏi tiếp, tự trêu nhẹ.', re: '(Cười) Dậy năm giờ sáng, chả có cách nào khác.' },
+          { t: 'Bác sĩ giỏi quá ạ.', k: 'ok', why: 'Khen chung chung.', re: 'Bình thường thôi.' },
+          { t: 'Em chạy mười cây rồi ạ.', k: 'bad', why: 'Kéo chuyện về mình.', re: 'Thế à.' } ] },
+        { say: 'Dậy năm giờ sáng, chả có cách nào khác.', c: 'hh', opts: [
+          { t: 'Năm giờ thì em đang mơ giấc thứ hai ạ (cười). Chắc phải học bác sĩ thôi.', k: 'best', why: 'Tự trêu mình, khen khéo bác sĩ.', re: '(Cười) Tập dần là quen.' },
+          { t: 'Vâng ạ.', k: 'ok', why: 'Bỏ qua lúc có thể làm không khí vui.', re: '(Gật đầu)' },
+          { t: 'Ngủ ít thế mổ có run tay không bác sĩ?', k: 'bad', why: 'Đùa chạm vào tay nghề, dễ bị coi là xúc phạm.', re: '(Không vui) Không.' } ] },
+        { say: 'Thôi nói chuyện chính đi, em cần gì?', c: 'ng', opts: [
+          { t: 'Lần trước bác sĩ bảo muốn xem lại phần đường rạch. Em mang tài liệu đây, em xin năm phút ạ.', k: 'best', why: 'Nối đúng cái bác sĩ đã nói lần trước, ngắn.', re: 'Ừ, đưa tôi xem.' },
+          { t: 'Dạ em giới thiệu sản phẩm mới ạ.', k: 'ok', why: 'Không gắn với cái bác sĩ cần.', re: 'Sản phẩm gì?' },
+          { t: 'Không có gì đâu ạ, em ghé chơi thôi.', k: 'bad', why: 'Bác sĩ mời nói việc mà mình bỏ qua.', re: 'Thế thôi nhé.' } ] }
+      ], key: 'Chuyện vui là cầu nối: mừng cùng, hỏi tiếp, tự trêu nhẹ, khách mời thì vào việc.' },
 
-    { id: 'd8', g: 'kho', title: 'Lỡ lời chê hãng khác', who: 'Bác sĩ', ctx: 'Buổi gặp đang tốt, bạn buột miệng nói một hãng khác "dao hay cùn". Bác sĩ đang dùng hãng đó.',
+    { id: 'd8', g: 'kho', title: 'Lỡ lời chê hãng khác', who: 'Bác sĩ', ctx: 'Buổi gặp đang vui. Anh lỡ miệng: "Dao hãng kia hay cùn lắm." Bác sĩ đang dùng đúng hãng đó.',
       turns: [
-        { say: 'Tôi đang dùng hãng đó đấy, thấy có cùn đâu.', c: 'cx', opts: [
-          { t: 'Dạ em xin lỗi bác sĩ, em nói vội, em không có căn cứ để nhận xét. Bác sĩ dùng thấy điểm nào hài lòng nhất ạ?', k: 'best', why: 'Nhận lỗi ngay, rút lại, hỏi để bác sĩ nói.', re: 'Giá ổn, giao hàng đều.' },
-          { t: 'Dạ vâng ạ.', k: 'ok', why: 'Không sửa được lời chê.', re: '(Im lặng)' },
-          { t: 'Dạ nhiều bác sĩ khác nói vậy ạ.', k: 'bad', why: 'Chống chế, lôi người khác vào.', re: 'Bác sĩ nào?' } ] },
+        { say: 'Tôi đang dùng hãng đấy, thấy có cùn đâu.', c: 'cx', opts: [
+          { t: 'Chết, em nói vội quá, em xin lỗi bác sĩ. Em chưa dùng nên không nên nói thế. Bác sĩ dùng thấy ưng nhất ở điểm nào ạ?', k: 'best', why: 'Nhận ngay, rút lời, để bác sĩ nói.', re: 'Giá ổn, giao hàng đều.' },
+          { t: 'Vâng ạ.', k: 'ok', why: 'Câu chê vẫn nằm đó.', re: '(Im)' },
+          { t: 'Nhiều bác sĩ khác cũng bảo thế mà ạ.', k: 'bad', why: 'Cãi cố, lôi người khác vào.', re: 'Bác sĩ nào?' } ] },
         { say: 'Giá ổn, giao hàng đều.', c: 'hn', opts: [
-          { t: 'Dạ giá ổn và giao đều là hai điều quan trọng thật ạ. Ngoài ra có lúc nào bác sĩ thấy chưa ưng không ạ?', k: 'best', why: 'Ghi nhận điểm mạnh của đối thủ, rồi hỏi mở.', re: 'Thỉnh thoảng có lô hơi loá dưới kính.' },
-          { t: 'Dạ bên em cũng giao đều ạ.', k: 'ok', why: 'So sánh hơi sớm.', re: 'Ừ.' },
-          { t: 'Dạ giá rẻ thì chất lượng cũng…', k: 'bad', why: 'Lặp lại lỗi chê.', re: '(Nhíu mày)' } ] },
-        { say: 'Thỉnh thoảng có lô hơi loá dưới kính.', c: 'hn', opts: [
-          { t: 'Dạ loá thì bác sĩ thường gặp ở bước nào ạ?', k: 'best', why: 'Hỏi tiếp để hiểu rõ trước khi giới thiệu.', re: 'Lúc rạch đường chính, ánh đèn hắt vào.' },
-          { t: 'Dạ dao bên em chống loá ạ.', k: 'ok', why: 'Đúng hướng nhưng nói hơi sớm.', re: 'Thế à.' },
-          { t: 'Dạ thấy chưa, em nói đúng mà.', k: 'bad', why: 'Hả hê, bác sĩ mất mặt.', re: '(Không vui)' } ] },
-        { say: 'Lúc rạch đường chính, ánh đèn hắt vào.', c: 'ng', opts: [
-          { t: 'Dạ em xin gửi bác sĩ 2 dao để bác sĩ so sánh ở đúng bước đó, rồi em quay lại nghe bác sĩ nhận xét ạ.', k: 'best', why: 'Để bác sĩ tự kiểm chứng, không chê ai.', re: 'Được, để tôi thử.' },
-          { t: 'Dạ dao bên em tốt hơn hẳn ạ.', k: 'ok', why: 'Khẳng định khi chưa có bằng chứng.', re: 'Để xem đã.' },
-          { t: 'Dạ bác sĩ đổi hẳn sang bên em đi ạ.', k: 'bad', why: 'Ép quá sớm.', re: 'Từ từ đã.' } ] }
-      ], key: 'Lỡ lời: nhận ngay, ghi nhận điểm tốt của người khác, hỏi tiếp, để khách tự kiểm chứng.' }
+          { t: 'Giá ổn mà giao đều thì quý thật. Thế có lúc nào bác sĩ thấy chưa ưng không ạ?', k: 'best', why: 'Ghi nhận cái tốt của hãng kia, rồi hỏi mở.', re: 'Thỉnh thoảng có lô hơi lóa dưới kính.' },
+          { t: 'Bên em cũng giao đều ạ.', k: 'ok', why: 'So sánh hơi sớm.', re: 'Ừ.' },
+          { t: 'Rẻ thì chất lượng cũng…', k: 'bad', why: 'Lại chê lần nữa.', re: '(Nhíu mày)' } ] },
+        { say: 'Thỉnh thoảng có lô hơi lóa dưới kính.', c: 'hn', opts: [
+          { t: 'Lóa thì bác sĩ hay bị lúc nào ạ?', k: 'best', why: 'Hỏi cho rõ trước khi nói về hàng mình.', re: 'Lúc rạch đường chính, đèn hắt vào.' },
+          { t: 'Dao bên em chống lóa ạ.', k: 'ok', why: 'Đúng hướng nhưng nói hơi sớm.', re: 'Thế à.' },
+          { t: 'Đấy, em nói có sai đâu.', k: 'bad', why: 'Hả hê, bác sĩ mất mặt.', re: '(Không vui)' } ] },
+        { say: 'Lúc rạch đường chính, đèn hắt vào.', c: 'ng', opts: [
+          { t: 'Hay em gửi bác sĩ hai cái dùng thử đúng bước đó, rồi em quay lại nghe bác sĩ nhận xét nhé.', k: 'best', why: 'Để bác sĩ tự thử, không chê ai.', re: 'Được, để tôi thử.' },
+          { t: 'Dao bên em tốt hơn hẳn ạ.', k: 'ok', why: 'Khẳng định khi chưa có bằng chứng.', re: 'Để xem đã.' },
+          { t: 'Bác sĩ đổi hẳn sang bên em đi ạ.', k: 'bad', why: 'Ép quá sớm.', re: 'Từ từ đã.' } ] }
+      ], key: 'Lỡ lời: nhận ngay, ghi nhận cái tốt của người khác, hỏi tiếp, để khách tự thử.' }
   ];
 
   /* ---------- D. Kho câu ---------- */
   var BANK = [
-    { name: 'Mở lời', lines: ['Anh/chị cũng dự hội nghị ạ? Phần nào anh/chị thấy đáng nghe nhất?', 'Dạ hôm nay khoa mình đông quá, chắc mọi người vất vả lắm ạ.', 'Em thấy… (điều quan sát được), anh/chị có thấy vậy không ạ?'] },
-    { name: 'Hỏi nối tiếp', lines: ['Thế ạ? Rồi sao nữa ạ?', 'Lúc đó anh/chị xử lý thế nào ạ?', 'Điều gì làm anh/chị thấy khó nhất trong chuyện đó ạ?', 'Nếu được chọn lại, anh/chị sẽ làm khác chỗ nào ạ?'] },
-    { name: 'Gọi tên cảm xúc', lines: ['Nghe như anh/chị đang rất bận.', 'Có vẻ chuyện này làm anh/chị khá bực.', 'Chắc anh/chị đã nghe câu này nhiều lần rồi ạ.'] },
-    { name: 'Từ chối khéo', lines: ['Cái này em xin phép giữ riêng ạ, mà anh/chị đang cần góp ý gì không ạ?', 'Việc này vượt quá quyền của em, em xin báo lại và trả lời anh/chị trước … ạ.', 'Hôm nay em chưa nhận được ạ, em hẹn lại … được không ạ?'] },
-    { name: 'Xin lỗi', lines: ['Em xin lỗi, đó là lỗi của em, em không có lý do bào chữa.', 'Em đã… (sửa thế nào), và từ nay em sẽ… (phòng thế nào).'] },
-    { name: 'Khen cụ thể', lines: ['Nhờ chị xếp lịch gọn mà em gặp được bác sĩ đúng lúc.', 'Cách anh trình bày phần đó làm em hiểu ngay.', 'Em học được từ anh cách… (việc cụ thể).'] },
-    { name: 'Đùa an toàn', lines: ['Đầu em dạo này như ổ cứng đầy (khi quên tên, quên việc nhỏ).', 'Tiến độ chậm hơn chỉ tiêu ạ (tự trào về mình).', 'Cái này em được dặn giữ như mật khẩu ngân hàng (khi từ chối chuyện riêng).'] },
-    { name: 'Quay lại việc chính', lines: ['Dạ, nói đến đây em lại nhớ điều bác sĩ hỏi lần trước…', 'Em xin 5 phút cho đúng việc bác sĩ đang quan tâm ạ.', 'Để không mất thời gian của anh/chị, em vào việc chính luôn ạ.'] }
+    { name: 'Mở lời', lines: ['Anh cũng đi hội nghị à? Sáng nay anh nghe phiên nào?', 'Hôm nay khoa đông thế chị nhỉ.', 'Em thấy… (cái đang có trước mắt), anh có thấy thế không?'] },
+    { name: 'Hỏi tiếp', lines: ['Thế ạ? Rồi sao nữa?', 'Lúc đấy anh xử lý kiểu gì?', 'Cái gì khó nhất trong vụ đấy hả anh?', 'Nếu làm lại, anh sẽ làm khác chỗ nào?'] },
+    { name: 'Nói ra cái người kia đang thấy', lines: ['Nghe như anh đang bận lắm.', 'Chắc vụ này làm anh bực lắm nhỉ.', 'Chắc chị nghe câu này đến thuộc rồi.'] },
+    { name: 'Từ chối khéo', lines: ['Cái này em giữ riêng chị ạ, mà chị đang cần em góp ý gì không?', 'Cái này em không tự quyết được, em hỏi lại rồi báo anh trước… nhé.', 'Hôm nay em kẹt mất rồi, em hẹn anh… được không?'] },
+    { name: 'Xin lỗi', lines: ['Em xin lỗi, lỗi của em, em không bào chữa.', 'Em sửa thế này…, và từ giờ em sẽ…'] },
+    { name: 'Cảm ơn, khen cho thật', lines: ['Không có chị chắc hôm nay em đứng đây đến chiều.', 'Anh nói đoạn đấy em hiểu ngay luôn.', 'Em học được của anh cái… (việc cụ thể).'] },
+    { name: 'Đùa an toàn (đùa về mình)', lines: ['Dạo này đầu em đơ quá (khi quên tên, quên việc nhỏ).', 'Tiến độ chậm hơn chỉ tiêu ạ (tự trêu về mình).', 'Cái này em giữ như mật khẩu ATM (khi từ chối chuyện riêng).'] },
+    { name: 'Quay lại việc chính', lines: ['À nói đến đây em mới nhớ cái bác sĩ hỏi lần trước…', 'Em xin năm phút đúng cái bác sĩ đang quan tâm thôi ạ.', 'Để khỏi mất thời gian của anh, em vào việc luôn nhé.'] }
   ];
 
   /* ---------- Quy tắc và nguồn ---------- */
