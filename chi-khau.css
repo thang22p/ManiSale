@@ -1,0 +1,54 @@
+/* Bài Làm chủ chỉ khâu */
+.ck-hero { display: flex; gap: 14px; align-items: center; background: linear-gradient(135deg, #1E5E96, #2F78B7); color: #fff; border-radius: 18px; padding: 16px 18px; margin: 6px 0 14px; }
+.ck-hero b { font-size: 18px; } .ck-hero p { margin: 6px 0 0; font-size: 14px; opacity: .92; line-height: 1.45; }
+.ck-ring { flex: none; width: 64px; height: 64px; border-radius: 50%; border: 4px solid rgba(255,255,255,.55); display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+.ck-path { display: grid; gap: 8px; margin-bottom: 16px; }
+.ck-step { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border: 1px solid #E3E8EE; border-radius: 14px; color: inherit; text-decoration: none; }
+.ck-step.cur { border: 2px solid #2F78B7; box-shadow: 0 2px 10px rgba(47,120,183,.15); }
+.ck-step.done .ck-no { background: #2E9E5B; color: #fff; }
+.ck-no { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #EEF3F8; display: grid; place-items: center; font-weight: 800; color: #2F78B7; }
+.ck-st { flex: 1; display: grid; } .ck-st small { color: #667; font-size: 12px; }
+.ck-go, .ck-big i { color: #99A; font-size: 22px; font-style: normal; }
+.ck-big { display: flex; align-items: center; gap: 12px; padding: 14px; background: #fff; border: 1px solid #E3E8EE; border-radius: 14px; color: inherit; text-decoration: none; margin-bottom: 8px; }
+.ck-big > span:first-child { font-size: 26px; } .ck-big > span:nth-child(2) { flex: 1; display: grid; } .ck-big small { color: #667; font-size: 12.5px; }
+.ck-src { font-size: 12px; color: #778; margin: 10px 2px; }
+.ck-dots { display: flex; gap: 5px; margin: 4px 0 10px; } .ck-dots i { flex: 1; height: 5px; border-radius: 3px; background: #E3E8EE; } .ck-dots i.on { background: #2F78B7; }
+.ck-card { background: #fff; border: 1px solid #E3E8EE; border-radius: 18px; padding: 16px; min-height: 300px; }
+.ck-card h3 { margin: 0 0 10px; font-size: 19px; line-height: 1.3; } .ck-card h3 small { font-weight: 500; color: #667; font-size: 14px; }
+.ck-card p { line-height: 1.55; margin: 8px 0; }
+.ck-nav { display: flex; justify-content: space-between; gap: 10px; margin: 14px 0 20px; } .ck-nav .btn { flex: 1; }
+.ck-svg { width: 100%; height: auto; display: block; margin: 6px 0; } .ck-svg.sm { max-width: 170px; }
+.ck-img { width: 100%; max-height: 210px; object-fit: contain; background: #F5F7FA; border-radius: 12px; margin: 4px 0 8px; } .ck-img.tip { max-height: 150px; }
+.ck-cap { font-size: 12px; color: #778; }
+.ck-four { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ck-four span { background: #EEF3F8; border-radius: 12px; padding: 12px; font-size: 14px; }
+.ck-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; } .ck-facts span { background: #F3F5F8; border-radius: 10px; padding: 6px 10px; font-size: 13.5px; } .ck-facts i { display: block; font-style: normal; font-size: 11px; color: #778; }
+.ck-yes { color: #7B4FBF; }
+.ck-codes { font-size: 13.5px; color: #2F78B7; font-weight: 600; }
+.ck-memo { background: #FFF7DB; border: 1px solid #F2D27A; border-radius: 12px; padding: 12px 14px; line-height: 1.6; margin: 6px 0; }
+.ck-matgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; } .ck-matgrid div { border-left: 5px solid var(--mc); background: #F7F9FB; border-radius: 10px; padding: 8px 10px; font-size: 13px; display: grid; gap: 2px; } .ck-matgrid em { color: #7B4FBF; font-style: normal; font-weight: 700; font-size: 12px; }
+.ck-ladder div { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px dashed #E3E8EE; } .ck-ladder b { width: 44px; flex: none; }
+.ck-k { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 8px; background: #2F78B7; color: #fff; font-size: 16px; margin-right: 4px; }
+.ck-curves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ck-curves div { text-align: center; font-size: 12.5px; }
+.ck-dec { display: flex; gap: 6px; align-items: center; justify-content: center; margin: 12px 0 8px; flex-wrap: wrap; }
+.ck-part { border: 0; border-radius: 10px; padding: 10px 14px; font-size: 24px; font-weight: 800; color: #fff; cursor: pointer; font-family: inherit; }
+.ck-part.seen { outline: 3px solid rgba(0,0,0,.15); } .ck-dash { font-size: 24px; font-weight: 800; color: #556; }
+.c1 { --cc: #D2556B; } .c2 { --cc: #2F78B7; } .c3 { --cc: #2E9E5B; } .c4 { --cc: #C78A16; }
+.ck-part.c1, .ck-part.c2, .ck-part.c3, .ck-part.c4 { background: var(--cc); }
+.ck-dec-out { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .ck-dec-out span { border-left: 4px solid var(--cc); background: #F7F9FB; border-radius: 8px; padding: 6px 8px; font-size: 13.5px; opacity: .25; transition: opacity .2s; } .ck-dec-out span.show { opacity: 1; } .ck-dec-out i { display: block; font-style: normal; font-size: 11px; color: #778; }
+.ck-code .ck-dec-out span { opacity: 1; }
+.ck-rule { line-height: 2; } .ck-rule span { color: #fff; background: var(--cc); border-radius: 6px; padding: 2px 6px; font-weight: 700; font-size: 13px; }
+.ck-q { font-size: 18px; font-weight: 700; line-height: 1.4; margin: 10px 0; }
+.ck-why { background: #F3F7FB; border-radius: 12px; padding: 10px 12px; margin: 8px 0; line-height: 1.5; }
+.ck-trail { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; } .ck-trail span { border-radius: 999px; padding: 4px 10px; font-size: 13px; background: #E8F5EC; color: #1D6B3C; } .ck-trail span.no { background: #FDECEA; color: #A23A2C; } .ck-trail span.q { background: #EEF3F8; color: #2F78B7; font-weight: 800; }
+.ck-arrow { text-align: center; color: #667; font-size: 13px; }
+.ck-code { background: #fff; border: 2px solid #2F78B7; border-radius: 16px; padding: 14px; margin: 8px 0; }
+.ck-code-h { display: flex; align-items: baseline; gap: 10px; } .ck-code-h b { font-size: 30px; color: #2F78B7; } .ck-code-h span { font-weight: 600; }
+.ck-say { background: #FFF7DB; border-radius: 12px; padding: 10px 12px; margin: 10px 0; line-height: 1.5; }
+.ck-op { display: flex; gap: 12px; background: #fff; border: 1px solid #E3E8EE; border-radius: 14px; padding: 10px; margin-bottom: 8px; }
+.ck-op img { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; flex: none; } .ck-op > div { display: grid; gap: 4px; } .ck-op small { color: #667; font-size: 12.5px; }
+.ck-chips { display: flex; flex-wrap: wrap; gap: 6px; } .ck-chip { border: 1px solid #BFD3E6; background: #EEF5FB; border-radius: 10px; padding: 5px 9px; font-weight: 800; color: #1E5E96; cursor: pointer; font-family: inherit; font-size: 14px; } .ck-chip i { display: block; font-style: normal; font-weight: 500; font-size: 11px; color: #556; }
+.ck-sheet { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 60; display: flex; align-items: flex-end; justify-content: center; } .ck-sheet[hidden] { display: none; }
+.ck-sheet-in { background: #fff; width: 100%; max-width: 560px; border-radius: 18px 18px 0 0; padding: 14px 14px 26px; max-height: 85vh; overflow: auto; position: relative; }
+.ck-x { position: absolute; right: 10px; top: 8px; border: 0; background: #EEF1F4; border-radius: 50%; width: 32px; height: 32px; font-size: 15px; cursor: pointer; }
+.ck-feature { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin: 10px 0; border-radius: 16px; background: linear-gradient(135deg, #1E5E96, #2F78B7); color: #fff; text-decoration: none; }
+.ck-feature > span:first-child { font-size: 28px; } .ck-feature b { display: block; font-size: 16px; } .ck-feature small { opacity: .9; font-size: 12.5px; } .ck-feature em { margin-left: auto; font-style: normal; background: rgba(255,255,255,.2); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 13px; white-space: nowrap; }

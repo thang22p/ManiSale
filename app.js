@@ -639,6 +639,7 @@
         '<span class="cont-ic">' + icon('bolt', 22) + '</span><span class="cont-t"><small>Học tiếp · ' + (seen(current) ? 'Kiểm tra' : 'Lý thuyết') + '</small><b>' + esc(current.title) + '</b><em>' + esc(current.chapter.title) + '</em></span>' +
         '<span class="cont-go">Bắt đầu</span></a>';
     }
+    html += '<a class="ck-feature" href="#/chi-khau"><span>🪡</span><span><b>Làm chủ chỉ khâu</b><small>6 bước có hình, chơi chọn mã như thật</small></span><em>Học</em></a>';
     html += Install.installed() ? '' : '<div class="install-card"><img src="icons/icon-192.png" alt="" width="44" height="44"><div><b>Tải app về điện thoại</b>Mở nhanh từ màn hình chính, học cả khi không có mạng.</div><button class="btn small" data-install>Tải app</button></div>';
 
     var foc = focusIds();
@@ -2318,6 +2319,7 @@
       '<button class="rv-card" id="rv-weak"' + (weak.length ? '' : ' disabled') + ' style="--c:#D2556B">' + icon('retry', 30) +
       '<b>Ôn câu sai</b><span>' + (weak.length ? weak.length + ' thẻ cần ôn lại' : 'Chưa có câu sai nào') + '</span></button>' +
       '<button class="rv-card" id="rv-quick" style="--c:#2F78B7">' + icon('bolt', 30) + '<b>Luyện nhanh 10 câu</b><span>Trộn ngẫu nhiên mọi chủ đề</span></button>' +
+      '<a class="rv-card" href="#/chi-khau/choi" style="--c:#1E5E96">' + icon('target', 30) + '<b>Chọn mã chỉ</b><span>Bác sĩ cần khâu ở đâu, anh chọn đúng mã</span></a>' +
       '<a class="rv-card" href="#/so-do-mat" style="--c:#6A55CF">' + icon('eye', 30) + '<b>Sơ đồ nhãn cầu</b><span>Chạm từng cấu trúc để xem tên và chức năng</span></a>' +
       '</div><h2 class="sec">Thư viện flashcard</h2>';
     var groups = [];
@@ -2943,6 +2945,7 @@
     }
     if (path[0] === 'ho-so') return profile();
     if (path[0] === 'ban-hang' && window.BanHang) { setNav('ban-hang'); return window.BanHang.route(h.replace(/^ban-hang\/?/, '')); }
+    if (path[0] === 'chi-khau' && window.ChiKhau) { setNav('home'); return window.ChiKhau.route(h.replace(/^chi-khau\/?/, '')); }
     if (path[0] === 'giao-tiep' && window.GiaoTiep) { setNav('giao-tiep'); return window.GiaoTiep.route(h.replace(/^giao-tiep\/?/, '')); }
     if (path[0] === 'tim' && window.Tim) { setNav('tim'); return window.Tim.route(h); }
     if (path[0] === 'tra-cuu' && window.TraCuu) { setNav('tra-cuu'); return window.TraCuu.route(h.replace(/^tra-cuu\/?/, '')); }
