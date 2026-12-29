@@ -835,3 +835,4 @@ body.gated .q-btn { display: none !important; }
 .sim-faq summary::before { content: '+'; display: inline-block; width: 18px; color: var(--c, #2F78B7); font-weight: 800; }
 .sim-faq details[open] summary::before { content: '–'; }
 .sim-faq details p { margin: 0; padding: 0 12px 11px 30px; font-size: 14.5px; line-height: 1.55; color: #33424f; }
+.tabs a { white-space: nowrap; }
