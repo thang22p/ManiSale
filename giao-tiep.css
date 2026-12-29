@@ -88,3 +88,13 @@
 .gt-styles small, .gt-crit small { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
 .gt-note { margin-top: 12px; background: #FFF8E6; border: 2px dashed #F1C96B; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; }
 .gt-srcs { padding-left: 20px; font-size: 13px; color: #4A5A68; line-height: 1.5; }
+
+/* Câu chuyện dài */
+.gt-story { border-left-width: 5px; }
+.gt-cast { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.gt-cast span { background: #EEF3F8; border-radius: 999px; padding: 5px 10px; font-size: 13px; }
+.gt-chap { margin: 14px 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: #2F78B7; text-transform: uppercase; }
+.gt-past { opacity: .72; }
+.gt-who { display: block; font-size: 11px; font-weight: 700; opacity: .7; margin-bottom: 2px; }
+.gt-key ul { margin: 6px 0 0; padding-left: 18px; }
+.gt-note { font-size: 14px; color: #555; }
