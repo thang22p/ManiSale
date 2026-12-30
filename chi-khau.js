@@ -171,16 +171,18 @@
 
 
   /* Mặt cắt tự vẽ cho từng kiểu kim; cạnh cắt (class e) sáng lên khi chạm */
+  /* Mặt cắt theo ô "Kí hiệu" của catalogue: b = thân kim, b2 = mặt cắt đầu kim, e = cạnh cắt (từ mũi kim ra). Trên = mặt lõm, dưới = mặt lồi */
   var XS = {
-    Z: '<path d="M-44 -16 L44 -16 L32 16 L-32 16 Z" class="b"/><line class="e" x1="-44" y1="-16" x2="-32" y2="16"/><line class="e" x1="44" y1="-16" x2="32" y2="16"/>',
-    V: '<path d="M-44 -16 L44 -16 L32 16 L-32 16 Z" class="b"/><line class="e" x1="-44" y1="-16" x2="-32" y2="16"/><line class="e" x1="44" y1="-16" x2="32" y2="16"/><line class="e" x1="0" y1="16" x2="0" y2="2"/>',
-    T: '<circle r="24" class="b"/><circle r="4" class="dot"/>',
-    OV: '<rect x="-30" y="-20" width="60" height="40" rx="12" class="b"/><circle r="4" class="dot"/>',
-    X: '<path d="M-46 0 L-26 -18 L26 -18 L46 0 L26 18 L-26 18 Z" class="b"/><line class="e" x1="-46" y1="0" x2="-26" y2="0"/><line class="e" x1="46" y1="0" x2="26" y2="0"/>',
-    R: '<path d="M-36 -22 L36 -22 L0 28 Z" class="b"/><line class="e" x1="-36" y1="-22" x2="0" y2="0"/><line class="e" x1="36" y1="-22" x2="0" y2="0"/><line class="e" x1="0" y1="28" x2="0" y2="0"/>',
-    Y: '<circle r="24" class="b"/><line class="e" x1="0" y1="0" x2="0" y2="12"/><line class="e" x1="0" y1="0" x2="10" y2="-7"/><line class="e" x1="0" y1="0" x2="-10" y2="-7"/>',
-    P: '<rect x="-34" y="-16" width="68" height="32" rx="10" class="b"/><line class="e" x1="-34" y1="0" x2="34" y2="0"/>'
+    Z: '<rect x="-39" y="-18" width="78" height="41" rx="13" class="b"/><path d="M-46 -9 L-35 -18 L35 -18 L46 -9 L29 11.5 L-29 11.5 Z" class="b2"/><line class="e" x1="0" y1="0" x2="-46" y2="-9"/><line class="e" x1="0" y1="0" x2="46" y2="-9"/><line class="e" x1="0" y1="0" x2="0" y2="11.5"/>',
+    X: '<rect x="-40" y="-24" width="80" height="48" rx="18" class="b"/><path d="M-40 0 L-22 -10 L22 -10 L40 0 L22 10.5 L-22 10.5 Z" class="b2"/><line class="e" x1="-40" y1="0" x2="40" y2="0"/><line class="e" x1="0" y1="-10" x2="0" y2="10.5"/>',
+    R: '<path d="M-37 -17 L37 -17 L0 34 Z" class="b"/><line class="e" x1="0" y1="0" x2="-37" y2="-17"/><line class="e" x1="0" y1="0" x2="37" y2="-17"/><line class="e" x1="0" y1="0" x2="0" y2="34"/>',
+    V: '<rect x="-40" y="-24" width="80" height="48" rx="16" class="b"/><path d="M-34 -17 L34 -17 L0 24 Z" class="b2"/><line class="e" x1="0" y1="0" x2="-34" y2="-17"/><line class="e" x1="0" y1="0" x2="34" y2="-17"/><line class="e" x1="0" y1="0" x2="0" y2="24"/>',
+    P: '<rect x="-41" y="-25" width="82" height="50" rx="16" class="b"/><path d="M-41 0 L41 0 L28 25 L-28 25 Z" class="b2"/><line class="e" x1="-41" y1="0" x2="41" y2="0"/><line class="e" x1="0" y1="0" x2="0" y2="25"/>',
+    Y: '<rect x="-34" y="-27" width="68" height="54" rx="15" class="b"/><line class="e" x1="0" y1="3" x2="-10" y2="-9"/><line class="e" x1="0" y1="3" x2="10" y2="-9"/><line class="e" x1="0" y1="3" x2="0" y2="15"/>',
+    T: '<rect x="-34" y="-23" width="68" height="46" rx="18" class="b"/><circle r="4.5" class="dot"/>',
+    OV: '<rect x="-24" y="-29" width="48" height="58" rx="3" class="b"/><circle r="4.5" class="dot"/>'
   };
+
   function xsec(k) {
     var t = TIPS.filter(function (x) { return x.k === k; })[0] || {};
     return '<div class="ck-xs"><svg viewBox="-60 -36 120 72" class="ck-xsv" role="img" aria-label="Mặt cắt ' + esc(t.n || k) + '">' + (XS[k] || '') + '</svg>' +
@@ -634,8 +636,8 @@
       '<div class="kv-pick">' + KORDER.map(function (x) { var tt = TIPS.filter(function (y) { return y.k === x; })[0]; return '<a href="#/chi-khau/kim/' + x + '" class="' + (x === k ? 'on ' : '') + (tt.cut ? 'cut' : 'rnd') + '">' + x + '</a>'; }).join('') + '</div>' +
       '<div class="k3-card"><div class="k3-head"><b>🧊 Đầu kim ' + k + ' · 3D</b><small>Kéo để xoay</small></div><canvas id="k3" class="k3-cv" aria-label="Mô hình 3D đầu kim ' + esc(T.n) + '"></canvas>' +
       (T.cut ? '<button class="k3-cutbtn" id="k3-cut">🔴 Chạm để hiện cạnh cắt</button>' : '<button class="k3-cutbtn g" id="k3-cut">🔍 Chạm xem kim này có cạnh cắt không</button>') +
-      '<div class="k3-btns"><button data-v="front">👁 Nhìn thẳng mũi kim</button><button data-v="side">Nhìn ngang</button><button data-v="spin">⟳ Tự xoay</button></div>' +
-      '<p class="k3-note" id="k3-note">Kéo để xoay, tự đoán xem cạnh cắt nằm ở đâu rồi mới chạm nút. Bấm "Nhìn thẳng mũi kim" sẽ thấy đúng hình <b>Kí hiệu</b> trong catalogue.</p></div>' +
+      '<div class="k3-btns"><button data-v="front">👁 Thẳng mũi kim</button><button data-v="bevel">◇ Mặt vát</button><button data-v="side">◠ Nhìn ngang</button><button data-v="spin">⟳ Xoay</button></div>' +
+      '<p class="k3-note" id="k3-note">Kéo để xoay, tự đoán xem cạnh cắt nằm ở đâu rồi mới chạm nút.</p><ul class="k3-help"><li><b>Thẳng mũi kim</b>: nhìn dọc trục từ mũi vào, thấy đúng ô <b>Kí hiệu</b> của catalogue (mặt lõm ở trên, mặt lồi ở dưới).</li><li><b>Mặt vát</b>: các mặt phẳng nghiêng ở đoạn mũi kim; hai mặt vát gặp nhau tạo thành cạnh cắt.</li><li><b>Mặt lõm</b> là phía trong cung kim, <b>mặt lồi</b> là phía ngoài.</li></ul></div>' +
       '<h2 class="gt-h2">🎬 Video 2D: kim đi vào mô</h2>' +
       '<div class="kv-stage" id="kv-stage">' + frame(k, 0) + '</div>' +
       '<div class="kv-cap" id="kv-cap"></div>' +
@@ -687,7 +689,7 @@
         cb.classList.toggle('on', on);
         if (T.cut) {
           cb.textContent = on ? '🙈 Ẩn cạnh cắt' : '🔴 Chạm để hiện cạnh cắt';
-          note.innerHTML = on ? 'Đường <b class="r">đỏ</b> là cạnh cắt' + (k === 'Y' ? ', chỉ có ở ngay mũi kim' : k === 'P' ? ', chỉ ở đoạn đầu chích' : ', chạy dọc từ mũi kim ra') + '. Đây là chỗ kim rạch mô khi đi qua. Bấm "Nhìn thẳng mũi kim" để so với hình <b>Kí hiệu</b>.' : 'Kéo để xoay, tự đoán xem cạnh cắt nằm ở đâu rồi mới chạm nút.';
+          note.innerHTML = on ? 'Đường <b class="r">đỏ</b> là cạnh cắt' + (k === 'Y' ? ', ba cạnh rất ngắn chỉ ở ngay mũi kim' : ', chạy từ mũi kim dọc theo đoạn mũi') + '. Đây là chỗ kim rạch mô khi đi qua. Bấm "Thẳng mũi kim" để so với ô <b>Kí hiệu</b>.' : 'Kéo để xoay, tự đoán xem cạnh cắt nằm ở đâu rồi mới chạm nút.';
         } else {
           cb.textContent = on ? '✅ Không có cạnh cắt' : '🔍 Chạm xem kim này có cạnh cắt không';
           note.innerHTML = on ? 'Kim này <b class="g">không có cạnh cắt</b>: chỉ có mũi nhọn, đẩy mô sang hai bên rồi mô tự khép lại.' : 'Kéo để xoay, tự đoán xem kim này có cạnh cắt không rồi mới chạm nút.';

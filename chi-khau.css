@@ -192,3 +192,6 @@
 .k3-cutbtn { display: block; width: 100%; margin: 4px 0 8px; padding: 11px 12px; border-radius: 12px; border: 2px solid #F2B8C0; background: #FFF4F5; color: #B42338; font-weight: 800; font-size: 14.5px; }
 .k3-cutbtn.g { border-color: #BFE3CD; background: #F2FBF5; color: #1F7A45; }
 .k3-cutbtn.on { background: #B42338; color: #fff; border-color: #B42338; } .k3-cutbtn.g.on { background: #2E9E5B; color: #fff; border-color: #2E9E5B; }
+.k3-help { margin: 6px 0 0; padding-left: 18px; font-size: 12.8px; line-height: 1.45; color: #445; } .k3-help li { margin: 2px 0; }
+.b2 { fill: none; stroke: #5F6B78; stroke-width: 1.8; stroke-linejoin: round; }
+.ck-xsv .b2 { stroke: #1E5E96; stroke-width: 2; }
