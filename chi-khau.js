@@ -144,6 +144,9 @@
       { q: 'Khâu da mi dày, dai, chọn kiểu kim nào?', a: ['Kim có cạnh cắt như R hoặc Y', 'Kim tròn T', 'Kim tròn thân chữ nhật OV'], why: 'Mô dai cần kim có cạnh cắt.' },
       { q: 'Chữ X trong mã kim nghĩa là?', a: ['Kim lục giác', 'Kim thẳng', 'Kim 1/4 vòng'], why: 'X là kim lục giác, dùng cho củng mạc, cơ vận nhãn.' },
       { q: 'Vết kim trên mô chỉ là một chấm tròn. Đó là kim gì?', a: ['Kim tròn (không cạnh cắt)', 'Kim tam giác ngược', 'Kim hình thang'], why: 'Kim tròn chỉ tách mô nên để lại một chấm, rút kim ra lỗ tự khép.' },
+      { q: 'Trong ô "Vết rách trên mô", vòng nét đứt nghĩa là gì?', a: ['Chỗ thân kim đi qua làm mô giãn ra, không bị đứt', 'Chỗ mô bị cắt đứt', 'Chỗ buộc nút chỉ'], why: 'Thân kim to hơn mũi nên đẩy mô giãn ra; kim đi qua thì mô co lại. Nét đứt không phải vết cắt.' },
+      { q: 'Trong ô "Vết rách trên mô", nét liền nghĩa là gì?', a: ['Chỗ cạnh cắt rạch đứt mô', 'Chỗ mô chỉ bị giãn', 'Đường đi của sợi chỉ'], why: 'Nét liền là vết cắt thật, còn lại sau khi kim đi qua.' },
+      { q: 'Vì sao vết kim tròn T chỉ là một chấm?', a: ['Không có cạnh cắt, chỉ mũi kim chọc rồi mô co lại', 'Vì kim rất nhỏ', 'Vì kim đi nông'], why: 'Kim tròn chỉ tách mô; thân kim đi qua làm mô giãn rồi co lại, chỉ còn chấm.' },
       { q: 'Trên hình mặt cắt, các góc nhọn có ý nghĩa gì?', a: ['Là cạnh cắt của kim', 'Là chỗ nối chỉ', 'Là độ cong của kim'], why: 'Góc nhọn trên lát cắt là cạnh cắt, chỗ kim cắt mô khi đi qua.' }
     ] },
     { t: 'Kim cong bao nhiêu?', ic: '🪝', cards: function () { return [
@@ -175,7 +178,7 @@
     OV: '<rect x="-30" y="-20" width="60" height="40" rx="12" class="b"/><circle r="4" class="dot"/>',
     X: '<path d="M-46 0 L-26 -18 L26 -18 L46 0 L26 18 L-26 18 Z" class="b"/><line class="e" x1="-46" y1="0" x2="-26" y2="0"/><line class="e" x1="46" y1="0" x2="26" y2="0"/>',
     R: '<path d="M-36 -22 L36 -22 L0 28 Z" class="b"/><line class="e" x1="-36" y1="-22" x2="0" y2="0"/><line class="e" x1="36" y1="-22" x2="0" y2="0"/><line class="e" x1="0" y1="28" x2="0" y2="0"/>',
-    Y: '<circle r="24" class="b"/><line class="e" x1="0" y1="0" x2="0" y2="-12"/><line class="e" x1="0" y1="0" x2="10" y2="7"/><line class="e" x1="0" y1="0" x2="-10" y2="7"/>',
+    Y: '<circle r="24" class="b"/><line class="e" x1="0" y1="0" x2="0" y2="12"/><line class="e" x1="0" y1="0" x2="10" y2="-7"/><line class="e" x1="0" y1="0" x2="-10" y2="-7"/>',
     P: '<rect x="-34" y="-16" width="68" height="32" rx="10" class="b"/><line class="e" x1="-34" y1="0" x2="34" y2="0"/>'
   };
   function xsec(k) {
@@ -216,12 +219,12 @@
     var cards = [
       '<h3>Đọc hình mũi kim thế nào?</h3>' + sliceSVG() + '<p>Tưởng tượng <b>thái ngang thân kim như thái dưa chuột</b>. Lát cắt có hình gì thì đó là "mặt cắt" của kim.</p><p>Các <b>góc nhọn</b> trên lát cắt là <b>cạnh cắt</b>: chỗ kim cắt mô khi đi qua.</p>',
       '<h3>Hai nhóm lớn: tách mô hay cắt mô</h3>' + animSVG() + '<div class="ck-two"><div class="g"><b>Không cạnh cắt</b><span>T, OV</span><small>Như cái dùi: đẩy mô sang hai bên, rút kim ra thì lỗ tự khép. Dùng cho mô mềm, cần kín nước.</small></div><div class="r"><b>Có cạnh cắt</b><span>Z, V, X, R, Y, P</span><small>Như lưỡi dao nhỏ: rạch một đường để đi qua. Dùng cho mô dai.</small></div></div>',
-      '<h3>Cách đọc ảnh catalogue</h3><img class="ck-img" src="img/chi/sym-Z.webp" alt="Ký hiệu và vết rách trên mô của kim hình thang"><p><b>Ô trên "Kí hiệu":</b> mặt cắt thân kim. Các nét bên trong là cạnh cắt.</p><p><b>Ô dưới "Vết rách trên mô":</b> hình vết kim để lại. Vòng tròn đứt nét là mô xung quanh.</p>'
+      '<h3>Cách đọc ảnh catalogue</h3><img class="ck-img" src="img/chi/sym-Z.webp" alt="Ký hiệu và vết rách trên mô của kim hình thang"><p><b>Ô trên "Kí hiệu":</b> mặt cắt thân kim. Các nét bên trong là cạnh cắt.</p><p><b>Ô dưới "Vết rách trên mô":</b> nhìn từ trên xuống chỗ kim đâm. <b>Nét đứt</b> là chỗ thân kim đi qua làm mô giãn ra (không đứt); <b>nét liền</b> là chỗ bị cắt đứt; <b>chấm</b> là chỗ mũi kim chọc.</p><a class="ck-big kv-entry" href="#/chi-khau/kim/Z"><span>🎬</span><span><b>Xem video 2D: kim đi vào mô thế nào</b><small>7 bước, từng kiểu kim, khoảng 20 giây mỗi kim</small></span><i>›</i></a>'
     ];
     TIPS.forEach(function (t) {
       cards.push('<h3><span class="ck-k">' + t.k + '</span> ' + esc(t.n) + ' <small>· giống ' + esc(t.like.toLowerCase()) + '</small></h3>' +
         '<div class="ck-tippair"><figure><img src="img/chi/tip-' + t.k + '.webp" alt="" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Ảnh đầu kim</figcaption></figure><figure><img src="img/chi/sym-' + t.k + '.webp" alt="" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Mặt cắt và vết trên mô</figcaption></figure></div>' +
-        xsec(t.k) + '<div class="ck-facts"><span><i>Cạnh cắt</i>' + (t.cut ? '<b style="color:#C25">Có</b>' : '<b style="color:#2E9E5B">Không</b>') + '</span><span><i>Vết trên mô</i>' + esc(t.wound) + '</span></div>' +
+        xsec(t.k) + '<a class="ck-3dlink" href="#/chi-khau/kim/' + t.k + '">🧊 Xem đầu kim 3D và video vào mô ›</a><div class="ck-facts"><span><i>Cạnh cắt</i>' + (t.cut ? '<b style="color:#C25">Có</b>' : '<b style="color:#2E9E5B">Không</b>') + '</span><span><i>Vết trên mô</i>' + esc(t.wound) + '</span></div>' +
         '<p><b>Đi qua mô:</b> ' + esc(t.how) + '.</p><p><b>Dùng cho:</b> ' + esc(t.use) + '.</p>' + (t.note ? '<p class="ck-codes">' + esc(t.note) + '</p>' : ''));
     });
     cards.push('<h3>Bảng so sánh 8 kiểu kim</h3><div class="ck-tiptable">' + TIPS.map(function (t, i) {
@@ -254,6 +257,7 @@
       }).join('') + '</div>' +
       '<h2 class="gt-h2">Luyện và tra</h2>' +
       '<a class="ck-big fc-entry" href="#/chi-khau/the"><span>🃏</span><span><b>Thẻ ghi nhớ</b><small>Lật thẻ, nhớ rồi thì lâu mới hỏi lại. Đã thuộc ' + fcCards().filter(function (c) { return (st.fc[c.id] || 0) >= 3; }).length + '/' + fcCards().length + ' thẻ</small></span><i>›</i></a>' +
+      '<a class="ck-big" href="#/chi-khau/kim/Z"><span>🎬</span><span><b>Video 2D: kim đi vào mô thế nào</b><small>Vì sao catalogue vẽ nét đứt, nét liền, chấm</small></span><i>›</i></a>' +
       '<a class="ck-big" href="#/chi-khau/choi"><span>🎯</span><span><b>Chọn mã như thật</b><small>Bác sĩ cần khâu ở đâu → anh trả lời 5 câu → ra mã. ' + (st.play != null ? 'Điểm cao nhất ' + st.play + '%' : '9 ca mổ') + '</small></span><i>›</i></a>' +
       '<a class="ck-big" href="#/chi-khau/kiem-tra"><span>📝</span><span><b>Kiểm tra cuối</b><small>12 câu trộn từ 6 bước. ' + (st.quiz != null ? 'Điểm cao nhất ' + st.quiz + '%' : 'Đạt 80% là làm chủ') + '</small></span><i>›</i></a>' +
       '<a class="ck-big" href="#/chi-khau/bang"><span>🗺️</span><span><b>Bản đồ ca mổ → mã chỉ</b><small>Chạm mã để xem đủ thông số</small></span><i>›</i></a>' +
@@ -520,12 +524,186 @@
     sh.addEventListener('click', function (e) { if (e.target === sh) sh.hidden = true; });
   }
 
+  /* ---------- Video 2D: kim đi vào mô và để lại vết thế nào ---------- */
+  /* Vết trên mô vẽ theo ô "Vết rách trên mô" của catalogue: d = vòng đứt nét (rx, ry), c = nét liền (vết cắt), t = vạch nhỏ ở đầu nét */
+  var MK = {
+    Z: { rx: 1, ry: 0.85, c: [[-1.25, -0.12, 0, 0.12], [1.25, -0.12, 0, 0.12], [0, 0.12, 0, 0.36]] },
+    X: { rx: 1, ry: 1, c: [[-1, 0, 1, 0], [0, -0.14, 0, 0.14]], t: [[-1, 0], [1, 0]] },
+    R: { rx: 1, ry: 0.95, c: [[0, 0.05, -1.2, -0.62], [0, 0.05, 1.2, -0.62], [0, 0.05, 0, 1.15]] },
+    V: { rx: 1.05, ry: 0.8, c: [[0, 0.1, -0.95, -0.45], [0, 0.1, 0.95, -0.45], [0, 0.1, 0, 0.85]] },
+    P: { rx: 1.1, ry: 0.7, c: [[-1.05, 0.1, 1.05, 0.1], [0, 0.1, 0, 0.28]], t: [[-1.05, 0.1], [1.05, 0.1]] },
+    Y: { rx: 0.9, ry: 0.9, c: [[0, 0.05, -0.22, -0.17], [0, 0.05, 0.22, -0.17], [0, 0.05, 0, 0.32]] },
+    T: { rx: 1, ry: 1, c: [] },
+    OV: { rx: 0.95, ry: 1, c: [] }
+  };
+  var KORDER = ['Z', 'X', 'R', 'V', 'P', 'Y', 'OV', 'T'];
+  var PH = [
+    [0, 3, 'Đây là đầu kim'], [3, 5.5, 'Kim tiến tới mặt mô'], [5.5, 8, 'Mũi kim chọc thủng'], [8, 11, 'Cạnh cắt rạch mô'],
+    [11, 14.5, 'Thân kim đẩy mô giãn ra'], [14.5, 18, 'Kim đi qua, mô co lại'], [18, 23, 'Vết còn lại = hình catalogue']
+  ];
+  var DUR = 23;
+  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ease(x) { x = clamp(x); return x * x * (3 - 2 * x); }
+  function seg(t, a, b) { return ease((t - a) / (b - a)); }
+  function phaseOf(t) { for (var i = PH.length - 1; i >= 0; i--) if (t >= PH[i][0]) return i; return 0; }
+  function capOf(T, i) {
+    var cut = T.cut, w = T.k === 'Y' ? 'ba cạnh cắt rất nhỏ ở mũi' : 'cạnh cắt';
+    return [
+      '<b>' + T.k + ' · ' + esc(T.n) + '</b>, giống ' + esc(T.like.toLowerCase()) + '. Đây là mặt cắt thân kim, như thái ngang một lát.' + (cut ? ' Nét <b class="r">đỏ</b> là ' + w + '.' : ' Kim này <b class="g">không có cạnh cắt</b>, chỉ có mũi nhọn.'),
+      'Hình trên: nhìn ngang, kim cong tiến tới da. Hình dưới: nhìn thẳng từ trên xuống, đúng chỗ kim sắp đâm vào.',
+      'Mũi kim nhọn chọc một <b>chấm</b> nhỏ trên mặt mô. Kim nào cũng có bước này.',
+      cut ? (T.k === 'Y' ? 'Ba cạnh cắt nhỏ ở mũi rạch <b>ba đường rất ngắn</b> chụm vào một điểm. Đây là <b>nét liền</b>: mô bị cắt đứt thật.' : 'Kim đi sâu hơn, ' + w + ' <b>rạch đứt</b> mô theo các đường đỏ. Đây là <b>nét liền</b> trong hình catalogue.') : 'Kim tròn <b class="g">không rạch</b> gì cả. Nó chỉ chuẩn bị đẩy mô sang hai bên.',
+      'Thân kim to hơn mũi kim, nên khi chui qua nó <b>đẩy mô giãn ra</b> thành một vòng (các sợi mô bị đẩy cong). Mô chỉ bị giãn, <b>không bị đứt</b>. Vòng này là <b>nét đứt</b> trong catalogue.',
+      'Thân kim đã đi qua. Mô có độ đàn hồi nên <b>co lại</b>, vòng giãn khép gần hết. ' + (cut ? 'Riêng chỗ bị cắt thì <b>không liền lại ngay</b>: vết cắt còn đó.' : 'Không có vết cắt nào, chỉ còn <b>một chấm</b>, nên lỗ kim tự khép, ít rò.'),
+      'Vẽ lại tất cả lên một hình là ra ô <b>"Vết rách trên mô"</b>: <b>nét đứt</b> là chỗ thân kim đi qua làm mô giãn ra; <b>nét liền</b> là chỗ bị cắt đứt; <b>chấm</b> là chỗ mũi kim chọc. Vết của kim ' + T.k + ': ' + esc(T.wound.toLowerCase()) + '.'
+    ][i];
+  }
+  function line(x1, y1, x2, y2, cls, extra) { return '<line class="' + cls + '" x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"' + (extra || '') + '/>'; }
+  function markSVG(k, cx, cy, s, pCut, pRing, ringScale, ringOp, dotOp) {
+    var m = MK[k], h = '';
+    if (ringOp > 0.01) h += '<ellipse class="kv-ring" cx="' + cx + '" cy="' + cy + '" rx="' + (m.rx * s * ringScale).toFixed(1) + '" ry="' + (m.ry * s * ringScale).toFixed(1) + '" style="opacity:' + ringOp.toFixed(2) + '"/>';
+    m.c.forEach(function (c) {
+      if (pCut <= 0.01) return;
+      var x2 = c[0] + (c[2] - c[0]) * pCut, y2 = c[1] + (c[3] - c[1]) * pCut;
+      h += line(cx + c[0] * s, cy + c[1] * s, cx + x2 * s, cy + y2 * s, 'kv-cut');
+    });
+    if (m.t && pCut > 0.98) m.t.forEach(function (p) { h += line(cx + p[0] * s, cy + p[1] * s - 6, cx + p[0] * s, cy + p[1] * s + 6, 'kv-cut thin'); });
+    if (dotOp > 0.01) h += '<circle class="kv-dot" cx="' + cx + '" cy="' + cy + '" r="5" style="opacity:' + dotOp.toFixed(2) + '"/>';
+    return h;
+  }
+  function fibers(cx, cy, push, rx, ry) {
+    /* Sợi mô nằm ngang; quanh lỗ kim bị đẩy cong ra xa tâm */
+    var h = '';
+    for (var y = 132; y <= 318; y += 12) {
+      var d = 'M24 ' + y, dy0 = y - cy;
+      for (var x = 24; x <= 336; x += 8) {
+        var dx = (x - cx) / (rx * 1.6), dyn = dy0 / (ry * 1.6), r2 = dx * dx + dyn * dyn;
+        var off = push * Math.exp(-r2) * (dy0 === 0 ? 0 : (dy0 > 0 ? 1 : -1)) * Math.min(1, Math.abs(dy0) / 10 + 0.3);
+        d += ' L' + x + ' ' + (y + off).toFixed(1);
+      }
+      h += '<path class="kv-fib" d="' + d + '"/>';
+    }
+    return h;
+  }
+  function frame(k, t) {
+    var T = TIPS.filter(function (x) { return x.k === k; })[0], m = MK[k], i = phaseOf(t);
+    var cx = 180, cy = 228, s = 58;
+    /* Hình trên: nhìn ngang. Kim cong quay quanh tâm C, mũi kim đi theo cung tròn */
+    var th = t < 3 ? 215 : t < 5.5 ? 215 - 45.5 * seg(t, 3, 5.5) : t < 8 ? 169.5 - 19.5 * seg(t, 5.5, 8) : t < 11 ? 150 - 20 * seg(t, 8, 11) : t < 14.5 ? 130 - 30 * seg(t, 11, 14.5) : t < 18 ? 100 - 85 * seg(t, 14.5, 18) : 15;
+    var C = [220, 70], R = 44, a0 = th * Math.PI / 180, a1 = (th + 135) * Math.PI / 180;
+    var tip = [C[0] + R * Math.cos(a0), C[1] + R * Math.sin(a0)], tail = [C[0] + R * Math.cos(a1), C[1] + R * Math.sin(a1)];
+    var side = '<rect x="14" y="10" width="332" height="104" rx="12" class="kv-sky"/>' +
+      '<path class="kv-needle" d="M' + tail[0].toFixed(1) + ' ' + tail[1].toFixed(1) + ' A' + R + ' ' + R + ' 0 0 0 ' + tip[0].toFixed(1) + ' ' + tip[1].toFixed(1) + '"/>' +
+      '<path class="kv-thread" d="M' + tail[0].toFixed(1) + ' ' + tail[1].toFixed(1) + ' Q ' + (tail[0] + 30).toFixed(1) + ' ' + (tail[1] - 8).toFixed(1) + ' 346 34"/><circle class="kv-tip" cx="' + tip[0].toFixed(1) + '" cy="' + tip[1].toFixed(1) + '" r="3.2"/>' +
+      '<rect x="14" y="78" width="332" height="36" class="kv-skin"/><line x1="14" y1="78" x2="346" y2="78" class="kv-surf"/>' +
+      '<line x1="180" y1="78" x2="180" y2="122" class="kv-sight"/><text x="22" y="28" class="kv-lb">Nhìn ngang</text><text x="22" y="108" class="kv-lb2">mô (da, giác mạc…)</text>';
+    /* Hình dưới: nhìn từ trên xuống chỗ kim đâm */
+    var pCut = T.cut ? (t < 8 ? 0 : seg(t, 8, 10.6)) : 0;
+    var grow = t < 11 ? 0 : t < 14.5 ? seg(t, 11, 14) : t < 18 ? 1 - seg(t, 14.5, 17.4) : 0;
+    var ringScale = t < 5.5 ? 0 : t < 11 ? 0.18 + 0.12 * seg(t, 5.5, 11) : t < 14.5 ? 0.3 + 0.7 * seg(t, 11, 14) : t < 18 ? 1 - 0.82 * seg(t, 14.5, 17.4) : 1;
+    var ringOp = t < 5.5 ? 0 : t < 18 ? 1 : 0.35 + 0.65 * seg(t, 18, 19.5);
+    var dotOp = t < 5.5 ? 0 : 1;
+    var top = '<rect x="14" y="122" width="332" height="204" rx="12" class="kv-tis"/>' + fibers(cx, cy, 22 * grow, m.rx * s, m.ry * s) +
+      '<text x="22" y="142" class="kv-lb">Nhìn từ trên xuống chỗ kim đâm</text>';
+    if (t < 3) {
+      var sc = 1.5 * (0.6 + 0.4 * seg(t, 0, 1.2));
+      top += '<g transform="translate(' + cx + ' ' + cy + ') scale(' + sc.toFixed(2) + ')" class="kv-xs' + (Math.floor(t * 2) % 2 ? ' blink' : '') + '">' + XS[k] + '</g>';
+    } else {
+      if (t < 5.5) { var sh = 0.15 + 0.2 * seg(t, 3, 5.5); top += '<g transform="translate(' + cx + ' ' + cy + ') scale(' + sh.toFixed(2) + ')" class="kv-shadow">' + XS[k] + '</g>'; }
+      if (t >= 5.5 && t < 8) top += '<circle class="kv-ripple" cx="' + cx + '" cy="' + cy + '" r="' + (6 + 26 * ((t - 5.5) % 1.2) / 1.2).toFixed(1) + '" style="opacity:' + (1 - ((t - 5.5) % 1.2) / 1.2).toFixed(2) + '"/>';
+      top += markSVG(k, cx, cy, s, pCut, 1, ringScale, ringOp, dotOp);
+      if (grow > 0.02) { var bs = (m.rx * s * 2 * 0.9 / 92) * grow; top += '<g transform="translate(' + cx + ' ' + cy + ') scale(' + bs.toFixed(3) + ')" class="kv-body">' + XS[k] + '</g>'; }
+      if (t >= 18) {
+        var lx = cx + m.rx * s + 4, ly = cy - m.ry * s * 0.7;
+        top += '<g class="kv-legend" style="opacity:' + seg(t, 18.6, 19.6).toFixed(2) + '">' +
+          '<path d="M' + (cx + m.rx * s * 0.72) + ' ' + (cy - m.ry * s * 0.72) + ' L' + (lx + 18) + ' ' + (ly - 26) + '" class="kv-ptr"/><text x="' + (lx + 20) + '" y="' + (ly - 28) + '" class="kv-lt">nét đứt</text><text x="' + (lx + 20) + '" y="' + (ly - 15) + '" class="kv-ls">mô giãn ra</text>' +
+          (m.c.length ? '<path d="M' + (cx + m.c[0][2] * s * 0.6) + ' ' + (cy + m.c[0][3] * s * 0.6) + ' L' + (cx - m.rx * s - 22) + ' ' + (cy + m.ry * s + 20) + '" class="kv-ptr"/><text x="' + (cx - m.rx * s - 64) + '" y="' + (cy + m.ry * s + 34) + '" class="kv-lt r">nét liền</text><text x="' + (cx - m.rx * s - 64) + '" y="' + (cy + m.ry * s + 47) + '" class="kv-ls">mô bị cắt</text>'
+            : '<path d="M' + cx + ' ' + (cy + 6) + ' L' + (cx - 70) + ' ' + (cy + m.ry * s + 22) + '" class="kv-ptr"/><text x="' + (cx - 112) + '" y="' + (cy + m.ry * s + 36) + '" class="kv-lt">chấm</text><text x="' + (cx - 112) + '" y="' + (cy + m.ry * s + 49) + '" class="kv-ls">mũi kim chọc</text>') + '</g>';
+      }
+    }
+    return '<svg viewBox="0 0 360 336" class="kv-svg" role="img" aria-label="Kim ' + esc(T.n) + ' đi vào mô">' + side + top + '</svg>';
+  }
+  var K = null;
+  function kimPage(k, auto) {
+    if (KORDER.indexOf(k) < 0) k = 'Z';
+    var T = TIPS.filter(function (x) { return x.k === k; })[0];
+    if (K && K.raf) cancelAnimationFrame(K.raf);
+    if (K && K.k3) K.k3.stop();
+    K = { k: k, t: 0, play: true, speed: 1, last: 0, raf: 0, auto: !!auto, ph: -1 };
+    render(head('#/chi-khau/b/4', 'Kim đi vào mô thế nào') +
+      '<div class="kv-pick">' + KORDER.map(function (x) { var tt = TIPS.filter(function (y) { return y.k === x; })[0]; return '<a href="#/chi-khau/kim/' + x + '" class="' + (x === k ? 'on ' : '') + (tt.cut ? 'cut' : 'rnd') + '">' + x + '</a>'; }).join('') + '</div>' +
+      '<div class="k3-card"><div class="k3-head"><b>🧊 Đầu kim ' + k + ' · 3D</b><small>Kéo để xoay</small></div><canvas id="k3" class="k3-cv" aria-label="Mô hình 3D đầu kim ' + esc(T.n) + '"></canvas>' +
+      (T.cut ? '<button class="k3-cutbtn" id="k3-cut">🔴 Chạm để hiện cạnh cắt</button>' : '<button class="k3-cutbtn g" id="k3-cut">🔍 Chạm xem kim này có cạnh cắt không</button>') +
+      '<div class="k3-btns"><button data-v="front">👁 Nhìn thẳng mũi kim</button><button data-v="side">Nhìn ngang</button><button data-v="spin">⟳ Tự xoay</button></div>' +
+      '<p class="k3-note" id="k3-note">Kéo để xoay, tự đoán xem cạnh cắt nằm ở đâu rồi mới chạm nút. Bấm "Nhìn thẳng mũi kim" sẽ thấy đúng hình <b>Kí hiệu</b> trong catalogue.</p></div>' +
+      '<h2 class="gt-h2">🎬 Video 2D: kim đi vào mô</h2>' +
+      '<div class="kv-stage" id="kv-stage">' + frame(k, 0) + '</div>' +
+      '<div class="kv-cap" id="kv-cap"></div>' +
+      '<div class="kv-bar"><button id="kv-play" class="kv-b" aria-label="Phát hoặc dừng">⏸</button><input id="kv-seek" type="range" min="0" max="' + (DUR * 10) + '" value="0" aria-label="Tua"><button id="kv-spd" class="kv-b sm">1×</button></div>' +
+      '<div class="kv-chips">' + PH.map(function (p, i) { return '<button data-ph="' + i + '">' + (i + 1) + '</button>'; }).join('') + '</div>' +
+      '<div class="kv-key"><h3>Đọc ô "Vết rách trên mô" của catalogue</h3><div class="kv-keyrow"><img src="img/chi/sym-' + k + '.webp" alt="Ký hiệu và vết rách trên mô của ' + esc(T.n) + '"><ul>' +
+      '<li><svg viewBox="0 0 40 20"><ellipse cx="20" cy="10" rx="16" ry="8" class="kv-ring"/></svg><span><b>Nét đứt</b>: chỗ thân kim đi qua, mô bị đẩy giãn ra rồi co lại. Mô <b>không đứt</b>.</span></li>' +
+      '<li><svg viewBox="0 0 40 20"><line x1="4" y1="10" x2="36" y2="10" class="kv-cut"/></svg><span><b>Nét liền</b>: chỗ cạnh cắt rạch đứt mô. Vết này còn lại sau khi kim đi qua.</span></li>' +
+      '<li><svg viewBox="0 0 40 20"><circle cx="20" cy="10" r="5" class="kv-dot"/></svg><span><b>Chấm</b>: chỗ mũi kim chọc. Kim tròn (T, OV) chỉ có chấm.</span></li></ul></div>' +
+      '<p class="kv-why"><b>Vì sao bác sĩ quan tâm?</b> Nét liền càng ngắn, vết kim càng nhỏ, mô càng dễ kín. Mô mềm cần kín nước (kết mạc) thì chọn kim tròn; mô dai (da mi, củng mạc) phải có cạnh cắt mới đi qua được.</p></div>' +
+      '<div class="kv-nav">' + (KORDER.indexOf(k) > 0 ? '<a class="btn ghost" href="#/chi-khau/kim/' + KORDER[KORDER.indexOf(k) - 1] + '">‹ Kim trước</a>' : '<span></span>') +
+      (KORDER.indexOf(k) < KORDER.length - 1 ? '<a class="btn" href="#/chi-khau/kim/' + KORDER[KORDER.indexOf(k) + 1] + '">Kim sau ›</a>' : '<a class="btn" href="#/chi-khau/b/4">Về bước 4</a>') + '</div>' +
+      '<p class="ck-src">Hình vết trên mô vẽ theo ' + SRC + '. Kim không cạnh cắt chỉ tách mô, không cắt mô; kim đầu thìa giúp tách và giữ lớp mô (EyeWiki, Comprehensive Suture Guide).</p>');
+    var stage = document.getElementById('kv-stage'), cap = document.getElementById('kv-cap'), seek = document.getElementById('kv-seek'), pb = document.getElementById('kv-play');
+    function draw() {
+      stage.innerHTML = frame(K.k, K.t); seek.value = Math.round(K.t * 10);
+      var i = phaseOf(K.t);
+      if (i !== K.ph) {
+        K.ph = i; cap.innerHTML = '<span class="kv-no">Bước ' + (i + 1) + '/' + PH.length + ' · ' + PH[i][2] + '</span><p>' + capOf(T, i) + '</p>';
+        [].forEach.call(document.querySelectorAll('.kv-chips button'), function (b) { b.classList.toggle('on', +b.getAttribute('data-ph') === i); b.classList.toggle('done', +b.getAttribute('data-ph') < i); });
+      }
+    }
+    function tick(now) {
+      if (!document.getElementById('kv-stage') || K.stage !== stage) return;
+      if (K.play) {
+        if (K.last) K.t += Math.min(0.1, (now - K.last) / 1000) * K.speed;
+        if (K.t >= DUR) {
+          if (K.auto) { var n = KORDER.indexOf(K.k) + 1; if (n < KORDER.length) { location.hash = '#/chi-khau/kim/' + KORDER[n] + '?auto'; return; } K.t = DUR; K.play = false; window.__kvDone = true; }
+          else { K.t = DUR; K.play = false; pb.textContent = '↻'; }
+        }
+        draw();
+      }
+      K.last = now; K.raf = requestAnimationFrame(tick);
+    }
+    K.stage = stage;
+    if (RM && !auto) { K.play = false; K.t = PH[0][0]; pb.textContent = '▶'; }
+    pb.onclick = function () { if (K.t >= DUR) K.t = 0; K.play = !K.play; pb.textContent = K.play ? '⏸' : '▶'; K.last = 0; draw(); };
+    seek.oninput = function () { K.t = +seek.value / 10; K.play = false; pb.textContent = '▶'; draw(); };
+    document.getElementById('kv-spd').onclick = function () { K.speed = K.speed === 1 ? 0.5 : 1; this.textContent = K.speed === 1 ? '1×' : '0,5×'; };
+    [].forEach.call(document.querySelectorAll('.kv-chips button'), function (b) { b.onclick = function () { K.t = PH[+b.getAttribute('data-ph')][0] + 0.01; K.play = true; pb.textContent = '⏸'; K.last = 0; draw(); }; });
+    window.__kvSeek = function (t) { K.play = false; K.t = t; draw(); };
+    draw(); K.raf = requestAnimationFrame(tick);
+    if (window.Kim3D) {
+      K.k3 = window.Kim3D.mount(document.getElementById('k3'), k);
+      [].forEach.call(document.querySelectorAll('.k3-btns button'), function (b) { b.onclick = function () { K.k3[b.getAttribute('data-v')](); }; });
+      var cb = document.getElementById('k3-cut'), note = document.getElementById('k3-note');
+      cb.onclick = function () {
+        var on = K.k3.cut();
+        cb.classList.toggle('on', on);
+        if (T.cut) {
+          cb.textContent = on ? '🙈 Ẩn cạnh cắt' : '🔴 Chạm để hiện cạnh cắt';
+          note.innerHTML = on ? 'Đường <b class="r">đỏ</b> là cạnh cắt' + (k === 'Y' ? ', chỉ có ở ngay mũi kim' : k === 'P' ? ', chỉ ở đoạn đầu chích' : ', chạy dọc từ mũi kim ra') + '. Đây là chỗ kim rạch mô khi đi qua. Bấm "Nhìn thẳng mũi kim" để so với hình <b>Kí hiệu</b>.' : 'Kéo để xoay, tự đoán xem cạnh cắt nằm ở đâu rồi mới chạm nút.';
+        } else {
+          cb.textContent = on ? '✅ Không có cạnh cắt' : '🔍 Chạm xem kim này có cạnh cắt không';
+          note.innerHTML = on ? 'Kim này <b class="g">không có cạnh cắt</b>: chỉ có mũi nhọn, đẩy mô sang hai bên rồi mô tự khép lại.' : 'Kéo để xoay, tự đoán xem kim này có cạnh cắt không rồi mới chạm nút.';
+        }
+      };
+      window.__k3 = K.k3;
+    }
+  }
+
   function route(h) {
     var p = String(h || '').split('?')[0].split('/').filter(Boolean);
     if (p[0] === 'b' && p[1]) return stepStart(+p[1]);
     if (p[0] === 'choi') return playStart();
     if (p[0] === 'kiem-tra') return quizStart(shuffle([].concat.apply([], STEPS.map(function (s) { return s.quiz; }))).slice(0, 12), 'final');
     if (p[0] === 'bang') return map();
+    if (p[0] === 'kim') return kimPage(p[1], /\?auto/.test(h));
     if (p[0] === 'the') return p[1] ? fcStart(p[1]) : fcHome();
     home();
   }
