@@ -987,11 +987,11 @@
         return;
       }
       var q = Q[i];
-      var opts = shuffle([{ t: q.good, ok: 1 }, { t: q.bad }]);
+      var pool = ddRx(A).map(function (x) { return x.bad; }).filter(function (t) { return t !== q.bad && t !== q.good; }), opts = shuffle([{ t: q.good, ok: 1 }, { t: q.bad }].concat(shuffle(pool).slice(0, 2).map(function (t) { return { t: t }; })));
       box().innerHTML = '<div class="dd-q"><div class="dd-top"><span>Câu ' + (i + 1) + '/' + Q.length + '</span><span>✓ ' + ok + '</span></div>' +
         '<small class="dd-bai-n">' + esc(q.bai.replace(/^Bài \d+\.\s*/, '')) + '</small>' +
         (q.cue ? '<div class="dd-bub"><small>' + esc(q.cue.who) + '</small>' + esc(q.cue.say) + '</div>' : '<div class="dd-bub"><small>Bối cảnh</small>' + esc(q.ctx) + '</div>') +
-        '<p class="dd-ask">Anh nói gì?</p>' + opts.map(function (o, k) { return '<button type="button" class="dd-opt" data-k="' + k + '">' + esc(o.t) + '</button>'; }).join('') + '<div class="dd-fb"></div></div>';
+        '<p class="dd-ask">Anh nói gì?</p>' + opts.map(function (o, k) { return '<button type="button" class="dd-opt" data-k="' + k + '"><b class="dd-l">' + 'ABCD'.charAt(k) + '</b>' + esc(o.t) + '</button>'; }).join('') + '<div class="dd-fb"></div></div>';
       Array.prototype.forEach.call(box().querySelectorAll('.dd-opt'), function (b) {
         b.onclick = function () {
           var o = opts[+b.dataset.k];

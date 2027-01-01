@@ -648,3 +648,4 @@ a.bh-who { text-decoration: none; }
 .dd-abcd button.good{border-color:#23956A;background:#E8F6EF}.dd-abcd button.good b{background:#23956A}
 .dd-abcd button.bad{border-color:#C2410C;background:#FDEDE6}.dd-abcd button.bad b{background:#C2410C}
 .dd-fb2{margin-top:8px;font-size:14px;line-height:1.5}.dd-fb2 p b{display:block}.dd-vd{font-weight:700}.dd-vd.ok{color:#1B6E4E}.dd-vd.no{color:#C2410C}
+.dd-opt{display:flex;gap:10px;align-items:flex-start}.dd-l{flex:none;width:26px;height:26px;border-radius:50%;background:#FF7A1A;color:#fff;display:grid;place-items:center;font-size:13px}.dd-opt.good .dd-l{background:#23956A}.dd-opt.bad .dd-l{background:#C2410C}
