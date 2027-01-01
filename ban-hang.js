@@ -825,6 +825,41 @@
   function ddSrsSet(id, ok) { var s = ddSrs(); s[id] = ok ? Math.min((s[id] || 0) + 1, 3) : 0; try { localStorage.setItem(DDK, JSON.stringify(s)); } catch (e) { /* hết bộ nhớ */ } }
   function ddSpk(l) { var m = l.match(/^([^:]{1,40}?)(\s*\([^)]*\))?:\s*(.+)$/); return m && !/^(Bối cảnh|Vì sao|Cần kiểm tra|Nguyên tắc|Thiệp|Tổng kết|Lưu ý|Cách luyện|Phản xạ)/.test(m[1]) ? { who: m[1].trim(), say: m[3] } : null; }
   function ddCtx(c) { var m = String(c || '').match(/^Bối cảnh:\s*(.*)$/m); return m ? m[1] : ''; }
+  /* 4 khung phản xạ (nhóm "Điều dưỡng · Khung phản xạ", dòng "Áp dụng: TH 7, 9; Bài 2, 4") */
+  function ddFrames(A) {
+    return A.filter(function (x) { return /Khung phản xạ$/.test(x.g) && /^Khung \d/.test(x.t); }).map(function (x) {
+      var ap = (String(x.c).match(/^Áp dụng:\s*(.*)$/m) || [])[1] || '', th = (ap.match(/TH\s*([\d,\s]+)/) || [])[1] || '', b = (ap.match(/Bài\s*([\d,\s]+)/) || [])[1] || '';
+      var nums = function (t) { return t.split(/[,\s]+/).filter(Boolean).map(Number); };
+      return { n: +x.t.match(/^Khung (\d)/)[1], t: x.t, c: x.c, steps: String(x.c).split('\n').filter(function (l) { return /^• /.test(l); }).map(function (l) { return l.slice(2); }), th: nums(th), bai: nums(b) };
+    });
+  }
+  function ddFrameOf(F, it) { for (var i = 0; i < F.length; i++) { if ((it.nt && F[i].th.indexOf(it.nt) >= 0) || (it.nb && F[i].bai.indexOf(it.nb) >= 0)) return F[i]; } return null; }
+  function ddFrameTag(f) { return f ? '<div class="dd-fr"><b>' + esc(f.t) + '</b><ol>' + f.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' : ''; }
+  /* Quiz nhận khung: nghe câu điều dưỡng, chọn khung phản xạ đúng */
+  function ddKhung(A) {
+    var F = ddFrames(A); if (F.length < 2) { box().innerHTML = EMPTY; return; }
+    var all = ddRx(A).map(function (x) { return { id: 'k' + x.id, it: x, cue: x.cue, ctx: x.ctx, ans: x.good }; }).concat(ddCards(A).map(function (x) { return { id: 'k' + x.id, it: x, cue: x.cue, ctx: x.ctx, ans: x.ans.join(' ') }; }))
+      .map(function (q) { q.f = ddFrameOf(F, q.it); return q; }).filter(function (q) { return q.f && q.cue; });
+    var Q = shuffle(all).slice(0, 10), i = 0, ok = 0;
+    function show() {
+      if (i >= Q.length) { box().innerHTML = '<div class="dd-end"><b>' + ok + '/' + Q.length + '</b><span>lần gọi đúng khung</span><a class="bh-btn" style="--c:#C2410C" href="#/giao-tiep/dieu-duong?m=khung&r=' + Date.now() + '"><span>Vòng mới</span></a> <a class="bh-btn" style="--c:#0E9AA7" href="#/giao-tiep/dieu-duong?m=luyen"><span>Về Luyện tập</span></a></div>'; return; }
+      var q = Q[i];
+      box().innerHTML = '<div class="dd-q"><div class="dd-top"><span>Câu ' + (i + 1) + '/' + Q.length + '</span><span>✓ ' + ok + '</span></div>' +
+        '<div class="dd-bub"><small>' + esc(q.cue.who) + '</small>' + esc(q.cue.say) + '</div><p class="dd-ask">Gọi khung nào ra?</p>' +
+        F.map(function (f, k) { return '<button type="button" class="dd-opt" data-k="' + k + '">' + esc(f.t) + '</button>'; }).join('') + '<div class="dd-fb"></div></div>';
+      Array.prototype.forEach.call(box().querySelectorAll('.dd-opt'), function (b) {
+        b.onclick = function () {
+          var f = F[+b.dataset.k], good = f === q.f;
+          Array.prototype.forEach.call(box().querySelectorAll('.dd-opt'), function (x) { x.disabled = true; if (F[+x.dataset.k] === q.f) x.classList.add('good'); });
+          if (good) ok++; else b.classList.add('bad');
+          ddSrsSet(q.id, good);
+          box().querySelector('.dd-fb').innerHTML = ddFrameTag(q.f) + '<div class="dd-why ok"><b>✓ Câu mẫu theo khung</b>' + esc(q.ans) + '</div><button type="button" class="dd-next">Câu tiếp →</button>';
+          box().querySelector('.dd-next').onclick = function () { i++; show(); };
+        };
+      });
+    }
+    show();
+  }
   /* Điểm phản xạ trong 6 bài: lời khách ngay trước, câu sai, câu đúng, vì sao */
   function ddRx(A) {
     var out = [];
@@ -832,7 +867,7 @@
       var cue = null;
       String(x.c).split('\n').forEach(function (l) {
         var m = l.match(/^Phản xạ:\s*(.*?)\s*\|\|\s*(.*?)\s*\|\|\s*(.*)$/);
-        if (m) { out.push({ id: 'rx' + out.length + ':' + x.t.slice(0, 6), bai: x.t, ctx: ddCtx(x.c), cue: cue, bad: m[1], good: m[2], why: m[3] }); return; }
+        if (m) { out.push({ id: 'rx' + out.length + ':' + x.t.slice(0, 6), bai: x.t, nb: +(x.t.match(/^Bài (\d+)/) || [])[1], ctx: ddCtx(x.c), cue: cue, bad: m[1], good: m[2], why: m[3] }); return; }
         var s = ddSpk(l); if (s && !/^Thắng/.test(s.who)) cue = s;
       });
     });
@@ -848,7 +883,7 @@
         else if (s && /^Thắng/.test(s.who)) { if (cue) ans.push(s.say); }
         else if (s && !cue) cue = s;
       });
-      return cue && ans.length ? { id: 'c:' + x.t.slice(0, 14), t: x.t.replace(/^Tình huống \d+\.\s*/, ''), ctx: ddCtx(x.c), cue: cue, ans: ans, why: why } : null;
+      return cue && ans.length ? { id: 'c:' + x.t.slice(0, 14), nt: +(x.t.match(/^Tình huống (\d+)/) || [])[1], t: x.t.replace(/^Tình huống \d+\.\s*/, ''), ctx: ddCtx(x.c), cue: cue, ans: ans, why: why } : null;
     }).filter(Boolean);
   }
   function ddMic(btn, out) {
@@ -872,6 +907,8 @@
     var done = Q.concat(C).filter(function (x) { return s[x.id] >= 2; }).length, tot = Q.length + C.length;
     return '<p class="lead">Học bằng cách nói ra. Mỗi ngày 10 phút: 1 vòng quiz, 1 vòng thẻ nhanh, 1 bài đối thoại.</p>' +
       '<div class="dd-prog"><div><b>' + done + '/' + tot + '</b> câu đã thuộc (đúng 2 lần liền)</div><i style="width:' + Math.round(done * 100 / (tot || 1)) + '%"></i></div>' +
+      (function () { var F = ddFrames(A); return F.length ? '<p class="bh-sub">Nhớ 4 khung phản xạ trước</p>' + F.map(function (f) { return '<details class="bh-grp dd-frd"><summary><b>' + esc(f.t) + '</b></summary><div class="ls-wrap">' + ddBody(f.c) + '</div></details>'; }).join('') +
+        '<a class="bh-rp-cta" href="#/giao-tiep/dieu-duong?m=khung">' + ic('bolt', 22) + '<span><b>Quiz nhận khung</b><small>Nghe câu điều dưỡng nói, gọi đúng khung nào ra</small></span></a>' : ''; })() +
       '<p class="bh-sub">Lộ trình nhớ 4 bước: Lật thẻ → Quiz → Thẻ 10 giây → Đối thoại</p><div class="bh-btns two">' +
       '<a class="bh-btn" style="--c:#2F78B7" href="#/giao-tiep/dieu-duong?m=lat"><b>1</b><span>Lật thẻ: ' + tot + ' thẻ, nhớ chìa khóa 🔑</span></a>' +
       '<a class="bh-btn" style="--c:#FF7A1A" href="#/giao-tiep/dieu-duong?m=quiz"><b>2</b><span>Quiz: chọn câu nói đúng (' + Q.length + ')</span></a>' +
@@ -882,7 +919,7 @@
   }
   function ddTabs(m) {
     var T = [['tra', 'Tra cứu'], ['luyen', 'Luyện tập'], ['tap', 'Kịch bản đầy đủ']];
-    return '<div class="bh-filter">' + T.map(function (t) { return '<a href="#/giao-tiep/dieu-duong' + (t[0] === 'tra' ? '' : '?m=' + t[0]) + '" class="' + (m === t[0] || (t[0] === 'luyen' && /quiz|the|song|lat/.test(m)) ? 'on' : '') + '">' + t[1] + '</a>'; }).join('') + '</div>';
+    return '<div class="bh-filter">' + T.map(function (t) { return '<a href="#/giao-tiep/dieu-duong' + (t[0] === 'tra' ? '' : '?m=' + t[0]) + '" class="' + (m === t[0] || (t[0] === 'luyen' && /quiz|the|song|lat|khung/.test(m)) ? 'on' : '') + '">' + t[1] + '</a>'; }).join('') + '</div>';
   }
   /* Quiz: 3 lựa chọn (câu đúng, câu sai của điểm đó, câu sai của điểm khác) */
   function ddQuiz(A) {
@@ -908,7 +945,7 @@
           Array.prototype.forEach.call(box().querySelectorAll('.dd-opt'), function (x) { x.disabled = true; if (opts[+x.dataset.k].ok) x.classList.add('good'); });
           if (o.ok) ok++; else { b.classList.add('bad'); wrong.push(q); }
           ddSrsSet(q.id, !!o.ok);
-          box().querySelector('.dd-fb').innerHTML = '<div class="dd-why ' + (o.ok ? 'ok' : 'no') + '"><b>' + (o.ok ? '✓ Chuẩn' : '✗ Chưa đúng') + '</b>' + esc(q.why) + '</div><button type="button" class="dd-next">Câu tiếp →</button>';
+          box().querySelector('.dd-fb').innerHTML = '<div class="dd-why ' + (o.ok ? 'ok' : 'no') + '"><b>' + (o.ok ? '✓ Chuẩn' : '✗ Chưa đúng') + '</b>' + esc(q.why) + '</div>' + ddFrameTag(ddFrameOf(ddFrames(A), q)) + '<button type="button" class="dd-next">Câu tiếp →</button>';
           box().querySelector('.dd-next').onclick = function () { i++; show(); };
         };
       });
@@ -942,7 +979,7 @@
   }
   /* Thẻ lật: mặt trước lời khách, mặt sau câu đúng + chìa khóa (câu đầu của Vì sao) */
   function ddLat(A) {
-    var s = ddSrs(), all = ddRx(A).map(function (x) { return { id: x.id, t: x.bai.replace(/^Bài \d+\.\s*/, ''), ctx: x.ctx, cue: x.cue, ans: [x.good], bad: x.bad, why: x.why }; }).concat(ddCards(A));
+    var s = ddSrs(), FR = ddFrames(A), all = ddRx(A).map(function (x) { return { id: x.id, nb: x.nb, t: x.bai.replace(/^Bài \d+\.\s*/, ''), ctx: x.ctx, cue: x.cue, ans: [x.good], bad: x.bad, why: x.why }; }).concat(ddCards(A));
     var L = shuffle(all.filter(function (x) { return !(s[x.id] >= 2); })).slice(0, 12), i = 0, got = 0;
     if (!L.length) L = shuffle(all.slice()).slice(0, 12);
     function key(w) { return String(w || '').split(/(?<=[.!?])\s/)[0]; }
@@ -953,7 +990,7 @@
         '<div class="dd-card" tabindex="0"><div class="dd-face dd-front"><small class="dd-bai-n">' + esc(c.t) + '</small>' +
         (c.cue ? '<div class="dd-bub"><small>' + esc(c.cue.who) + '</small>' + esc(c.cue.say) + '</div>' : '<p class="dd-ctx">' + esc(c.ctx) + '</p>') +
         '<p class="dd-ask">Anh sẽ nói gì? Nói to rồi lật.</p></div>' +
-        '<div class="dd-face dd-back"><div class="dd-key">🔑 ' + esc(key(c.why)) + '</div><p class="dd-good"><b>✓ Câu nói</b>' + c.ans.map(esc).join('<br>') + '</p>' + (c.bad ? '<p class="dd-bad"><b>✗ Tránh</b>' + esc(c.bad) + '</p>' : '') + '</div></div>' +
+        '<div class="dd-face dd-back">' + (ddFrameOf(FR, c) ? '<span class="dd-chip">' + esc(ddFrameOf(FR, c).t.split(' – ')[0]) + '</span>' : '') + '<div class="dd-key">🔑 ' + esc(key(c.why)) + '</div><p class="dd-good"><b>✓ Câu nói</b>' + c.ans.map(esc).join('<br>') + '</p>' + (c.bad ? '<p class="dd-bad"><b>✗ Tránh</b>' + esc(c.bad) + '</p>' : '') + '</div></div>' +
         '<div class="dd-rate" hidden><button type="button" data-v="0">🔁 Chưa nhớ</button><button type="button" data-v="1">✅ Nhớ rồi</button></div>';
       var card = box().querySelector('.dd-card'), rate = box().querySelector('.dd-rate');
       card.onclick = function () { card.classList.toggle('flip'); rate.hidden = false; };
@@ -1001,8 +1038,8 @@
   }
   function ddPage() {
     var m = qp('m') || 'tra', g = qp('g');
-    if (/^(luyen|quiz|the|song|lat)$/.test(m)) {
-      var F = { quiz: ddQuiz, the: ddThe, song: ddSong, lat: ddLat };
+    if (/^(luyen|quiz|the|song|lat|khung)$/.test(m)) {
+      var F = { quiz: ddQuiz, the: ddThe, song: ddSong, lat: ddLat, khung: ddKhung };
       intPage(m === 'luyen' ? 'Điều dưỡng · Luyện tập' : 'Điều dưỡng · Luyện tập', m === 'luyen' ? '#/giao-tiep' : '#/giao-tiep/dieu-duong?m=luyen', function (r) {
         var A = ddRows(r); if (!A.length) return EMPTY;
         return ddTabs(m) + (m === 'luyen' ? ddHub(A) : '<div id="bh-pr"></div>');
