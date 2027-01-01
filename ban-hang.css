@@ -575,3 +575,13 @@ a.bh-who { text-decoration: none; }
 .og-f { font-size: 14.5px; line-height: 1.45; }
 .og-f ul { margin: 2px 0 0; padding-left: 18px; }
 .og-f li { margin: 2px 0; }
+/* Giao tiếp với điều dưỡng */
+.dd-bai .ls-wrap { padding: 4px 12px 12px; }
+.dd-h { margin: 14px 0 6px; font-size: 15px; color: #0E7C86; }
+.dd-ck { background: #FFF6CC; border-radius: 8px; padding: 6px 10px; font-size: 14px; }
+.dd-rx { border: 2px solid #F2C4C4; border-radius: 12px; padding: 8px 10px; margin: 10px 0; background: #FFF8F8; }
+.dd-rx small { display: block; color: #B03030; font-weight: 700; margin-bottom: 4px; }
+.dd-rx p { margin: 4px 0; } .dd-rx p b { display: block; font-size: 13px; }
+.dd-bad b { color: #B03030; }
+.dd-ok summary { cursor: pointer; font-weight: 700; color: #23956A; padding: 6px 0; }
+.dd-ok p b { color: #23956A; }

@@ -41,6 +41,7 @@
         return '<a class="gt-row" style="--gc:' + g.color + '" href="#/giao-tiep/hoi-thoai/' + d.id + '"><span class="gt-ri">' + (g.icon || '') + '</span><span class="gt-rt"><b>' + esc(d.title) + '</b><small>' + esc(g.name) + ' · ' + d.turns.length + ' lượt</small></span>' +
           (sc != null ? '<span class="gt-sc ' + (sc >= 80 ? 'hi' : sc >= 50 ? 'mid' : 'lo') + '">' + sc + '%</span>' : '<span class="gt-go">›</span>') + '</a>';
       }).join('') + '</div>' +
+      '<a class="gt-card" href="#/giao-tiep/dieu-duong"><span class="gt-ic">🩺</span><span class="gt-ct"><b>Điều dưỡng</b><small>Tra cứu nhanh và phòng tập phản xạ · nội bộ</small></span><span class="gt-go">›</span></a>' +
       '<div class="gt-two"><a class="gt-card" href="#/giao-tiep/kho"><span class="gt-ic">📒</span><span class="gt-ct"><b>D · Kho câu</b><small>' + D.BANK.length + ' nhóm câu mẫu</small></span></a>' +
       '<a class="gt-card" href="#/giao-tiep/quy-tac"><span class="gt-ic">🧭</span><span class="gt-ct"><b>Quy tắc và nguồn</b><small>Hài hước không lố, 5 tiêu chí</small></span></a></div>';
     render(html);
@@ -256,6 +257,7 @@
     if (path[0] === 'nhanh') return quickStart(path[1] && G[path[1]] ? path[1] : null);
     if (path[0] === 'hoi-thoai' && path[1]) return dlgStart(path[1]);
     if (path[0] === 'truyen' && path[1]) return storyIntro(path[1]);
+    if (path[0] === 'dieu-duong' && window.BanHang && window.BanHang.dd) return window.BanHang.dd();
     if (path[0] === 'kho') return bank();
     if (path[0] === 'quy-tac') return rules();
     home();

@@ -40,7 +40,7 @@
 
   /* ---------- Nội dung nội bộ: tải từ máy chủ theo quyền, chỉ giữ trong bộ nhớ (không lưu xuống máy) ---------- */
   var STEP_COL = ['#23956A', '#0E9AA7', '#2F78B7', '#6A55CF', '#D9822B', '#C2410C', '#E0483E'];
-  var TRAIN = /^(Ôn · |Học · |Ca mổ · |Thứ tự · |Thầu · |Sơ đồ · |Quy trình 7 bước|Nhóm ra quyết định|Kỹ năng|Tình huống|Cơ hội|Hướng bán|Luyện tập|Nhập vai|Nói như thật)/;
+  var TRAIN = /^(Điều dưỡng · |Ôn · |Học · |Ca mổ · |Thứ tự · |Thầu · |Sơ đồ · |Quy trình 7 bước|Nhóm ra quyết định|Kỹ năng|Tình huống|Cơ hội|Hướng bán|Luyện tập|Nhập vai|Nói như thật)/;
   var cache = null;
   function loadInt(me) {
     if (cache && cache.email === me.email && Date.now() - cache.at < 600000) return Promise.resolve(cache.r);
@@ -432,7 +432,7 @@
       s6: sits(r).filter(function (x) { return x.n === 6; }).length, skills: rowsOf(r, /^Kỹ năng/).length, people: rowsOf(r, /^Nhóm ra quyết định/).length,
       plans: rowsOf(r, /^Hướng bán/).length, pool: practicePool(r).length, sp: prodSits(r).length, spq: sitQuestions(r, 0, true).length, rp: roleplays(r).length,
       rpSp: roleplays(r).filter(function (m) { return m.prods.length; }).length, rpNb: roleplays(r).filter(function (m) { return m.grp === NB_G && m.order.length; }).length,
-      thJ: jStages(r).length, thM: mRows(r).filter(function (o) { return o['Mã']; }).length, r6: roleplays(r).filter(function (m) { return m.step === 6 && m.order.length; }).length };
+      dd: ddRows(r).length, thJ: jStages(r).length, thM: mRows(r).filter(function (o) { return o['Mã']; }).length, r6: roleplays(r).filter(function (m) { return m.step === 6 && m.order.length; }).length };
   }
   function homeNodes() {
     var c = HS.c || {}, ok = HS.state === 'ok';
@@ -804,6 +804,34 @@
           '<div class="ls-wrap">' + (perGroup ? perGroup(X, r) : '') + list3(X.rows, '#2C4A5E') + '</div></details>';
       }).join('');
     }, function () { var el = g !== '' && document.getElementById('bh-g' + g); if (el) el.scrollIntoView({ block: 'start' }); });
+  }
+  /* ---------- Giao tiếp với điều dưỡng: nhóm "Điều dưỡng · <phần>" trong NoiBo ---------- */
+  var DD = /^Điều dưỡng · /;
+  function ddRows(r) { return rowsOf(r, DD); }
+  function ddGym(x) { return /Phòng tập$/.test(x.g); }
+  function ddBody(c) {
+    return String(c || '').split('\n').map(function (l) {
+      var m = l.match(/^Phản xạ:\s*(.*?)\s*\|\|\s*(.*?)\s*\|\|\s*(.*)$/);
+      if (m) return '<div class="dd-rx"><small>⚡ Điểm phản xạ · tự nói câu đúng trước khi mở</small><p class="dd-bad"><b>✗ Nói sai</b>' + esc(m[1]) + '</p>' +
+        '<details class="dd-ok"><summary>Mở câu nói đúng</summary><p><b>✓ Nói đúng</b>' + esc(m[2]) + '</p><p><b>Vì sao</b>' + esc(m[3]) + '</p></details></div>';
+      if (/^■ /.test(l)) return '<h4 class="dd-h">' + esc(l.slice(2)) + '</h4>';
+      if (/^Cần kiểm tra:/.test(l)) return '<p class="dd-ck">⚠ ' + esc(l) + '</p>';
+      return body3(l);
+    }).join('');
+  }
+  function ddPage() {
+    var m = qp('m') === 'tap' ? 'tap' : 'tra', g = qp('g');
+    intPage('Điều dưỡng', '#/giao-tiep', function (r) {
+      var A = ddRows(r); if (!A.length) return EMPTY;
+      var G = groupsOf(A.filter(function (x) { return m === 'tap' ? ddGym(x) : !ddGym(x); }), DD);
+      var tab = '<div class="bh-filter"><a href="#/giao-tiep/dieu-duong" class="' + (m === 'tra' ? 'on' : '') + '">Tra cứu nhanh</a><a href="#/giao-tiep/dieu-duong?m=tap" class="' + (m === 'tap' ? 'on' : '') + '">Phòng tập phản xạ · ' + A.filter(function (x) { return ddGym(x) && /^Bài/.test(x.t); }).length + ' bài</a></div>';
+      if (m === 'tap') return '<p class="lead">Che lời của Thắng, tự nói to câu trả lời ở mỗi điểm phản xạ, rồi mới mở câu đúng để so.</p>' + tab +
+        G[0].rows.map(function (x) { return '<details class="bh-grp dd-bai"><summary><b>' + esc(x.t) + '</b></summary><div class="ls-wrap">' + ddBody(x.c) + '</div></details>'; }).join('');
+      return '<p class="lead">Mở nhanh trước khi vào quầy trực. Chỉ dao mổ và chỉ khâu nhãn khoa. Dòng ⚠ là thông tin chưa xác nhận, chưa nói với khách.</p>' + tab + G.map(function (X, k) {
+        return '<details class="bh-grp" id="bh-g' + k + '"' + (String(k) === g ? ' open' : '') + '><summary><b>' + esc(X.name) + '</b><em>' + X.rows.length + ' mục</em></summary><div class="ls-wrap">' +
+          X.rows.map(function (x, i) { return '<details class="ls" style="--c:#0E9AA7"><summary><span class="ls-bd">' + (i + 1) + '</span><span class="ls-t"><b>' + esc(x.t) + '</b><span>' + esc(gist(x)) + '</span></span><em aria-hidden="true"></em></summary><div class="ls-d">' + ddBody(x.c) + '</div></details>'; }).join('') + '</div></details>';
+      }).join('');
+    });
   }
   function nbRps(r) { return roleplays(r).filter(function (m) { return m.grp === NB_G && m.order.length; }); }
   function internalPage() {
@@ -1307,5 +1335,5 @@
     });
     return out;
   }
-  window.BanHang = { route: route, corpus: corpus };
+  window.BanHang = { route: route, corpus: corpus, dd: ddPage };
 })();
