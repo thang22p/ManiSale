@@ -809,11 +809,31 @@
   var DD = /^Điều dưỡng · /;
   function ddRows(r) { return rowsOf(r, DD); }
   function ddGym(x) { return /Phòng tập$/.test(x.g); }
+  /* Điểm phản xạ thành câu chọn A B C D: câu đúng, câu dễ lỡ lời, 2 câu lỡ lời của điểm khác */
+  var DDPOOL = [];
+  function ddAbcd(bad, good, why) {
+    var others = shuffle(DDPOOL.filter(function (x) { return x !== bad && x !== good; })).slice(0, 2);
+    var o = shuffle([{ t: good, ok: 1 }, { t: bad }].concat(others.map(function (t) { return { t: t }; })));
+    return '<div class="dd-rx dd-abcd"><small>⚡ Đến lượt Thắng. Anh chọn câu nói nào?</small>' +
+      o.map(function (x, k) { return '<button type="button"' + (x.ok ? ' data-ok="1"' : '') + '><b>' + 'ABCD'.charAt(k) + '</b><span>' + esc(x.t) + '</span></button>'; }).join('') +
+      '<div class="dd-fb2" hidden><p class="dd-good"><b>✓ Câu đúng</b>' + esc(good) + '</p><p><b>💡 Vì sao</b>' + esc(why) + '</p></div></div>';
+  }
+  if (!window.__ddAbcd) {
+    window.__ddAbcd = 1;
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.dd-abcd button'); if (!b) return;
+      var box2 = b.closest('.dd-abcd'); if (box2.classList.contains('done')) return;
+      box2.classList.add('done');
+      Array.prototype.forEach.call(box2.querySelectorAll('button'), function (x) { x.disabled = true; if (x.dataset.ok) x.classList.add('good'); });
+      if (!b.dataset.ok) b.classList.add('bad');
+      var fb = box2.querySelector('.dd-fb2'); fb.hidden = false;
+      fb.insertAdjacentHTML('afterbegin', '<p class="dd-vd ' + (b.dataset.ok ? 'ok' : 'no') + '">' + (b.dataset.ok ? '🎉 Chuẩn!' : '😅 Chưa đúng, nhớ câu dưới đây') + '</p>');
+    });
+  }
   function ddBody(c) {
     return String(c || '').split('\n').map(function (l) {
       var m = l.match(/^Phản xạ:\s*(.*?)\s*\|\|\s*(.*?)\s*\|\|\s*(.*)$/), sp = ddSpk(l), k;
-      if (m) return '<div class="dd-rx"><small>⚡ Điểm phản xạ · tự nói câu đúng trước khi mở</small><p class="dd-bad"><b>✗ Dễ lỡ lời</b>' + esc(m[1]) + '</p>' +
-        '<details class="dd-ok"><summary>Mở câu nói đúng</summary><p><b>✓ Nói đúng</b>' + esc(m[2]) + '</p><p><b>💡 Vì sao</b>' + esc(m[3]) + '</p></details></div>';
+      if (m) return ddAbcd(m[1], m[2], m[3]);
       if (/^■ /.test(l)) return '<h4 class="dd-h">🎬 ' + esc(l.slice(2)) + '</h4>';
       if (/^Cần kiểm tra:/.test(l)) return '<p class="dd-ck">⚠ ' + esc(l) + '</p>';
       if ((k = l.match(/^Bối cảnh:\s*(.*)$/))) return '<div class="dd-scene"><small>📍 Bối cảnh</small>' + esc(k[1]) + '</div>';
@@ -1082,9 +1102,10 @@
     if (m !== 'tap') m = 'tra';
     intPage('Điều dưỡng', '#/giao-tiep', function (r) {
       var A = ddRows(r); if (!A.length) return EMPTY;
+      DDPOOL = ddRx(A).map(function (x) { return x.bad; });
       var G = groupsOf(A.filter(function (x) { return m === 'tap' ? ddGym(x) : !ddGym(x); }), DD);
       var tab = ddTabs(m);
-      if (m === 'tap') return '<p class="lead">Bản đọc đầy đủ 6 bài. Muốn luyện nói từng lượt, vào Luyện tập → Đối thoại trực tiếp.</p>' + tab +
+      if (m === 'tap') return '<p class="lead">Đọc hội thoại, đến lượt Thắng thì chọn A, B, C hoặc D. Chọn xong mới hiện câu đúng và lý do.</p>' + tab +
         G[0].rows.map(function (x) { return '<details class="bh-grp dd-bai"><summary><b>' + esc(x.t) + '</b></summary><div class="ls-wrap">' + ddBody(x.c) + '</div></details>'; }).join('');
       return '<p class="lead">Mở nhanh trước khi vào quầy trực. Chỉ dao mổ và chỉ khâu nhãn khoa. Dòng ⚠ là thông tin chưa xác nhận, chưa nói với khách.</p>' + tab + G.map(function (X, k) {
         return '<details class="bh-grp" id="bh-g' + k + '"' + (String(k) === g ? ' open' : '') + '><summary><b>' + esc(X.name) + '</b><em>' + X.rows.length + ' mục</em></summary><div class="ls-wrap">' +
